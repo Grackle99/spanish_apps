@@ -140,10 +140,17 @@
   <!-- ==================== GLOBAL LESSON FILTER BAR ==================== -->
   <div id="global-filter-bar" class="bg-white/80 border-b border-stone-200/70">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 flex items-center gap-2.5">
-      <span class="text-[11px] font-bold uppercase tracking-wider text-stone-400 shrink-0">Deck:</span>
-      <div id="global-lesson-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 flex-1">
-        <!-- Dynamically populated lesson filter pills -->
+      <label for="global-lesson-select" class="text-[11px] font-bold uppercase tracking-wider text-stone-400 shrink-0">Lesson:</label>
+      <div class="relative flex-1 max-w-md">
+        <select id="global-lesson-select" aria-label="Select lesson deck" class="w-full appearance-none pl-3.5 pr-9 py-2 rounded-xl bg-stone-50 hover:bg-stone-100/80 border border-stone-200 text-sm font-semibold text-stone-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400 transition-colors cursor-pointer truncate">
+          <!-- Dynamically populated lesson options -->
+        </select>
+        <svg class="w-4 h-4 text-stone-400 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
       </div>
+      <button id="top-manage-lessons-btn" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-stone-100/90 hover:bg-indigo-50 hover:text-indigo-700 text-stone-600 border border-stone-200/80 text-xs font-semibold transition-colors" title="Rename or merge lesson labels">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        <span class="hidden sm:inline">Rename / Merge</span>
+      </button>
     </div>
   </div>
 
@@ -530,8 +537,13 @@
         <!-- Lesson Tag & Direction Selector -->
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
           <div class="sm:col-span-7">
-            <label for="bulk-lesson" class="block text-xs font-semibold text-stone-600 mb-1">Lesson / Tag</label>
-            <input id="bulk-lesson" type="text" list="lesson-suggestions" placeholder="e.g. Lesson 2: Family, Chapter 3..." class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm text-stone-800 placeholder-stone-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400" />
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <label for="bulk-lesson" class="block text-xs font-semibold text-stone-600">Lesson / Tag</label>
+              <select id="bulk-lesson-pick" aria-label="Pick existing lesson" class="max-w-[60%] text-[11px] font-semibold text-indigo-600 bg-indigo-50/80 hover:bg-indigo-100/80 border border-indigo-200/70 rounded-lg px-2 py-0.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 cursor-pointer truncate">
+                <option value="">Pick existing...</option>
+              </select>
+            </div>
+            <input id="bulk-lesson" type="text" list="lesson-suggestions" placeholder="Pick existing above or type new lesson..." class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm text-stone-800 placeholder-stone-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400" />
           </div>
           <div class="sm:col-span-5">
             <label for="bulk-order" class="block text-xs font-semibold text-stone-600 mb-1">Line Format</label>
@@ -601,7 +613,12 @@ hablar - to speak"></textarea>
             <input id="qa-english" type="text" required placeholder="e.g. window" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm text-stone-800 placeholder-stone-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
           </div>
           <div class="sm:col-span-3">
-            <label for="qa-lesson" class="block text-xs font-semibold text-stone-600 mb-1">Lesson Tag</label>
+            <div class="flex items-center justify-between gap-1.5 mb-1">
+              <label for="qa-lesson" class="block text-xs font-semibold text-stone-600">Lesson Tag</label>
+              <select id="qa-lesson-pick" aria-label="Pick existing lesson" class="max-w-[58%] text-[11px] font-semibold text-indigo-600 bg-indigo-50/80 hover:bg-indigo-100/80 border border-indigo-200/70 rounded-lg px-1.5 py-0.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 cursor-pointer truncate">
+                <option value="">Pick...</option>
+              </select>
+            </div>
             <input id="qa-lesson" type="text" list="lesson-suggestions" placeholder="La sala de clase" class="w-full px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm text-stone-800 placeholder-stone-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
           </div>
           <div class="sm:col-span-12 flex justify-end pt-1">
@@ -638,6 +655,9 @@ hablar - to speak"></textarea>
       <div class="flex flex-wrap items-center justify-between gap-2 px-1">
         <p id="bank-count-label" class="text-xs font-semibold text-stone-500">Showing 0 words</p>
         <div class="flex flex-wrap items-center gap-1.5">
+          <button id="manage-lessons-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-xs font-semibold text-white transition-colors shadow-xs">
+            Manage Lessons
+          </button>
           <button id="export-copy-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white border border-stone-200 hover:bg-stone-50 text-xs font-semibold text-stone-700 transition-colors">
             Copy Text
           </button>
@@ -703,6 +723,27 @@ hablar - to speak"></textarea>
       <div class="flex items-center justify-end gap-2 pt-2">
         <button id="confirm-cancel-btn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-stone-600 hover:bg-stone-100">Cancel</button>
         <button id="confirm-ok-btn" type="button" class="px-5 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-sm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MANAGE LESSONS (RENAME / MERGE) MODAL ==================== -->
+  <div id="lessons-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/40 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl border border-stone-200 shadow-xl w-full max-w-lg max-h-[85vh] flex flex-col overflow-hidden animate-fade-in">
+      <div class="px-5 py-4 border-b border-stone-100 flex items-start justify-between gap-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-stone-900">Manage Lessons</h3>
+          <p class="text-xs text-stone-500 mt-0.5">Rename a lesson label or merge a duplicate group into an existing lesson.</p>
+        </div>
+        <button id="lessons-modal-close-btn" type="button" class="p-1.5 rounded-xl text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition-colors" aria-label="Close">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="lessons-modal-list" class="p-4 overflow-y-auto space-y-2.5 flex-1">
+        <!-- Dynamically populated by JS -->
+      </div>
+      <div class="px-5 py-3 border-t border-stone-100 bg-stone-50/70 flex justify-end">
+        <button id="lessons-modal-done-btn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-stone-900 hover:bg-stone-800 text-white transition-colors">Done</button>
       </div>
     </div>
   </div>
@@ -831,6 +872,9 @@ hablar - to speak"></textarea>
 
       // Confirmation Modal Callback
       let confirmCallback = null;
+
+      // Manage Lessons Modal State
+      let lessonsModalEditing = null;
 
       /* ---------------------------------------------------------------
          3. UTILITY FUNCTIONS
@@ -1040,6 +1084,164 @@ hablar - to speak"></textarea>
       }
 
       /* ---------------------------------------------------------------
+         6B. MANAGE LESSONS MODAL (RENAME / MERGE)
+      --------------------------------------------------------------- */
+      function openLessonsModal() {
+        lessonsModalEditing = null;
+        renderLessonsModal();
+        document.getElementById('lessons-modal').classList.remove('hidden');
+      }
+
+      function closeLessonsModal() {
+        document.getElementById('lessons-modal').classList.add('hidden');
+        lessonsModalEditing = null;
+      }
+
+      function renameOrMergeLesson(oldName, rawNewName) {
+        const newName = String(rawNewName || '').trim();
+        if (!newName) {
+          showToast('Lesson name cannot be empty.', 'error');
+          return;
+        }
+        if (newName === oldName) {
+          lessonsModalEditing = null;
+          renderLessonsModal();
+          return;
+        }
+
+        const existingTarget = vocab.some(w => w.lesson === newName);
+        let movedCount = 0;
+        let skippedDuplicates = 0;
+
+        if (existingTarget) {
+          // Index existing words in the target lesson by exact article|word|english signature
+          const targetMap = new Map();
+          vocab.forEach(w => {
+            if (w.lesson === newName) {
+              const key = `${(w.article || '').toLowerCase()}|${(w.word || '').toLowerCase()}|${(w.english || '').toLowerCase()}`;
+              targetMap.set(key, w);
+            }
+          });
+
+          const nextVocab = [];
+          vocab.forEach(w => {
+            if (w.lesson === oldName) {
+              const key = `${(w.article || '').toLowerCase()}|${(w.word || '').toLowerCase()}|${(w.english || '').toLowerCase()}`;
+              if (targetMap.has(key)) {
+                // Keep existing word in target, preserving needsReview if either was flagged
+                if (w.needsReview) targetMap.get(key).needsReview = true;
+                skippedDuplicates++;
+              } else {
+                w.lesson = newName;
+                targetMap.set(key, w);
+                nextVocab.push(w);
+                movedCount++;
+              }
+            } else {
+              nextVocab.push(w);
+            }
+          });
+          vocab = nextVocab;
+        } else {
+          vocab.forEach(w => {
+            if (w.lesson === oldName) {
+              w.lesson = newName;
+              movedCount++;
+            }
+          });
+        }
+
+        if (globalFilter === 'lesson:' + oldName) {
+          globalFilter = 'lesson:' + newName;
+        }
+
+        lessonsModalEditing = null;
+        saveVocab();
+        renderWordBank();
+        buildTypeQueue();
+        loadNextMcQuestion();
+        buildFlashcardDeck(false);
+        loadNextDrillWord();
+        renderLessonsModal();
+
+        if (existingTarget) {
+          const dupNote = skippedDuplicates > 0 ? ` (${skippedDuplicates} duplicate${skippedDuplicates === 1 ? '' : 's'} skipped)` : '';
+          showToast(`Merged ${movedCount} word${movedCount === 1 ? '' : 's'} into "${newName}"${dupNote}`);
+        } else {
+          showToast(`Renamed "${oldName}" to "${newName}"`);
+        }
+      }
+
+      function renderLessonsModal() {
+        const listEl = document.getElementById('lessons-modal-list');
+        const lessons = getUniqueLessons();
+
+        if (lessons.length === 0) {
+          listEl.innerHTML = `
+            <div class="text-center py-8 text-sm text-stone-500">
+              No lessons yet. Add some vocabulary first!
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = lessons
+          .map(lesson => {
+            const count = vocab.filter(w => w.lesson === lesson).length;
+
+            if (lessonsModalEditing === lesson) {
+              const otherLessons = lessons.filter(l => l !== lesson);
+              const mergeOptions = otherLessons
+                .map(l => `<option value="${escapeHtml(l)}">${escapeHtml(l)}</option>`)
+                .join('');
+
+              return `
+                <form data-lesson-rename="${escapeHtml(lesson)}" class="lesson-rename-form bg-indigo-50/60 rounded-2xl border-2 border-indigo-200 p-3.5 space-y-3 animate-fade-in">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-indigo-900 truncate">Editing: ${escapeHtml(lesson)}</span>
+                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white text-indigo-700 border border-indigo-200 shrink-0">${count} word${count === 1 ? '' : 's'}</span>
+                  </div>
+                  <div class="space-y-2">
+                    <div>
+                      <label class="block text-[11px] font-semibold text-stone-600 mb-1">New lesson name</label>
+                      <input name="newName" type="text" required value="${escapeHtml(lesson)}" class="lesson-rename-input w-full px-3 py-2 rounded-xl bg-white border border-stone-200 text-sm font-medium text-stone-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400" />
+                    </div>
+                    ${otherLessons.length > 0 ? `
+                      <div>
+                        <label class="block text-[11px] font-semibold text-stone-600 mb-1">Or merge into an existing lesson</label>
+                        <select name="mergeTarget" class="lesson-merge-select w-full px-3 py-2 rounded-xl bg-white border border-stone-200 text-xs font-semibold text-stone-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 cursor-pointer">
+                          <option value="">Choose lesson to merge into...</option>
+                          ${mergeOptions}
+                        </select>
+                      </div>
+                    ` : ''}
+                    <p class="lesson-merge-hint hidden text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-3 py-1.5"></p>
+                  </div>
+                  <div class="flex items-center justify-end gap-2 pt-0.5">
+                    <button type="button" data-lesson-action="cancel" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-stone-600 hover:bg-white">Cancel</button>
+                    <button type="submit" class="lesson-save-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs">Save</button>
+                  </div>
+                </form>
+              `;
+            }
+
+            return `
+              <div class="bg-stone-50/70 rounded-2xl border border-stone-200/80 px-3.5 py-3 flex items-center justify-between gap-3">
+                <div class="min-w-0 flex-1">
+                  <p class="font-bold text-stone-900 text-sm truncate">${escapeHtml(lesson)}</p>
+                  <p class="text-xs text-stone-500">${count} word${count === 1 ? '' : 's'}</p>
+                </div>
+                <button type="button" data-lesson-action="edit" data-lesson-name="${escapeHtml(lesson)}" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-indigo-50 hover:text-indigo-700 text-stone-700 border border-stone-200 text-xs font-semibold transition-colors">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                  Rename / Merge
+                </button>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      /* ---------------------------------------------------------------
          7. GLOBAL CHROME: LESSON FILTER BAR & NAVIGATION
       --------------------------------------------------------------- */
       function renderGlobalChrome() {
@@ -1049,10 +1251,24 @@ hablar - to speak"></textarea>
         const lessons = getUniqueLessons();
         const reviewCount = vocab.filter(w => w.needsReview).length;
 
-        // Lesson suggestions datalist
+        // Lesson suggestions datalist & quick-pick dropdowns
         document.getElementById('lesson-suggestions').innerHTML = lessons
           .map(l => `<option value="${escapeHtml(l)}"></option>`)
           .join('');
+
+        const lessonOptionHtml = lessons
+          .map(l => `<option value="${escapeHtml(l)}">${escapeHtml(l)}</option>`)
+          .join('');
+        const bulkPick = document.getElementById('bulk-lesson-pick');
+        if (bulkPick) {
+          bulkPick.innerHTML = `<option value="">Pick existing...</option>${lessonOptionHtml}`;
+          bulkPick.value = '';
+        }
+        const qaPick = document.getElementById('qa-lesson-pick');
+        if (qaPick) {
+          qaPick.innerHTML = `<option value="">Pick...</option>${lessonOptionHtml}`;
+          qaPick.value = '';
+        }
 
         // Validate current globalFilter
         if (globalFilter.startsWith('lesson:')) {
@@ -1062,33 +1278,21 @@ hablar - to speak"></textarea>
           }
         }
 
-        // Build Lesson Filter Pills
-        const pills = [
-          { value: 'all', label: `All Words (${vocab.length})` },
-          { value: 'review', label: `Needs Review (${reviewCount})`, isReview: true },
-          ...lessons.map(l => {
+        // Build Global Lesson Dropdown
+        const selectEl = document.getElementById('global-lesson-select');
+        const lessonGroupHtml = lessons
+          .map(l => {
             const count = vocab.filter(w => w.lesson === l).length;
-            return { value: 'lesson:' + l, label: `${l} (${count})` };
-          })
-        ];
-
-        const pillContainer = document.getElementById('global-lesson-pills');
-        pillContainer.innerHTML = pills
-          .map(p => {
-            const active = globalFilter === p.value;
-            let cls = 'global-pill-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all border ';
-            if (active) {
-              cls += p.isReview
-                ? 'bg-amber-500 text-white border-amber-500 shadow-xs'
-                : 'bg-indigo-600 text-white border-indigo-600 shadow-xs';
-            } else {
-              cls += p.isReview && reviewCount > 0
-                ? 'bg-amber-50/80 text-amber-800 border-amber-200 hover:bg-amber-100/80'
-                : 'bg-stone-100/80 text-stone-600 border-stone-200/70 hover:bg-stone-200/70';
-            }
-            return `<button type="button" data-gdeck="${escapeHtml(p.value)}" class="${cls}">${escapeHtml(p.label)}</button>`;
+            return `<option value="${escapeHtml('lesson:' + l)}">${escapeHtml(l)} (${count})</option>`;
           })
           .join('');
+
+        selectEl.innerHTML = `
+          <option value="all">All Words (${vocab.length})</option>
+          <option value="review">Needs Review (${reviewCount})</option>
+          ${lessons.length > 0 ? `<optgroup label="Lessons (${lessons.length})">${lessonGroupHtml}</optgroup>` : ''}
+        `;
+        selectEl.value = globalFilter;
       }
 
       function setGlobalFilter(newFilter) {
@@ -2219,10 +2423,94 @@ hablar - to speak"></textarea>
           btn.addEventListener('click', () => switchTab(btn.dataset.tab));
         });
 
-        // Global Lesson Filter Pills (delegated)
-        document.getElementById('global-lesson-pills').addEventListener('click', e => {
-          const btn = e.target.closest('button[data-gdeck]');
-          if (btn) setGlobalFilter(btn.dataset.gdeck);
+        // Global Lesson Dropdown & Quick Manage Button
+        document.getElementById('global-lesson-select').addEventListener('change', e => {
+          setGlobalFilter(e.target.value);
+        });
+        document.getElementById('top-manage-lessons-btn').addEventListener('click', openLessonsModal);
+        document.getElementById('manage-lessons-btn').addEventListener('click', openLessonsModal);
+
+        // Quick-pick existing lesson dropdowns in Add Words tab
+        document.getElementById('bulk-lesson-pick').addEventListener('change', e => {
+          if (e.target.value) {
+            document.getElementById('bulk-lesson').value = e.target.value;
+            e.target.value = '';
+          }
+        });
+        document.getElementById('qa-lesson-pick').addEventListener('change', e => {
+          if (e.target.value) {
+            document.getElementById('qa-lesson').value = e.target.value;
+            e.target.value = '';
+          }
+        });
+
+        // Manage Lessons Modal Events
+        const lessonsModalEl = document.getElementById('lessons-modal');
+        const lessonsListEl = document.getElementById('lessons-modal-list');
+        document.getElementById('lessons-modal-close-btn').addEventListener('click', closeLessonsModal);
+        document.getElementById('lessons-modal-done-btn').addEventListener('click', closeLessonsModal);
+        lessonsModalEl.addEventListener('click', e => {
+          if (e.target === lessonsModalEl) closeLessonsModal();
+        });
+
+        function updateLessonMergeHint(form) {
+          const oldName = form.dataset.lessonRename;
+          const val = form.elements.newName.value.trim();
+          const hintEl = form.querySelector('.lesson-merge-hint');
+          const saveBtn = form.querySelector('.lesson-save-btn');
+          const willMerge = val && val !== oldName && vocab.some(w => w.lesson === val);
+          if (willMerge) {
+            const count = vocab.filter(w => w.lesson === oldName).length;
+            hintEl.textContent = `Will merge ${count} word${count === 1 ? '' : 's'} into "${val}".`;
+            hintEl.classList.remove('hidden');
+            saveBtn.textContent = 'Merge';
+          } else {
+            hintEl.classList.add('hidden');
+            saveBtn.textContent = 'Save';
+          }
+        }
+
+        lessonsListEl.addEventListener('click', e => {
+          const btn = e.target.closest('button[data-lesson-action]');
+          if (!btn) return;
+          const action = btn.dataset.lessonAction;
+          if (action === 'edit') {
+            lessonsModalEditing = btn.dataset.lessonName;
+            renderLessonsModal();
+            const input = lessonsListEl.querySelector('.lesson-rename-input');
+            if (input) {
+              input.focus();
+              input.select();
+            }
+          } else if (action === 'cancel') {
+            lessonsModalEditing = null;
+            renderLessonsModal();
+          }
+        });
+
+        lessonsListEl.addEventListener('change', e => {
+          const select = e.target.closest('select.lesson-merge-select');
+          if (!select || !select.value) return;
+          const form = select.closest('form.lesson-rename-form');
+          if (!form) return;
+          form.elements.newName.value = select.value;
+          updateLessonMergeHint(form);
+        });
+
+        lessonsListEl.addEventListener('input', e => {
+          const input = e.target.closest('input.lesson-rename-input');
+          if (!input) return;
+          const form = input.closest('form.lesson-rename-form');
+          if (!form) return;
+          if (form.elements.mergeTarget) form.elements.mergeTarget.value = '';
+          updateLessonMergeHint(form);
+        });
+
+        lessonsListEl.addEventListener('submit', e => {
+          const form = e.target.closest('form.lesson-rename-form');
+          if (!form) return;
+          e.preventDefault();
+          renameOrMergeLesson(form.dataset.lessonRename, form.elements.newName.value);
         });
 
         // --- Tab 1: Type the Word ---
@@ -2482,6 +2770,17 @@ estudiar - to study`;
 
         // Global Keyboard Shortcuts
         document.addEventListener('keydown', e => {
+          if (e.key === 'Escape') {
+            if (!document.getElementById('lessons-modal').classList.contains('hidden')) {
+              closeLessonsModal();
+              return;
+            }
+            if (!document.getElementById('confirm-modal').classList.contains('hidden')) {
+              closeConfirmModal();
+              return;
+            }
+          }
+
           const tag = document.activeElement && document.activeElement.tagName;
           const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
 
