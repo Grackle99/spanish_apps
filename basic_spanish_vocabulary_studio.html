@@ -142,16 +142,31 @@
     </div>
   </header>
 
-  <!-- ==================== GLOBAL LESSON FILTER BAR ==================== -->
+  <!-- ==================== GLOBAL LESSON & TEMPERATURE FILTER BAR ==================== -->
   <div id="global-filter-bar" class="bg-white/80 border-b border-stone-200/70">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 flex items-center gap-2.5">
-      <label for="global-lesson-select" class="text-[11px] font-bold uppercase tracking-wider text-stone-400 shrink-0">Lesson:</label>
-      <div class="relative flex-1 max-w-md">
-        <select id="global-lesson-select" aria-label="Select lesson deck" class="w-full appearance-none pl-3.5 pr-9 py-2 rounded-xl bg-stone-50 hover:bg-stone-100/80 border border-stone-200 text-sm font-semibold text-stone-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400 transition-colors cursor-pointer truncate">
-          <!-- Dynamically populated lesson options -->
-        </select>
-        <svg class="w-4 h-4 text-stone-400 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center gap-2">
+      <!-- Lesson Selector -->
+      <div class="flex items-center gap-2 flex-1 min-w-[180px]">
+        <label for="global-lesson-select" class="text-[11px] font-bold uppercase tracking-wider text-stone-400 shrink-0">Lesson:</label>
+        <div class="relative flex-1">
+          <select id="global-lesson-select" aria-label="Select lesson deck" class="w-full appearance-none pl-3 pr-8 py-2 rounded-xl bg-stone-50 hover:bg-stone-100/80 border border-stone-200 text-sm font-semibold text-stone-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400 transition-colors cursor-pointer truncate">
+            <!-- Dynamically populated lesson options -->
+          </select>
+          <svg class="w-4 h-4 text-stone-400 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
       </div>
+
+      <!-- Temperatura Selector -->
+      <div class="flex items-center gap-2 flex-1 min-w-[175px] sm:max-w-[260px]">
+        <label for="global-temp-select" class="text-[11px] font-bold uppercase tracking-wider text-stone-400 shrink-0">Temp:</label>
+        <div class="relative flex-1">
+          <select id="global-temp-select" aria-label="Select study temperature" class="w-full appearance-none pl-3 pr-8 py-2 rounded-xl bg-stone-50 hover:bg-stone-100/80 border border-stone-200 text-sm font-semibold text-stone-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400 transition-colors cursor-pointer truncate">
+            <!-- Dynamically populated temperature options -->
+          </select>
+          <svg class="w-4 h-4 text-stone-400 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </div>
+
       <button id="top-manage-lessons-btn" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-stone-100/90 hover:bg-indigo-50 hover:text-indigo-700 text-stone-600 border border-stone-200/80 text-xs font-semibold transition-colors" title="Rename or merge lesson labels">
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
         <span class="hidden sm:inline">Rename / Merge</span>
@@ -201,11 +216,10 @@
       <div id="type-card" class="max-w-xl mx-auto bg-white rounded-3xl border border-stone-200/90 shadow-md p-6 sm:p-8 space-y-5">
         <!-- Card Header -->
         <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span id="type-lesson-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-stone-100 text-stone-500">La sala de clase</span>
-            <span id="type-review-badge" class="hidden text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Needs Review</span>
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="type-lesson-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-stone-100 text-stone-500 truncate">La sala de clase</span>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 shrink-0">
             <span id="type-queue-pos" class="text-xs font-semibold text-stone-400">1 / 25</span>
             <button id="type-audio-btn" type="button" class="p-2 rounded-xl bg-stone-100 hover:bg-indigo-50 hover:text-indigo-600 text-stone-600 transition-colors" title="Listen to Spanish pronunciation" aria-label="Listen">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
@@ -271,6 +285,9 @@
             </button>
           </div>
         </form>
+
+        <!-- Inline Temperatura Bar -->
+        <div id="type-temp-bar" class="pt-3 border-t border-stone-100 flex items-center justify-between gap-2"></div>
       </div>
 
       <!-- Empty State -->
@@ -338,6 +355,9 @@
             Next Question →
           </button>
         </div>
+
+        <!-- Inline Temperatura Bar -->
+        <div id="mc-temp-bar" class="pt-3 border-t border-stone-100 flex items-center justify-between gap-2"></div>
       </div>
 
       <!-- Empty State -->
@@ -384,7 +404,7 @@
               <div class="flex items-center justify-between gap-2">
                 <span id="fc-front-meta" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-stone-100 text-stone-500">La sala de clase</span>
                 <div class="flex items-center gap-2">
-                  <span id="fc-review-badge" class="hidden text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Needs Review</span>
+                  <span id="fc-temp-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full border"></span>
                   <button id="fc-front-audio" type="button" class="p-2.5 rounded-xl bg-stone-100 hover:bg-indigo-50 hover:text-indigo-600 text-stone-600 transition-colors" title="Listen" aria-label="Listen">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
                   </button>
@@ -424,8 +444,13 @@
           </div>
         </div>
 
+        <!-- Inline Temperatura Bar -->
+        <div id="fc-temp-bar-wrap" class="max-w-xl mx-auto mt-3 bg-white rounded-2xl border border-stone-200/80 px-4 py-2.5 shadow-xs">
+          <div id="fc-temp-bar" class="flex items-center justify-between gap-2"></div>
+        </div>
+
         <!-- Grading Buttons -->
-        <div id="fc-grade-controls" class="max-w-xl mx-auto mt-5 grid grid-cols-2 gap-3">
+        <div id="fc-grade-controls" class="max-w-xl mx-auto mt-3 grid grid-cols-2 gap-3">
           <button id="fc-btn-again" type="button" class="py-3.5 px-4 rounded-2xl font-semibold text-sm sm:text-base bg-white border-2 border-rose-200 text-rose-700 hover:bg-rose-50 active:scale-[0.98] transition-all shadow-sm flex items-center justify-center gap-2">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
             Again
@@ -445,8 +470,8 @@
             <button id="fc-restart-btn" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors shadow-sm">
               Study Again
             </button>
-            <button id="fc-review-missed-btn" type="button" class="hidden px-5 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-sm font-semibold transition-colors">
-              Review Flagged Words
+            <button id="fc-review-missed-btn" type="button" class="hidden px-5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-sm font-semibold transition-colors">
+              Study Caliente (1) Words
             </button>
           </div>
         </div>
@@ -514,6 +539,9 @@
             Next Noun →
           </button>
         </div>
+
+        <!-- Inline Temperatura Bar -->
+        <div id="drill-temp-bar" class="pt-3 border-t border-stone-100 flex items-center justify-between gap-2 text-left"></div>
       </div>
 
       <!-- Empty Drill State -->
@@ -602,6 +630,9 @@
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
                 Dim Screen (Pocket Mode)
               </button>
+
+              <!-- Inline Temperatura Bar (Dark) -->
+              <div id="walk-temp-bar" class="pt-3 border-t border-stone-800 flex items-center justify-between gap-2"></div>
             </div>
           </div>
         </div>
@@ -707,6 +738,13 @@ hablar - to speak"></textarea>
             <button id="bulk-clear-btn" type="button" class="text-xs font-medium text-stone-500 hover:text-stone-700">Clear</button>
           </div>
           <div id="bulk-preview-list" class="max-h-56 overflow-y-auto space-y-1.5 pr-1"></div>
+          <div id="bulk-dup-bar" class="hidden rounded-xl bg-amber-50/90 border border-amber-200 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span id="bulk-dup-summary" class="font-semibold text-amber-800"></span>
+            <select id="bulk-dup-mode" aria-label="Duplicate handling mode" class="px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-xs font-semibold text-stone-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 cursor-pointer">
+              <option value="skip">Skip duplicates</option>
+              <option value="merge">Merge English meanings</option>
+            </select>
+          </div>
           <div class="pt-1 flex justify-end">
             <button id="bulk-import-btn" type="button" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition-all active:scale-[0.98]">
               Add All Parsed Words
@@ -774,13 +812,24 @@ hablar - to speak"></textarea>
           <input id="bank-search" type="text" placeholder="Search Spanish, English, or lesson..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-stone-50 border border-stone-200 text-sm text-stone-800 placeholder-stone-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
         </div>
 
-        <!-- Gender / Status Filter Pills -->
+        <!-- Gender Filter Pills -->
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
           <button data-gfilter="all" type="button" class="bank-gfilter-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">All</button>
           <button data-gfilter="m" type="button" class="bank-gfilter-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Masculine</button>
           <button data-gfilter="f" type="button" class="bank-gfilter-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Feminine</button>
           <button data-gfilter="none" type="button" class="bank-gfilter-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Verb / Other</button>
-          <button data-gfilter="review" type="button" class="bank-gfilter-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Needs Review</button>
+        </div>
+
+        <!-- Bulk Set Temperature Bar -->
+        <div id="bank-bulk-temp-bar" class="pt-2.5 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-semibold text-stone-500">Set all shown words to:</span>
+          <div class="flex items-center gap-1">
+            <button type="button" data-bulk-temp="1" class="bank-bulk-temp-btn px-2.5 py-1 rounded-lg text-xs font-bold border border-rose-200 bg-rose-50 hover:bg-rose-600 hover:text-white text-rose-700 transition-colors" title="Set all shown words to 1 · Caliente (Hot)">🔥 1</button>
+            <button type="button" data-bulk-temp="2" class="bank-bulk-temp-btn px-2.5 py-1 rounded-lg text-xs font-bold border border-orange-200 bg-orange-50 hover:bg-orange-500 hover:text-white text-orange-700 transition-colors" title="Set all shown words to 2 · Tibio (Warm)">🟠 2</button>
+            <button type="button" data-bulk-temp="3" class="bank-bulk-temp-btn px-2.5 py-1 rounded-lg text-xs font-bold border border-amber-200 bg-amber-50 hover:bg-amber-500 hover:text-white text-amber-700 transition-colors" title="Set all shown words to 3 · Templado (Mild)">🟡 3</button>
+            <button type="button" data-bulk-temp="4" class="bank-bulk-temp-btn px-2.5 py-1 rounded-lg text-xs font-bold border border-sky-200 bg-sky-50 hover:bg-sky-500 hover:text-white text-sky-700 transition-colors" title="Set all shown words to 4 · Fresco (Cool)">🩵 4</button>
+            <button type="button" data-bulk-temp="5" class="bank-bulk-temp-btn px-2.5 py-1 rounded-lg text-xs font-bold border border-indigo-200 bg-indigo-50 hover:bg-indigo-600 hover:text-white text-indigo-700 transition-colors" title="Set all shown words to 5 · Frío (Cold)">❄️ 5</button>
+          </div>
         </div>
       </div>
 
@@ -788,6 +837,9 @@ hablar - to speak"></textarea>
       <div class="flex flex-wrap items-center justify-between gap-2 px-1">
         <p id="bank-count-label" class="text-xs font-semibold text-stone-500">Showing 0 words</p>
         <div class="flex flex-wrap items-center gap-1.5">
+          <button id="find-duplicates-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-200 hover:bg-amber-100 text-xs font-semibold text-amber-800 transition-colors">
+            Duplicates
+          </button>
           <button id="manage-lessons-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-xs font-semibold text-white transition-colors shadow-xs">
             Manage Lessons
           </button>
@@ -902,6 +954,28 @@ hablar - to speak"></textarea>
     </div>
   </div>
 
+  <!-- ==================== FIND & MERGE DUPLICATES MODAL ==================== -->
+  <div id="duplicates-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/40 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl border border-stone-200 shadow-xl w-full max-w-lg max-h-[85vh] flex flex-col overflow-hidden animate-fade-in">
+      <div class="px-5 py-4 border-b border-stone-100 flex items-start justify-between gap-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-stone-900">Duplicate Spanish Words</h3>
+          <p class="text-xs text-stone-500 mt-0.5">Matched by Spanish word alone. Merging combines distinct English meanings and keeps the hottest temperature.</p>
+        </div>
+        <button id="duplicates-modal-close-btn" type="button" class="p-1.5 rounded-xl text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition-colors" aria-label="Close">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="duplicates-modal-list" class="p-4 overflow-y-auto space-y-3 flex-1">
+        <!-- Dynamically populated by JS -->
+      </div>
+      <div class="px-5 py-3 border-t border-stone-100 bg-stone-50/70 flex items-center justify-between gap-2">
+        <button id="duplicates-merge-all-btn" type="button" class="hidden px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition-colors shadow-xs">Merge All</button>
+        <button id="duplicates-modal-done-btn" type="button" class="ml-auto px-4 py-2 rounded-xl text-xs font-semibold bg-stone-900 hover:bg-stone-800 text-white transition-colors">Done</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== TOAST NOTIFICATION ==================== -->
   <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
@@ -918,6 +992,14 @@ hablar - to speak"></textarea>
       const VALID_ARTICLES = ['el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas'];
       const DEFINITE_ARTICLES = ['el', 'la', 'los', 'las'];
       const DEFAULT_LESSON = 'La sala de clase';
+      const COOLDOWN_STREAK_TARGET = 3;
+      const TEMP_LEVELS = {
+        1: { num: 1, label: 'Caliente', short: 'Hot',  emoji: '🔥', weight: 50, pillBg: 'bg-rose-50 text-rose-700 border-rose-200', activeBtn: 'bg-rose-600 text-white border-rose-600', darkActive: 'bg-rose-500 text-white border-rose-400' },
+        2: { num: 2, label: 'Tibio',    short: 'Warm', emoji: '🟠', weight: 25, pillBg: 'bg-orange-50 text-orange-700 border-orange-200', activeBtn: 'bg-orange-500 text-white border-orange-500', darkActive: 'bg-orange-500 text-white border-orange-400' },
+        3: { num: 3, label: 'Templado', short: 'Mild', emoji: '🟡', weight: 15, pillBg: 'bg-amber-50 text-amber-700 border-amber-200', activeBtn: 'bg-amber-500 text-white border-amber-500', darkActive: 'bg-amber-500 text-stone-950 border-amber-400' },
+        4: { num: 4, label: 'Fresco',   short: 'Cool', emoji: '🩵', weight: 7,  pillBg: 'bg-sky-50 text-sky-700 border-sky-200', activeBtn: 'bg-sky-500 text-white border-sky-500', darkActive: 'bg-sky-500 text-white border-sky-400' },
+        5: { num: 5, label: 'Frío',     short: 'Cold', emoji: '❄️', weight: 3,  pillBg: 'bg-indigo-50 text-indigo-700 border-indigo-200', activeBtn: 'bg-indigo-600 text-white border-indigo-600', darkActive: 'bg-indigo-500 text-white border-indigo-400' }
+      };
 
       const LA_SALA_DE_CLASE_RAW = [
         { article: 'la',  word: 'tarea',         english: 'assignment',       lesson: 'La sala de clase' },
@@ -965,7 +1047,8 @@ hablar - to speak"></textarea>
           english: item.english,
           lesson: item.lesson || DEFAULT_LESSON,
           gender: getGenderFromArticle(item.article),
-          needsReview: false,
+          temp: normalizeTemp(item.temp),
+          correctStreak: 0,
           correctCount: 0,
           wrongCount: 0,
           createdAt: now + idx
@@ -978,6 +1061,7 @@ hablar - to speak"></textarea>
       let vocab = [];
       let activeTab = 'type'; // Default Active Tab: Type the Word
       let globalFilter = 'lesson:' + DEFAULT_LESSON; // Default to "La sala de clase"
+      let globalTempFilter = 'all'; // 'all' | 'smart' | '1' | '1-2' | '1-3' | '2' | '3' | '4' | '5'
 
       // Type the Word State
       let typeQueue = [];
@@ -1109,9 +1193,140 @@ hablar - to speak"></textarea>
         });
       }
 
-      function getActiveDeck() {
+      function normalizeTemp(val) {
+        const n = parseInt(val, 10);
+        if (Number.isNaN(n) || n < 1 || n > 5) return 1;
+        return n;
+      }
+
+      function getTempMeta(temp) {
+        return TEMP_LEVELS[normalizeTemp(temp)];
+      }
+
+      function spanishWordKey(word) {
+        return normalizeInput(word || '');
+      }
+
+      function mergeEnglishMeanings(existingEng, newEng) {
+        const a = String(existingEng || '').trim();
+        const b = String(newEng || '').trim();
+        if (!a) return b;
+        if (!b) return a;
+        const parts = a.split(/\s*[\/;]\s*/).map(s => s.trim()).filter(Boolean);
+        const existingLower = new Set(parts.map(s => s.toLowerCase()));
+        const additions = b.split(/\s*[\/;]\s*/).map(s => s.trim()).filter(s => s && !existingLower.has(s.toLowerCase()));
+        if (additions.length === 0) return a;
+        return [...parts, ...additions].join(' / ');
+      }
+
+      function recordWordOutcome(wordObj, isCorrect) {
+        if (!wordObj) return { changed: false, direction: null, newTemp: 1 };
+        wordObj.temp = normalizeTemp(wordObj.temp);
+        wordObj.correctStreak = Number(wordObj.correctStreak) || 0;
+
+        if (isCorrect) {
+          wordObj.correctCount = (wordObj.correctCount || 0) + 1;
+          wordObj.correctStreak++;
+          if (wordObj.correctStreak >= COOLDOWN_STREAK_TARGET && wordObj.temp < 5) {
+            wordObj.temp = Math.min(5, wordObj.temp + 1);
+            wordObj.correctStreak = 0;
+            return { changed: true, direction: 'cooler', newTemp: wordObj.temp };
+          }
+          return { changed: false, direction: null, newTemp: wordObj.temp };
+        } else {
+          wordObj.wrongCount = (wordObj.wrongCount || 0) + 1;
+          wordObj.correctStreak = 0;
+          if (wordObj.temp > 1) {
+            wordObj.temp = Math.max(1, wordObj.temp - 1);
+            return { changed: true, direction: 'hotter', newTemp: wordObj.temp };
+          }
+          return { changed: false, direction: null, newTemp: wordObj.temp };
+        }
+      }
+
+      function renderTempPickerHtml(wordId, currentTemp, options = {}) {
+        const temp = normalizeTemp(currentTemp);
+        const meta = getTempMeta(temp);
+        const dark = Boolean(options.dark);
+        const compact = Boolean(options.compact);
+
+        const labelHtml = compact
+          ? ''
+          : `<div class="flex items-center gap-1.5 min-w-0">
+               <span class="text-[11px] font-bold uppercase tracking-wider ${dark ? 'text-stone-400' : 'text-stone-400'}">Temp:</span>
+               <span class="text-xs font-bold truncate ${dark ? 'text-stone-200' : 'text-stone-700'}">${meta.emoji} ${meta.label}</span>
+             </div>`;
+
+        const buttonsHtml = [1, 2, 3, 4, 5]
+          .map(n => {
+            const m = TEMP_LEVELS[n];
+            const isActive = n === temp;
+            const sizeCls = compact ? 'w-6 h-6 text-[11px]' : 'w-7 h-7 sm:w-8 sm:h-7 text-xs';
+            const stateCls = isActive
+              ? (dark ? m.darkActive : m.activeBtn) + ' shadow-xs'
+              : (dark
+                  ? 'bg-stone-800 text-stone-400 border-stone-700 hover:bg-stone-700 hover:text-white'
+                  : 'bg-stone-50 text-stone-500 border-stone-200 hover:bg-stone-100 hover:text-stone-800');
+            return `<button type="button" data-set-temp="${n}" data-word-id="${escapeHtml(wordId)}" class="${sizeCls} rounded-lg border font-bold transition-all active:scale-95 flex items-center justify-center ${stateCls}" title="${n} · ${m.label} (${m.short})">${n}</button>`;
+          })
+          .join('');
+
+        if (compact) {
+          return `<div class="inline-flex items-center gap-1" role="group" aria-label="Set temperature">${buttonsHtml}</div>`;
+        }
+        return `${labelHtml}<div class="inline-flex items-center gap-1 shrink-0" role="group" aria-label="Set temperature">${buttonsHtml}</div>`;
+      }
+
+      function setWordTempManual(wordId, newTemp) {
+        const item = vocab.find(w => w.id === wordId);
+        if (!item) return;
+        const t = normalizeTemp(newTemp);
+        item.temp = t;
+        item.correctStreak = 0;
+        saveVocab();
+        refreshInlineTempBars();
+        if (activeTab === 'bank') renderWordBank();
+        const meta = getTempMeta(t);
+        showToast(`${formatFullSpanish(item)} → ${meta.emoji} ${t} · ${meta.label}`, 'info');
+      }
+
+      function refreshInlineTempBars() {
+        const typeBar = document.getElementById('type-temp-bar');
+        if (typeBar && typeCurrent) {
+          const live = vocab.find(w => w.id === typeCurrent.id) || typeCurrent;
+          typeBar.innerHTML = renderTempPickerHtml(live.id, live.temp);
+        }
+        const mcBar = document.getElementById('mc-temp-bar');
+        if (mcBar && mcCurrent) {
+          const live = vocab.find(w => w.id === mcCurrent.id) || mcCurrent;
+          mcBar.innerHTML = renderTempPickerHtml(live.id, live.temp);
+        }
+        const fcBar = document.getElementById('fc-temp-bar');
+        const fcBadge = document.getElementById('fc-temp-badge');
+        if (fcQueue[fcIndex]) {
+          const live = vocab.find(w => w.id === fcQueue[fcIndex].id) || fcQueue[fcIndex];
+          if (fcBar) fcBar.innerHTML = renderTempPickerHtml(live.id, live.temp);
+          if (fcBadge) {
+            const meta = getTempMeta(live.temp);
+            fcBadge.className = `text-[11px] font-bold px-2 py-0.5 rounded-full border ${meta.pillBg}`;
+            fcBadge.textContent = `${meta.emoji} ${meta.num} · ${meta.label}`;
+          }
+        }
+        const drillBar = document.getElementById('drill-temp-bar');
+        if (drillBar && drillCurrent) {
+          const live = vocab.find(w => w.id === drillCurrent.id) || drillCurrent;
+          drillBar.innerHTML = renderTempPickerHtml(live.id, live.temp);
+        }
+        const walkBar = document.getElementById('walk-temp-bar');
+        if (walkBar && walkQueue.length > 0) {
+          const safeIdx = Math.min(walkIndex, walkQueue.length - 1);
+          const live = vocab.find(w => w.id === walkQueue[safeIdx].id) || walkQueue[safeIdx];
+          walkBar.innerHTML = renderTempPickerHtml(live.id, live.temp, { dark: true });
+        }
+      }
+
+      function getLessonFilteredDeck() {
         if (globalFilter === 'all') return vocab.slice();
-        if (globalFilter === 'review') return vocab.filter(w => w.needsReview);
         if (globalFilter.startsWith('lesson:')) {
           const lesson = globalFilter.slice(7);
           return vocab.filter(w => w.lesson === lesson);
@@ -1119,11 +1334,67 @@ hablar - to speak"></textarea>
         return vocab.slice();
       }
 
+      function matchesTempFilter(item, filterVal) {
+        const t = normalizeTemp(item.temp);
+        if (filterVal === 'all' || filterVal === 'smart') return true;
+        if (filterVal === '1-2') return t <= 2;
+        if (filterVal === '1-3') return t <= 3;
+        const exact = parseInt(filterVal, 10);
+        if (exact >= 1 && exact <= 5) return t === exact;
+        return true;
+      }
+
+      function getActiveDeck() {
+        return getLessonFilteredDeck().filter(w => matchesTempFilter(w, globalTempFilter));
+      }
+
+      function buildWeightedQueue(deck) {
+        if (deck.length <= 1) return deck.slice();
+        const remaining = deck.slice();
+        const result = [];
+        while (remaining.length > 0) {
+          let totalWeight = 0;
+          for (let i = 0; i < remaining.length; i++) {
+            totalWeight += getTempMeta(remaining[i].temp).weight;
+          }
+          let r = Math.random() * totalWeight;
+          let pickedIdx = remaining.length - 1;
+          for (let i = 0; i < remaining.length; i++) {
+            r -= getTempMeta(remaining[i].temp).weight;
+            if (r <= 0) {
+              pickedIdx = i;
+              break;
+            }
+          }
+          result.push(remaining.splice(pickedIdx, 1)[0]);
+        }
+        return result;
+      }
+
+      function pickWeightedWord(pool) {
+        if (pool.length === 0) return null;
+        if (pool.length === 1) return pool[0];
+        let totalWeight = 0;
+        const weights = pool.map(w => {
+          const wt = globalTempFilter === 'smart'
+            ? getTempMeta(w.temp).weight
+            : Math.max(1, 6 - normalizeTemp(w.temp));
+          totalWeight += wt;
+          return wt;
+        });
+        let r = Math.random() * totalWeight;
+        for (let i = 0; i < pool.length; i++) {
+          r -= weights[i];
+          if (r <= 0) return pool[i];
+        }
+        return pool[pool.length - 1];
+      }
+
       /* ---------------------------------------------------------------
          4. STORAGE & SAFE MERGE
       --------------------------------------------------------------- */
       function wordSignature(item) {
-        return `${(item.article || '').toLowerCase()}|${(item.word || '').toLowerCase()}|${(item.lesson || '').toLowerCase()}`;
+        return spanishWordKey(item && item.word);
       }
 
       function mergeDefaultDecks(existingList) {
@@ -1132,9 +1403,10 @@ hablar - to speak"></textarea>
         let addedCount = 0;
         const merged = existingList.slice();
         defaults.forEach(item => {
-          if (!existingSigs.has(wordSignature(item))) {
+          const sig = wordSignature(item);
+          if (!existingSigs.has(sig)) {
             merged.push(item);
-            existingSigs.add(wordSignature(item));
+            existingSigs.add(sig);
             addedCount++;
           }
         });
@@ -1147,18 +1419,29 @@ hablar - to speak"></textarea>
           if (raw) {
             const parsed = JSON.parse(raw);
             if (Array.isArray(parsed) && parsed.length > 0) {
-              vocab = parsed.map(item => ({
-                ...item,
-                article: item.article || '',
-                gender: getGenderFromArticle(item.article)
-              }));
+              let needsMigrationSave = false;
+              vocab = parsed.map(item => {
+                const hasValidTemp = Number.isInteger(item.temp) && item.temp >= 1 && item.temp <= 5;
+                if (!hasValidTemp || 'needsReview' in item) needsMigrationSave = true;
+                const { needsReview, ...rest } = item;
+                return {
+                  ...rest,
+                  article: item.article || '',
+                  gender: getGenderFromArticle(item.article),
+                  temp: hasValidTemp ? item.temp : 1,
+                  correctStreak: Number(item.correctStreak) || 0,
+                  correctCount: Number(item.correctCount) || 0,
+                  wrongCount: Number(item.wrongCount) || 0
+                };
+              });
               // One-time safe merge so existing users get "La sala de clase" without losing their words
               if (!localStorage.getItem(MERGE_FLAG_KEY)) {
                 const { merged } = mergeDefaultDecks(vocab);
                 vocab = merged;
                 localStorage.setItem(MERGE_FLAG_KEY, '1');
-                saveVocab();
+                needsMigrationSave = true;
               }
+              if (needsMigrationSave) saveVocab();
               // Ensure default filter exists; fallback to 'all' if user deleted it
               if (!vocab.some(w => w.lesson === DEFAULT_LESSON)) {
                 globalFilter = 'all';
@@ -1284,22 +1567,24 @@ hablar - to speak"></textarea>
         let skippedDuplicates = 0;
 
         if (existingTarget) {
-          // Index existing words in the target lesson by exact article|word|english signature
+          // Index existing words in the target lesson by normalized Spanish word alone
           const targetMap = new Map();
           vocab.forEach(w => {
             if (w.lesson === newName) {
-              const key = `${(w.article || '').toLowerCase()}|${(w.word || '').toLowerCase()}|${(w.english || '').toLowerCase()}`;
-              targetMap.set(key, w);
+              targetMap.set(spanishWordKey(w.word), w);
             }
           });
 
           const nextVocab = [];
           vocab.forEach(w => {
             if (w.lesson === oldName) {
-              const key = `${(w.article || '').toLowerCase()}|${(w.word || '').toLowerCase()}|${(w.english || '').toLowerCase()}`;
+              const key = spanishWordKey(w.word);
               if (targetMap.has(key)) {
-                // Keep existing word in target, preserving needsReview if either was flagged
-                if (w.needsReview) targetMap.get(key).needsReview = true;
+                const existing = targetMap.get(key);
+                existing.english = mergeEnglishMeanings(existing.english, w.english);
+                existing.temp = Math.min(normalizeTemp(existing.temp), normalizeTemp(w.temp));
+                existing.correctCount = (existing.correctCount || 0) + (w.correctCount || 0);
+                existing.wrongCount = (existing.wrongCount || 0) + (w.wrongCount || 0);
                 skippedDuplicates++;
               } else {
                 w.lesson = newName;
@@ -1412,14 +1697,170 @@ hablar - to speak"></textarea>
       }
 
       /* ---------------------------------------------------------------
-         7. GLOBAL CHROME: LESSON FILTER BAR & NAVIGATION
+         6C. FIND & MERGE DUPLICATES MODAL (BY SPANISH WORD ALONE)
+      --------------------------------------------------------------- */
+      function getDuplicateGroups() {
+        const byKey = new Map();
+        vocab.forEach(w => {
+          const key = spanishWordKey(w.word);
+          if (!key) return;
+          if (!byKey.has(key)) byKey.set(key, []);
+          byKey.get(key).push(w);
+        });
+        const groups = [];
+        byKey.forEach((items, key) => {
+          if (items.length > 1) groups.push({ key, items });
+        });
+        return groups.sort((a, b) => a.key.localeCompare(b.key));
+      }
+
+      function openDuplicatesModal() {
+        renderDuplicatesModal();
+        document.getElementById('duplicates-modal').classList.remove('hidden');
+      }
+
+      function closeDuplicatesModal() {
+        document.getElementById('duplicates-modal').classList.add('hidden');
+      }
+
+      function mergeDuplicateGroupByKey(key, silent = false) {
+        const matches = vocab.filter(w => spanishWordKey(w.word) === key);
+        if (matches.length <= 1) return 0;
+
+        // Keep the first occurrence (prefer one with an article if another lacks one)
+        const primary = matches.find(w => w.article) || matches[0];
+        let combinedEnglish = primary.english;
+        let hottestTemp = normalizeTemp(primary.temp);
+        let totalCorrect = Number(primary.correctCount) || 0;
+        let totalWrong = Number(primary.wrongCount) || 0;
+
+        matches.forEach(w => {
+          if (w.id === primary.id) return;
+          combinedEnglish = mergeEnglishMeanings(combinedEnglish, w.english);
+          hottestTemp = Math.min(hottestTemp, normalizeTemp(w.temp));
+          totalCorrect += Number(w.correctCount) || 0;
+          totalWrong += Number(w.wrongCount) || 0;
+        });
+
+        primary.english = combinedEnglish;
+        primary.temp = hottestTemp;
+        primary.correctCount = totalCorrect;
+        primary.wrongCount = totalWrong;
+
+        const removeIds = new Set(matches.filter(w => w.id !== primary.id).map(w => w.id));
+        vocab = vocab.filter(w => !removeIds.has(w.id));
+
+        if (!silent) {
+          saveVocab();
+          renderWordBank();
+          buildTypeQueue();
+          loadNextMcQuestion();
+          buildFlashcardDeck(false);
+          loadNextDrillWord();
+          resetWalkQueue(true);
+          renderDuplicatesModal();
+          showToast(`Merged ${matches.length} entries for "${primary.word}"`);
+        }
+        return removeIds.size;
+      }
+
+      function mergeAllDuplicateGroups() {
+        const groups = getDuplicateGroups();
+        if (groups.length === 0) return;
+        let removedTotal = 0;
+        groups.forEach(g => {
+          removedTotal += mergeDuplicateGroupByKey(g.key, true);
+        });
+        saveVocab();
+        renderWordBank();
+        buildTypeQueue();
+        loadNextMcQuestion();
+        buildFlashcardDeck(false);
+        loadNextDrillWord();
+        resetWalkQueue(true);
+        renderDuplicatesModal();
+        showToast(`Merged ${groups.length} duplicate group${groups.length === 1 ? '' : 's'} (${removedTotal} extra entr${removedTotal === 1 ? 'y' : 'ies'} removed)`);
+      }
+
+      function renderDuplicatesModal() {
+        const listEl = document.getElementById('duplicates-modal-list');
+        const mergeAllBtn = document.getElementById('duplicates-merge-all-btn');
+        const groups = getDuplicateGroups();
+
+        if (groups.length === 0) {
+          mergeAllBtn.classList.add('hidden');
+          listEl.innerHTML = `
+            <div class="text-center py-8 space-y-2">
+              <p class="text-2xl">✨</p>
+              <p class="text-sm font-bold text-stone-800">No duplicate Spanish words found!</p>
+              <p class="text-xs text-stone-500">Every Spanish word in your Word Bank is unique.</p>
+            </div>
+          `;
+          return;
+        }
+
+        mergeAllBtn.classList.remove('hidden');
+        mergeAllBtn.textContent = `Merge All (${groups.length})`;
+
+        listEl.innerHTML = groups
+          .map(g => {
+            const primary = g.items.find(w => w.article) || g.items[0];
+            let mergedEng = primary.english;
+            let hottest = normalizeTemp(primary.temp);
+            g.items.forEach(w => {
+              mergedEng = mergeEnglishMeanings(mergedEng, w.english);
+              hottest = Math.min(hottest, normalizeTemp(w.temp));
+            });
+            const hotMeta = getTempMeta(hottest);
+
+            const rowsHtml = g.items
+              .map(w => {
+                const tMeta = getTempMeta(w.temp);
+                return `
+                  <div class="flex items-center justify-between gap-2 text-xs bg-white px-2.5 py-1.5 rounded-lg border border-stone-200/70">
+                    <div class="min-w-0 truncate">
+                      <span class="font-bold text-stone-800">${escapeHtml(formatFullSpanish(w))}</span>
+                      <span class="text-stone-400 mx-1">—</span>
+                      <span class="text-stone-600">${escapeHtml(w.english)}</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <span class="text-[10px] text-stone-400 max-w-[100px] truncate">${escapeHtml(w.lesson || '')}</span>
+                      <span class="text-[10px] font-bold px-1.5 py-0.5 rounded border ${tMeta.pillBg}">${tMeta.emoji}${tMeta.num}</span>
+                    </div>
+                  </div>
+                `;
+              })
+              .join('');
+
+            return `
+              <div class="bg-stone-50/80 rounded-2xl border border-stone-200 p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <span class="text-sm font-extrabold text-stone-900">${escapeHtml(primary.word)}</span>
+                    <span class="ml-1.5 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">${g.items.length} copies</span>
+                  </div>
+                  <button type="button" data-merge-dup-key="${escapeHtml(g.key)}" class="shrink-0 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors">
+                    Merge
+                  </button>
+                </div>
+                <div class="space-y-1">${rowsHtml}</div>
+                <p class="text-[11px] text-stone-500">
+                  Result: <strong class="text-stone-700">${escapeHtml(formatFullSpanish(primary))}</strong> — ${escapeHtml(mergedEng)} (${hotMeta.emoji} ${hotMeta.num} · ${hotMeta.label})
+                </p>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      /* ---------------------------------------------------------------
+         7. GLOBAL CHROME: LESSON & TEMPERATURE FILTER BAR & NAVIGATION
       --------------------------------------------------------------- */
       function renderGlobalChrome() {
         document.getElementById('header-word-count').textContent =
           vocab.length === 1 ? '1 word' : `${vocab.length} words`;
 
         const lessons = getUniqueLessons();
-        const reviewCount = vocab.filter(w => w.needsReview).length;
 
         // Lesson suggestions datalist & quick-pick dropdowns
         document.getElementById('lesson-suggestions').innerHTML = lessons
@@ -1441,6 +1882,7 @@ hablar - to speak"></textarea>
         }
 
         // Validate current globalFilter
+        if (globalFilter === 'review') globalFilter = 'all';
         if (globalFilter.startsWith('lesson:')) {
           const targetLesson = globalFilter.slice(7);
           if (!lessons.includes(targetLesson)) {
@@ -1459,16 +1901,60 @@ hablar - to speak"></textarea>
 
         selectEl.innerHTML = `
           <option value="all">All Words (${vocab.length})</option>
-          <option value="review">Needs Review (${reviewCount})</option>
           ${lessons.length > 0 ? `<optgroup label="Lessons (${lessons.length})">${lessonGroupHtml}</optgroup>` : ''}
         `;
         selectEl.value = globalFilter;
+
+        // Build Global Temperatura Dropdown (counts scoped to selected lesson)
+        const tempSelectEl = document.getElementById('global-temp-select');
+        if (tempSelectEl) {
+          const lessonDeck = getLessonFilteredDeck();
+          const c1 = lessonDeck.filter(w => normalizeTemp(w.temp) === 1).length;
+          const c2 = lessonDeck.filter(w => normalizeTemp(w.temp) === 2).length;
+          const c3 = lessonDeck.filter(w => normalizeTemp(w.temp) === 3).length;
+          const c4 = lessonDeck.filter(w => normalizeTemp(w.temp) === 4).length;
+          const c5 = lessonDeck.filter(w => normalizeTemp(w.temp) === 5).length;
+
+          tempSelectEl.innerHTML = `
+            <option value="all">All Temps (${lessonDeck.length})</option>
+            <option value="smart">🌡️ Smart Mix (${lessonDeck.length})</option>
+            <option value="1">🔥 1 · Caliente only (${c1})</option>
+            <option value="1-2">🔥🟠 1–2 · Hot & Warm (${c1 + c2})</option>
+            <option value="1-3">1–3 · Active (${c1 + c2 + c3})</option>
+            <optgroup label="Single Tier">
+              <option value="2">🟠 2 · Tibio (${c2})</option>
+              <option value="3">🟡 3 · Templado (${c3})</option>
+              <option value="4">🩵 4 · Fresco (${c4})</option>
+              <option value="5">❄️ 5 · Frío (${c5})</option>
+            </optgroup>
+          `;
+          tempSelectEl.value = globalTempFilter;
+        }
+
+        // Update Duplicates button badge in Word Bank
+        const dupBtn = document.getElementById('find-duplicates-btn');
+        if (dupBtn) {
+          const dupCount = getDuplicateGroups().length;
+          dupBtn.textContent = dupCount > 0 ? `Duplicates (${dupCount})` : 'Duplicates';
+          dupBtn.className = dupCount > 0
+            ? 'px-2.5 py-1.5 rounded-lg bg-amber-100 border border-amber-300 hover:bg-amber-200 text-xs font-bold text-amber-900 transition-colors'
+            : 'px-2.5 py-1.5 rounded-lg bg-white border border-stone-200 hover:bg-stone-50 text-xs font-semibold text-stone-600 transition-colors';
+        }
       }
 
       function setGlobalFilter(newFilter) {
         globalFilter = newFilter;
         renderGlobalChrome();
-        // Rebuild decks for active & background modes cleanly
+        rebuildAllDecks();
+      }
+
+      function setGlobalTempFilter(newTempFilter) {
+        globalTempFilter = newTempFilter;
+        renderGlobalChrome();
+        rebuildAllDecks();
+      }
+
+      function rebuildAllDecks() {
         buildTypeQueue();
         loadNextMcQuestion();
         buildFlashcardDeck(false);
@@ -1533,10 +2019,13 @@ hablar - to speak"></textarea>
       --------------------------------------------------------------- */
       function buildTypeQueue() {
         const deck = getActiveDeck();
-        // Prioritize Needs Review words first, shuffled within groups
-        const review = shuffleArray(deck.filter(w => w.needsReview));
-        const regular = shuffleArray(deck.filter(w => !w.needsReview));
-        typeQueue = [...review, ...regular];
+        if (globalTempFilter === 'smart') {
+          typeQueue = buildWeightedQueue(deck);
+        } else {
+          // Group hotter words slightly earlier while still shuffling within tiers
+          const byTier = [1, 2, 3, 4, 5].flatMap(t => shuffleArray(deck.filter(w => normalizeTemp(w.temp) === t)));
+          typeQueue = byTier;
+        }
         typeIndex = 0;
         loadTypeCard();
       }
@@ -1595,9 +2084,9 @@ hablar - to speak"></textarea>
         typeHintLevel = 0;
 
         document.getElementById('type-lesson-badge').textContent = typeCurrent.lesson || 'General';
-        document.getElementById('type-review-badge').classList.toggle('hidden', !typeCurrent.needsReview);
         document.getElementById('type-queue-pos').textContent = `${typeIndex + 1} / ${typeQueue.length}`;
         document.getElementById('type-prompt').textContent = typeCurrent.english;
+        document.getElementById('type-temp-bar').innerHTML = renderTempPickerHtml(typeCurrent.id, typeCurrent.temp);
 
         // Reset Hint
         document.getElementById('type-hint-display').classList.add('hidden');
@@ -1711,12 +2200,17 @@ hablar - to speak"></textarea>
         if (exactMatch) {
           typeCorrect++;
           typeStreak++;
+          let tempNote = '';
           if (targetObj) {
-            if (!typeRevealed) targetObj.needsReview = false;
-            targetObj.correctCount = (targetObj.correctCount || 0) + 1;
+            const outcome = !typeRevealed ? recordWordOutcome(targetObj, true) : { changed: false };
             saveVocab();
+            refreshInlineTempBars();
+            if (outcome.changed) {
+              const m = getTempMeta(outcome.newTemp);
+              tempNote = ` <span class="text-xs opacity-80 ml-1">(${m.emoji} cooled to ${m.num} · ${m.label})</span>`;
+            }
           }
-          showTypeFeedback('correct', `¡Correcto! ${answerPill}`);
+          showTypeFeedback('correct', `¡Correcto! ${answerPill}${tempNote}`);
           finalizeTypeQuestion(true);
           return;
         }
@@ -1724,27 +2218,37 @@ hablar - to speak"></textarea>
         if (looseMatch && !strictAccents) {
           typeCorrect++;
           typeStreak++;
+          let tempNote = '';
           if (targetObj) {
-            if (!typeRevealed) targetObj.needsReview = false;
-            targetObj.correctCount = (targetObj.correctCount || 0) + 1;
+            const outcome = !typeRevealed ? recordWordOutcome(targetObj, true) : { changed: false };
             saveVocab();
+            refreshInlineTempBars();
+            if (outcome.changed) {
+              const m = getTempMeta(outcome.newTemp);
+              tempNote = ` <span class="text-xs opacity-80 ml-1">(${m.emoji} cooled to ${m.num} · ${m.label})</span>`;
+            }
           }
-          showTypeFeedback('correct', `Correct! Note the accent: ${answerPill}`);
+          showTypeFeedback('correct', `Correct! Note the accent: ${answerPill}${tempNote}`);
           finalizeTypeQuestion(true);
           return;
         }
 
-        // Incorrect -> Mark Needs Review
+        // Incorrect -> Heat up temperature
         typeStreak = 0;
+        let hotNote = '';
         if (targetObj) {
-          targetObj.needsReview = true;
-          targetObj.wrongCount = (targetObj.wrongCount || 0) + 1;
+          const outcome = recordWordOutcome(targetObj, false);
           saveVocab();
+          refreshInlineTempBars();
+          if (outcome.changed) {
+            const m = getTempMeta(outcome.newTemp);
+            hotNote = ` <span class="text-xs opacity-80 ml-1">(${m.emoji} heated to ${m.num} · ${m.label})</span>`;
+          }
         }
 
         // Diagnostic 1: Strict accents failure
         if (looseMatch && strictAccents) {
-          showTypeFeedback('warn', `Almost! Check the accent marks — it's ${answerPill}`);
+          showTypeFeedback('warn', `Almost! Check the accent marks — it's ${answerPill}${hotNote}`);
           finalizeTypeQuestion(false);
           return;
         }
@@ -1759,7 +2263,7 @@ hablar - to speak"></textarea>
           if (stripAccents(userNorm) === stripAccents(wordOnlyNorm)) {
             showTypeFeedback(
               'warn',
-              `Close! Right word, don't forget the article — it's ${answerPill}`
+              `Close! Right word, don't forget the article — it's ${answerPill}${hotNote}`
             );
             finalizeTypeQuestion(false);
             return;
@@ -1769,7 +2273,7 @@ hablar - to speak"></textarea>
           if (VALID_ARTICLES.includes(userFirst) && stripAccents(userRest) === stripAccents(wordOnlyNorm)) {
             showTypeFeedback(
               'warn',
-              `Close! Right word, wrong article — it's ${answerPill}, not <em class="line-through opacity-80">${escapeHtml(rawUser.trim())}</em>`
+              `Close! Right word, wrong article — it's ${answerPill}, not <em class="line-through opacity-80">${escapeHtml(rawUser.trim())}</em>${hotNote}`
             );
             finalizeTypeQuestion(false);
             return;
@@ -1777,7 +2281,7 @@ hablar - to speak"></textarea>
         }
 
         // Diagnostic 3: General spelling mismatch
-        showTypeFeedback('error', `Not quite — it's ${answerPill}`);
+        showTypeFeedback('error', `Not quite — it's ${answerPill}${hotNote}`);
         finalizeTypeQuestion(false);
       }
 
@@ -1798,16 +2302,21 @@ hablar - to speak"></textarea>
         typeTotal++;
 
         const targetObj = vocab.find(w => w.id === typeCurrent.id);
+        let hotNote = '';
         if (targetObj) {
-          targetObj.needsReview = true;
-          targetObj.wrongCount = (targetObj.wrongCount || 0) + 1;
+          const outcome = recordWordOutcome(targetObj, false);
           saveVocab();
+          refreshInlineTempBars();
+          if (outcome.changed) {
+            const m = getTempMeta(outcome.newTemp);
+            hotNote = ` (${m.emoji} heated to ${m.num} · ${m.label})`;
+          }
         }
 
         const fullExpected = formatFullSpanish(typeCurrent);
         const badgeClass = getBadgeClasses(typeCurrent.gender);
         const answerPill = `<span class="inline-block px-2 py-0.5 rounded-lg border font-bold ${badgeClass}">${escapeHtml(fullExpected)}</span>`;
-        showTypeFeedback('warn', `Revealed: ${answerPill} <span class="text-xs opacity-75 ml-1">(flagged for review)</span>`);
+        showTypeFeedback('warn', `Revealed: ${answerPill}${hotNote ? `<span class="text-xs opacity-75 ml-1">${hotNote}</span>` : ''}`);
         finalizeTypeQuestion(false);
       }
 
@@ -1844,16 +2353,11 @@ hablar - to speak"></textarea>
         card.classList.remove('hidden');
         empty.classList.add('hidden');
 
-        // Pick next word, avoiding immediate repeat & weighting Needs Review
+        // Pick next word, avoiding immediate repeat & weighting by temperature
         const pool = deck.length > 1 && mcCurrent
           ? deck.filter(w => w.id !== mcCurrent.id)
           : deck;
-        const weighted = [];
-        pool.forEach(w => {
-          weighted.push(w);
-          if (w.needsReview) weighted.push(w);
-        });
-        mcCurrent = weighted[Math.floor(Math.random() * weighted.length)];
+        mcCurrent = pickWeightedWord(pool);
         mcAnswered = false;
 
         // Build 3 distractors (preferring same lesson first, then full word bank)
@@ -1868,6 +2372,7 @@ hablar - to speak"></textarea>
 
         // Render Prompt
         document.getElementById('mc-lesson-badge').textContent = mcCurrent.lesson || 'General';
+        document.getElementById('mc-temp-bar').innerHTML = renderTempPickerHtml(mcCurrent.id, mcCurrent.temp);
         const promptLabel = document.getElementById('mc-prompt-label');
         const promptEl = document.getElementById('mc-prompt');
         const audioBtn = document.getElementById('mc-audio-btn');
@@ -1939,12 +2444,18 @@ hablar - to speak"></textarea>
         if (isCorrect) {
           mcCorrect++;
           mcStreak++;
+          let tempNote = '';
           if (targetObj) {
-            targetObj.correctCount = (targetObj.correctCount || 0) + 1;
+            const outcome = recordWordOutcome(targetObj, true);
             saveVocab();
+            refreshInlineTempBars();
+            if (outcome.changed) {
+              const m = getTempMeta(outcome.newTemp);
+              tempNote = ` (${m.emoji} cooled to ${m.num} · ${m.label})`;
+            }
           }
           fb.className = 'rounded-2xl p-3 text-center text-sm font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
-          fb.innerHTML = `¡Correcto! ${escapeHtml(formatFullSpanish(mcCurrent))} — ${escapeHtml(mcCurrent.english)}`;
+          fb.innerHTML = `¡Correcto! ${escapeHtml(formatFullSpanish(mcCurrent))} — ${escapeHtml(mcCurrent.english)}${tempNote}`;
           fb.classList.remove('hidden');
 
           mcAutoTimer = setTimeout(() => {
@@ -1952,13 +2463,18 @@ hablar - to speak"></textarea>
           }, 1050);
         } else {
           mcStreak = 0;
+          let hotNote = '';
           if (targetObj) {
-            targetObj.needsReview = true;
-            targetObj.wrongCount = (targetObj.wrongCount || 0) + 1;
+            const outcome = recordWordOutcome(targetObj, false);
             saveVocab();
+            refreshInlineTempBars();
+            if (outcome.changed) {
+              const m = getTempMeta(outcome.newTemp);
+              hotNote = ` — ${m.emoji} heated to ${m.num} · ${m.label}`;
+            }
           }
           fb.className = 'rounded-2xl p-3 text-center text-sm font-semibold bg-rose-50 text-rose-700 border border-rose-200';
-          fb.innerHTML = `Correct answer: <strong>${escapeHtml(formatFullSpanish(mcCurrent))}</strong> (${escapeHtml(mcCurrent.english)}) — flagged for review`;
+          fb.innerHTML = `Correct answer: <strong>${escapeHtml(formatFullSpanish(mcCurrent))}</strong> (${escapeHtml(mcCurrent.english)})${hotNote}`;
           fb.classList.remove('hidden');
           document.getElementById('mc-next-wrap').classList.remove('hidden');
         }
@@ -1972,11 +2488,14 @@ hablar - to speak"></textarea>
       --------------------------------------------------------------- */
       function buildFlashcardDeck(shouldShuffle = false) {
         const items = getActiveDeck();
-        const review = items.filter(w => w.needsReview);
-        const regular = items.filter(w => !w.needsReview);
-        fcQueue = shouldShuffle
-          ? [...shuffleArray(review), ...shuffleArray(regular)]
-          : [...review, ...regular];
+        if (globalTempFilter === 'smart') {
+          fcQueue = buildWeightedQueue(items);
+        } else if (shouldShuffle) {
+          fcQueue = shuffleArray(items);
+        } else {
+          // Order hotter words first when not shuffled
+          fcQueue = items.slice().sort((a, b) => normalizeTemp(a.temp) - normalizeTemp(b.temp));
+        }
         fcIndex = 0;
         fcFlipped = false;
         fcSessionMissed = 0;
@@ -1985,6 +2504,7 @@ hablar - to speak"></textarea>
 
       function renderFlashcard() {
         const cardWrapper = document.getElementById('fc-card-wrapper');
+        const tempBarWrap = document.getElementById('fc-temp-bar-wrap');
         const gradeControls = document.getElementById('fc-grade-controls');
         const emptyState = document.getElementById('fc-empty-state');
         const cardEl = document.getElementById('fc-card');
@@ -1993,14 +2513,13 @@ hablar - to speak"></textarea>
 
         if (fcQueue.length === 0) {
           cardWrapper.classList.add('hidden');
+          tempBarWrap.classList.add('hidden');
           gradeControls.classList.add('hidden');
           emptyState.classList.remove('hidden');
           document.getElementById('fc-empty-icon').textContent = '📚';
           document.getElementById('fc-empty-title').textContent = 'No cards in this deck';
           document.getElementById('fc-empty-desc').textContent =
-            globalFilter === 'review'
-              ? 'No words are currently marked as "Needs Review". Great job!'
-              : 'Select another lesson above or add new words.';
+            'No words match the selected Lesson and Temperature filter. Try another filter above.';
           document.getElementById('fc-restart-btn').textContent = 'Show All Words';
           document.getElementById('fc-review-missed-btn').classList.add('hidden');
           progressText.textContent = '0 / 0';
@@ -2010,26 +2529,28 @@ hablar - to speak"></textarea>
 
         if (fcIndex >= fcQueue.length) {
           cardWrapper.classList.add('hidden');
+          tempBarWrap.classList.add('hidden');
           gradeControls.classList.add('hidden');
           emptyState.classList.remove('hidden');
           document.getElementById('fc-empty-icon').textContent = '✓';
           document.getElementById('fc-empty-title').textContent = 'Session Complete!';
           document.getElementById('fc-empty-desc').textContent =
             fcSessionMissed > 0
-              ? `You finished this deck and flagged ${fcSessionMissed} card${fcSessionMissed === 1 ? '' : 's'} for extra practice.`
+              ? `You finished this deck and heated up ${fcSessionMissed} card${fcSessionMissed === 1 ? '' : 's'} for extra practice.`
               : `Awesome work! You cleared every card in this deck.`;
           document.getElementById('fc-restart-btn').textContent = 'Study Again';
-          document.getElementById('fc-review-missed-btn').classList.toggle('hidden', !vocab.some(w => w.needsReview));
+          document.getElementById('fc-review-missed-btn').classList.toggle('hidden', !vocab.some(w => normalizeTemp(w.temp) === 1));
           progressText.textContent = `${fcQueue.length} / ${fcQueue.length}`;
           progressBar.style.width = '100%';
           return;
         }
 
         cardWrapper.classList.remove('hidden');
+        tempBarWrap.classList.remove('hidden');
         gradeControls.classList.remove('hidden');
         emptyState.classList.add('hidden');
 
-        const item = fcQueue[fcIndex];
+        const item = vocab.find(w => w.id === fcQueue[fcIndex].id) || fcQueue[fcIndex];
         cardEl.classList.toggle('rotate-y-180', fcFlipped);
 
         progressText.textContent = `${fcIndex + 1} / ${fcQueue.length}`;
@@ -2037,7 +2558,11 @@ hablar - to speak"></textarea>
 
         document.getElementById('fc-front-meta').textContent = item.lesson || 'General';
         document.getElementById('fc-back-meta').textContent = item.lesson || 'General';
-        document.getElementById('fc-review-badge').classList.toggle('hidden', !item.needsReview);
+        const tMeta = getTempMeta(item.temp);
+        const fcBadge = document.getElementById('fc-temp-badge');
+        fcBadge.className = `text-[11px] font-bold px-2 py-0.5 rounded-full border ${tMeta.pillBg}`;
+        fcBadge.textContent = `${tMeta.emoji} ${tMeta.num} · ${tMeta.label}`;
+        document.getElementById('fc-temp-bar').innerHTML = renderTempPickerHtml(item.id, item.temp);
 
         const badgeClass = getBadgeClasses(item.gender);
         const spanishRichHtml = item.article
@@ -2078,18 +2603,21 @@ hablar - to speak"></textarea>
         const current = fcQueue[fcIndex];
         const target = vocab.find(w => w.id === current.id);
         if (target) {
-          if (gotIt) {
-            target.needsReview = false;
-            target.correctCount = (target.correctCount || 0) + 1;
-          } else {
-            target.needsReview = true;
-            target.wrongCount = (target.wrongCount || 0) + 1;
+          const outcome = recordWordOutcome(target, gotIt);
+          if (!gotIt) {
             fcSessionMissed++;
             // Re-queue 3 slots ahead so you practice missed cards sooner
             const reinsertPos = Math.min(fcIndex + 3, fcQueue.length);
             fcQueue.splice(reinsertPos, 0, target);
           }
           saveVocab();
+          if (outcome.changed) {
+            const m = getTempMeta(outcome.newTemp);
+            showToast(
+              `${formatFullSpanish(target)} ${outcome.direction === 'cooler' ? 'cooled' : 'heated'} → ${m.emoji} ${m.num} · ${m.label}`,
+              'info'
+            );
+          }
         }
         fcFlipped = false;
         fcIndex++;
@@ -2122,18 +2650,14 @@ hablar - to speak"></textarea>
         const candidates = pool.length > 1 && drillCurrent
           ? pool.filter(w => w.id !== drillCurrent.id)
           : pool;
-        const weighted = [];
-        candidates.forEach(w => {
-          weighted.push(w);
-          if (w.needsReview) weighted.push(w);
-        });
 
-        drillCurrent = weighted[Math.floor(Math.random() * weighted.length)];
+        drillCurrent = pickWeightedWord(candidates);
         drillAnswered = false;
 
         document.getElementById('drill-lesson-badge').textContent = drillCurrent.lesson || 'General';
         document.getElementById('drill-noun').textContent = drillCurrent.word;
         document.getElementById('drill-english').textContent = drillCurrent.english;
+        document.getElementById('drill-temp-bar').innerHTML = renderTempPickerHtml(drillCurrent.id, drillCurrent.temp);
 
         const blankEl = document.getElementById('drill-blank');
         blankEl.textContent = '___';
@@ -2167,14 +2691,20 @@ hablar - to speak"></textarea>
         if (isCorrect) {
           drillCorrect++;
           drillStreak++;
+          let tempNote = '';
           if (target) {
-            target.correctCount = (target.correctCount || 0) + 1;
+            const outcome = recordWordOutcome(target, true);
             saveVocab();
+            refreshInlineTempBars();
+            if (outcome.changed) {
+              const m = getTempMeta(outcome.newTemp);
+              tempNote = ` (${m.emoji} cooled to ${m.num} · ${m.label})`;
+            }
           }
 
           blankEl.textContent = drillCurrent.article;
           blankEl.className = 'inline-flex items-center justify-center min-w-[70px] px-3 py-1 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-700 transition-all';
-          feedbackEl.innerHTML = `<span class="text-emerald-600">¡Correcto! ${escapeHtml(formatFullSpanish(drillCurrent))}</span>`;
+          feedbackEl.innerHTML = `<span class="text-emerald-600">¡Correcto! ${escapeHtml(formatFullSpanish(drillCurrent))}${tempNote}</span>`;
 
           document.querySelectorAll('.drill-opt-btn').forEach(btn => {
             btn.disabled = true;
@@ -2190,16 +2720,21 @@ hablar - to speak"></textarea>
           }, 950);
         } else {
           drillStreak = 0;
+          let hotNote = '';
           if (target) {
-            target.needsReview = true;
-            target.wrongCount = (target.wrongCount || 0) + 1;
+            const outcome = recordWordOutcome(target, false);
             saveVocab();
+            refreshInlineTempBars();
+            if (outcome.changed) {
+              const m = getTempMeta(outcome.newTemp);
+              hotNote = ` — ${m.emoji} heated to ${m.num} · ${m.label}`;
+            }
           }
 
           const badgeClass = getBadgeClasses(drillCurrent.gender);
           blankEl.textContent = drillCurrent.article;
           blankEl.className = `inline-flex items-center justify-center min-w-[70px] px-3 py-1 rounded-2xl border-2 ${badgeClass} transition-all`;
-          feedbackEl.innerHTML = `<span class="text-rose-600">It's <strong class="underline">${escapeHtml(formatFullSpanish(drillCurrent))}</strong> — flagged for review</span>`;
+          feedbackEl.innerHTML = `<span class="text-rose-600">It's <strong class="underline">${escapeHtml(formatFullSpanish(drillCurrent))}</strong>${hotNote}</span>`;
 
           document.querySelectorAll('.drill-opt-btn').forEach(btn => {
             btn.disabled = true;
@@ -2389,10 +2924,13 @@ hablar - to speak"></textarea>
       }
 
       function getWalkDeckLabel() {
-        if (globalFilter === 'all') return 'All Words';
-        if (globalFilter === 'review') return 'Needs Review';
-        if (globalFilter.startsWith('lesson:')) return globalFilter.slice(7);
-        return 'Selected Deck';
+        const lessonPart = globalFilter.startsWith('lesson:') ? globalFilter.slice(7) : 'All Words';
+        if (globalTempFilter === 'all') return lessonPart;
+        if (globalTempFilter === 'smart') return `${lessonPart} · Smart Mix`;
+        if (globalTempFilter === '1-2') return `${lessonPart} · Hot & Warm`;
+        if (globalTempFilter === '1-3') return `${lessonPart} · Active (1–3)`;
+        const m = getTempMeta(globalTempFilter);
+        return `${lessonPart} · ${m.emoji} ${m.num} ${m.label}`;
       }
 
       function resetWalkQueue(stopPlayback = true) {
@@ -2409,7 +2947,9 @@ hablar - to speak"></textarea>
           closeWalkPocketOverlay();
         }
         const deck = getActiveDeck();
-        walkQueue = walkShuffle ? shuffleArray(deck) : deck.slice();
+        walkQueue = globalTempFilter === 'smart'
+          ? buildWeightedQueue(deck)
+          : (walkShuffle ? shuffleArray(deck) : deck.slice());
         walkIndex = 0;
         walkFinished = false;
         walkStageText = 'Ready';
@@ -2453,8 +2993,12 @@ hablar - to speak"></textarea>
         playerEl.classList.remove('hidden');
 
         const safeIdx = Math.min(walkIndex, walkQueue.length - 1);
-        const item = walkQueue[safeIdx];
+        const item = vocab.find(w => w.id === walkQueue[safeIdx].id) || walkQueue[safeIdx];
         const total = walkQueue.length;
+        const walkTempBar = document.getElementById('walk-temp-bar');
+        if (walkTempBar) {
+          walkTempBar.innerHTML = renderTempPickerHtml(item.id, item.temp, { dark: true });
+        }
 
         const counterText = walkFinished
           ? `Completed ${total} of ${total}`
@@ -2759,27 +3303,70 @@ hablar - to speak"></textarea>
       function updateBulkPreview() {
         const text = document.getElementById('bulk-textarea').value;
         const orderMode = document.getElementById('bulk-order').value;
+        const dupModeEl = document.getElementById('bulk-dup-mode');
+        const dupMode = dupModeEl ? dupModeEl.value : 'skip';
         const lines = text.split(/\r?\n/);
         parsedBulkItems = [];
 
+        const existingByKey = new Map();
+        vocab.forEach(w => {
+          const k = spanishWordKey(w.word);
+          if (k && !existingByKey.has(k)) existingByKey.set(k, w);
+        });
+        const seenInBatch = new Set();
+
         lines.forEach(line => {
           const parsed = parseBulkLine(line, orderMode);
-          if (parsed) parsedBulkItems.push(parsed);
+          if (!parsed) return;
+          const key = spanishWordKey(parsed.word);
+          const existingMatch = existingByKey.get(key) || null;
+          const dupInBatch = seenInBatch.has(key);
+          seenInBatch.add(key);
+          parsedBulkItems.push({
+            ...parsed,
+            key,
+            existingMatch,
+            dupInBatch,
+            isDuplicate: Boolean(existingMatch || dupInBatch)
+          });
         });
 
         const previewBox = document.getElementById('bulk-preview-box');
         const previewList = document.getElementById('bulk-preview-list');
         const countBadge = document.getElementById('bulk-parsed-count');
         const importBtn = document.getElementById('bulk-import-btn');
+        const dupBar = document.getElementById('bulk-dup-bar');
+        const dupSummary = document.getElementById('bulk-dup-summary');
 
         if (parsedBulkItems.length === 0) {
           previewBox.classList.add('hidden');
           return;
         }
 
+        const newCount = parsedBulkItems.filter(i => !i.isDuplicate).length;
+        const dupCount = parsedBulkItems.length - newCount;
+
         previewBox.classList.remove('hidden');
-        countBadge.textContent = `${parsedBulkItems.length} ready`;
-        importBtn.textContent = `Add ${parsedBulkItems.length} Word${parsedBulkItems.length === 1 ? '' : 's'}`;
+        countBadge.textContent = dupCount > 0
+          ? `${newCount} new · ${dupCount} dup`
+          : `${newCount} ready`;
+
+        if (dupCount > 0) {
+          dupBar.classList.remove('hidden');
+          dupSummary.textContent = `${dupCount} duplicate Spanish word${dupCount === 1 ? '' : 's'} detected`;
+          if (dupMode === 'merge') {
+            importBtn.textContent = newCount > 0
+              ? `Add ${newCount} New & Merge ${dupCount} Duplicate${dupCount === 1 ? '' : 's'}`
+              : `Merge ${dupCount} Duplicate${dupCount === 1 ? '' : 's'}`;
+          } else {
+            importBtn.textContent = newCount > 0
+              ? `Add ${newCount} New Word${newCount === 1 ? '' : 's'} (Skip ${dupCount} Dup)`
+              : `No New Words to Add (${dupCount} Dup)`;
+          }
+        } else {
+          dupBar.classList.add('hidden');
+          importBtn.textContent = `Add ${newCount} Word${newCount === 1 ? '' : 's'}`;
+        }
 
         previewList.innerHTML = parsedBulkItems
           .map(item => {
@@ -2787,11 +3374,20 @@ hablar - to speak"></textarea>
             const articleBadge = item.article
               ? `<span class="inline-block px-2 py-0.5 rounded-md text-xs font-bold border ${badgeClass}">${escapeHtml(item.article)}</span>`
               : `<span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-semibold border ${badgeClass}">other</span>`;
+            const dupNote = item.existingMatch
+              ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-200 shrink-0" title="Already in ${escapeHtml(item.existingMatch.lesson)} as &quot;${escapeHtml(item.existingMatch.english)}&quot;">Dup · ${escapeHtml(item.existingMatch.english)}</span>`
+              : (item.dupInBatch
+                  ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-200 shrink-0">Dup in paste</span>`
+                  : '');
+            const rowCls = item.isDuplicate
+              ? 'bg-amber-50/50 border-amber-200/80'
+              : 'bg-white border-stone-200/70';
             return `
-              <div class="flex items-center justify-between gap-3 bg-white px-3 py-2 rounded-xl border border-stone-200/70 text-sm">
+              <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border ${rowCls} text-sm">
                 <div class="flex items-center gap-2 min-w-0">
                   ${articleBadge}
                   <span class="font-semibold text-stone-900 truncate">${escapeHtml(item.word)}</span>
+                  ${dupNote}
                 </div>
                 <span class="text-stone-500 text-xs sm:text-sm truncate">${escapeHtml(item.english)}</span>
               </div>
@@ -2803,51 +3399,88 @@ hablar - to speak"></textarea>
       function commitBulkImport() {
         if (parsedBulkItems.length === 0) return;
         const lesson = document.getElementById('bulk-lesson').value.trim() || DEFAULT_LESSON;
+        const dupModeEl = document.getElementById('bulk-dup-mode');
+        const dupMode = dupModeEl ? dupModeEl.value : 'skip';
         const now = Date.now();
 
-        const newItems = parsedBulkItems.map((item, idx) => ({
-          id: generateId() + idx,
-          article: item.article,
-          word: item.word,
-          english: item.english,
-          lesson,
-          gender: item.gender,
-          needsReview: false,
-          correctCount: 0,
-          wrongCount: 0,
-          createdAt: now + idx
-        }));
+        const existingByKey = new Map();
+        vocab.forEach(w => {
+          const k = spanishWordKey(w.word);
+          if (k && !existingByKey.has(k)) existingByKey.set(k, w);
+        });
 
-        vocab = [...newItems, ...vocab];
-        saveVocab();
+        const newItems = [];
+        let skippedCount = 0;
+        let mergedCount = 0;
+
+        parsedBulkItems.forEach((item, idx) => {
+          const key = spanishWordKey(item.word);
+          const existing = existingByKey.get(key);
+          if (existing) {
+            if (dupMode === 'merge') {
+              const mergedEng = mergeEnglishMeanings(existing.english, item.english);
+              if (mergedEng !== existing.english) {
+                existing.english = mergedEng;
+                mergedCount++;
+              } else {
+                skippedCount++;
+              }
+            } else {
+              skippedCount++;
+            }
+            return;
+          }
+
+          const rec = {
+            id: generateId() + idx,
+            article: item.article,
+            word: item.word,
+            english: item.english,
+            lesson,
+            gender: item.gender,
+            temp: 1,
+            correctStreak: 0,
+            correctCount: 0,
+            wrongCount: 0,
+            createdAt: now + idx
+          };
+          newItems.push(rec);
+          existingByKey.set(key, rec);
+        });
+
+        if (newItems.length > 0) {
+          vocab = [...newItems, ...vocab];
+        }
+
+        if (newItems.length > 0 || mergedCount > 0) {
+          saveVocab();
+        }
 
         document.getElementById('bulk-textarea').value = '';
         parsedBulkItems = [];
         updateBulkPreview();
 
-        // Automatically switch global deck to the newly imported lesson so user can study it right away
-        setGlobalFilter('lesson:' + lesson);
-        showToast(`Added ${newItems.length} word${newItems.length === 1 ? '' : 's'} to "${lesson}"!`);
+        if (newItems.length > 0) {
+          setGlobalFilter('lesson:' + lesson);
+        } else {
+          renderGlobalChrome();
+          if (activeTab === 'bank') renderWordBank();
+        }
+
+        const parts = [];
+        if (newItems.length > 0) parts.push(`Added ${newItems.length} word${newItems.length === 1 ? '' : 's'} to "${lesson}"`);
+        if (mergedCount > 0) parts.push(`merged ${mergedCount} meaning${mergedCount === 1 ? '' : 's'}`);
+        if (skippedCount > 0) parts.push(`skipped ${skippedCount} duplicate${skippedCount === 1 ? '' : 's'}`);
+        showToast(parts.length > 0 ? parts.join(' · ') : 'No new words added.', newItems.length > 0 || mergedCount > 0 ? 'success' : 'info');
       }
 
       /* ---------------------------------------------------------------
          13. TAB 6: WORD BANK (SEARCH, FILTER, INLINE EDIT, IMPORT/EXPORT)
       --------------------------------------------------------------- */
-      function renderWordBank() {
-        const listEl = document.getElementById('bank-list');
+      function getFilteredBankWords() {
         const q = bankSearch.toLowerCase().trim();
-
-        document.querySelectorAll('.bank-gfilter-btn').forEach(btn => {
-          const active = btn.dataset.gfilter === bankGenderFilter;
-          btn.className = active
-            ? 'bank-gfilter-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors bg-stone-900 text-white'
-            : 'bank-gfilter-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors bg-stone-100 text-stone-600 hover:bg-stone-200/80';
-        });
-
-        // Start from global active deck so the top Lesson Filter stays consistent
         const baseList = getActiveDeck();
-        const filtered = baseList.filter(item => {
-          if (bankGenderFilter === 'review' && !item.needsReview) return false;
+        return baseList.filter(item => {
           if (bankGenderFilter === 'm' && item.gender !== 'm') return false;
           if (bankGenderFilter === 'f' && item.gender !== 'f') return false;
           if (bankGenderFilter === 'none' && item.gender !== 'none') return false;
@@ -2858,6 +3491,54 @@ hablar - to speak"></textarea>
           }
           return true;
         });
+      }
+
+      function bulkSetShownWordsTemp(newTemp) {
+        const shown = getFilteredBankWords();
+        if (shown.length === 0) {
+          showToast('No words in current view to update.', 'info');
+          return;
+        }
+        const t = normalizeTemp(newTemp);
+        const meta = getTempMeta(t);
+        const applyChange = () => {
+          const idSet = new Set(shown.map(w => w.id));
+          vocab.forEach(w => {
+            if (idSet.has(w.id)) {
+              w.temp = t;
+              w.correctStreak = 0;
+            }
+          });
+          saveVocab();
+          rebuildAllDecks();
+          showToast(`Set ${shown.length} word${shown.length === 1 ? '' : 's'} to ${meta.emoji} ${t} · ${meta.label}`);
+        };
+
+        if (shown.length > 5) {
+          openConfirmModal(
+            'Update Temperature',
+            `Set all ${shown.length} currently shown words to ${meta.emoji} ${t} · ${meta.label}?`,
+            applyChange
+          );
+        } else {
+          applyChange();
+        }
+      }
+
+      function renderWordBank() {
+        const listEl = document.getElementById('bank-list');
+
+        document.querySelectorAll('.bank-gfilter-btn').forEach(btn => {
+          const active = btn.dataset.gfilter === bankGenderFilter;
+          btn.className = active
+            ? 'bank-gfilter-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors bg-stone-900 text-white'
+            : 'bank-gfilter-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors bg-stone-100 text-stone-600 hover:bg-stone-200/80';
+        });
+
+        const filtered = getFilteredBankWords();
+
+        const bulkBar = document.getElementById('bank-bulk-temp-bar');
+        if (bulkBar) bulkBar.classList.toggle('hidden', filtered.length === 0);
 
         document.getElementById('bank-count-label').textContent =
           `Showing ${filtered.length} word${filtered.length === 1 ? '' : 's'} in current view (${vocab.length} total)`;
@@ -2878,6 +3559,12 @@ hablar - to speak"></textarea>
               const artOptions = ['el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas', '']
                 .map(a => `<option value="${a}" ${item.article === a ? 'selected' : ''}>${a || 'none'}</option>`)
                 .join('');
+              const tempOptions = [1, 2, 3, 4, 5]
+                .map(n => {
+                  const m = TEMP_LEVELS[n];
+                  return `<option value="${n}" ${normalizeTemp(item.temp) === n ? 'selected' : ''}>${m.emoji} ${n} · ${m.label}</option>`;
+                })
+                .join('');
 
               return `
                 <form data-inline-edit-id="${escapeHtml(item.id)}" class="inline-edit-form bg-indigo-50/50 rounded-2xl border-2 border-indigo-200 p-3.5 space-y-2.5 animate-fade-in">
@@ -2885,14 +3572,17 @@ hablar - to speak"></textarea>
                     <div class="col-span-4 sm:col-span-2">
                       <select name="article" class="w-full px-2.5 py-2 rounded-xl bg-white border border-stone-200 text-xs font-semibold">${artOptions}</select>
                     </div>
-                    <div class="col-span-8 sm:col-span-4">
+                    <div class="col-span-8 sm:col-span-3">
                       <input name="word" type="text" required value="${escapeHtml(item.word)}" placeholder="Spanish word" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-200 text-xs font-semibold" />
                     </div>
                     <div class="col-span-6 sm:col-span-3">
                       <input name="english" type="text" required value="${escapeHtml(item.english)}" placeholder="English" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-200 text-xs" />
                     </div>
-                    <div class="col-span-6 sm:col-span-3">
+                    <div class="col-span-6 sm:col-span-2">
                       <input name="lesson" type="text" list="lesson-suggestions" value="${escapeHtml(item.lesson || '')}" placeholder="Lesson" class="w-full px-3 py-2 rounded-xl bg-white border border-stone-200 text-xs" />
+                    </div>
+                    <div class="col-span-12 sm:col-span-2">
+                      <select name="temp" class="w-full px-2.5 py-2 rounded-xl bg-white border border-stone-200 text-xs font-semibold">${tempOptions}</select>
                     </div>
                   </div>
                   <div class="flex items-center justify-end gap-2">
@@ -2909,12 +3599,10 @@ hablar - to speak"></textarea>
               ? `<span class="inline-flex items-center justify-center min-w-[38px] px-2 py-0.5 rounded-lg text-xs font-bold border ${badgeClass}">${escapeHtml(item.article)}</span>`
               : `<span class="inline-flex items-center justify-center min-w-[38px] px-2 py-0.5 rounded-lg text-[11px] font-semibold border ${badgeClass}">other</span>`;
 
-            const starActive = item.needsReview
-              ? 'text-amber-500 bg-amber-50 hover:bg-amber-100'
-              : 'text-stone-300 hover:text-amber-500 hover:bg-stone-100';
+            const tMeta = getTempMeta(item.temp);
 
             return `
-              <div class="bg-white rounded-2xl border border-stone-200/80 px-3.5 sm:px-4 py-3 flex items-center justify-between gap-2.5 hover:border-stone-300 transition-colors">
+              <div class="bg-white rounded-2xl border border-stone-200/80 px-3.5 sm:px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:border-stone-300 transition-colors">
                 <div class="flex items-center gap-3 min-w-0 flex-1">
                   ${articleHtml}
                   <div class="min-w-0 flex-1">
@@ -2923,26 +3611,26 @@ hablar - to speak"></textarea>
                       <span class="text-stone-300 hidden sm:inline">•</span>
                       <span class="text-stone-600 text-sm truncate">${escapeHtml(item.english)}</span>
                     </div>
-                    <div class="flex items-center gap-2 mt-0.5">
+                    <div class="flex flex-wrap items-center gap-2 mt-0.5">
                       <span class="text-[11px] font-medium text-stone-400">${escapeHtml(item.lesson || 'General')}</span>
-                      ${item.needsReview ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Review</span>' : ''}
+                      <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full border ${tMeta.pillBg}">${tMeta.emoji} ${tMeta.num} · ${tMeta.label}</span>
                     </div>
                   </div>
                 </div>
 
-                <div class="flex items-center gap-0.5 shrink-0">
-                  <button data-action="toggle-review" data-id="${escapeHtml(item.id)}" type="button" class="p-2 rounded-xl transition-colors ${starActive}" title="Toggle Needs Review">
-                    <svg class="w-4 h-4" fill="${item.needsReview ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                  </button>
-                  <button data-action="speak" data-id="${escapeHtml(item.id)}" type="button" class="p-2 rounded-xl text-stone-500 hover:text-indigo-600 hover:bg-indigo-50 transition-colors" title="Pronounce">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-                  </button>
-                  <button data-action="edit" data-id="${escapeHtml(item.id)}" type="button" class="p-2 rounded-xl text-stone-500 hover:text-stone-900 hover:bg-stone-100 transition-colors" title="Edit inline">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                  </button>
-                  <button data-action="delete" data-id="${escapeHtml(item.id)}" type="button" class="p-2 rounded-xl text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition-colors" title="Delete">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-                  </button>
+                <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0 pt-1 sm:pt-0 border-t sm:border-t-0 border-stone-100">
+                  ${renderTempPickerHtml(item.id, item.temp, { compact: true })}
+                  <div class="flex items-center gap-0.5">
+                    <button data-action="speak" data-id="${escapeHtml(item.id)}" type="button" class="p-2 rounded-xl text-stone-500 hover:text-indigo-600 hover:bg-indigo-50 transition-colors" title="Pronounce">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                    </button>
+                    <button data-action="edit" data-id="${escapeHtml(item.id)}" type="button" class="p-2 rounded-xl text-stone-500 hover:text-stone-900 hover:bg-stone-100 transition-colors" title="Edit inline">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                    </button>
+                    <button data-action="delete" data-id="${escapeHtml(item.id)}" type="button" class="p-2 rounded-xl text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition-colors" title="Delete">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                    </button>
+                  </div>
                 </div>
               </div>
             `;
@@ -2993,8 +3681,13 @@ hablar - to speak"></textarea>
         reader.onload = e => {
           const content = String(e.target.result || '');
           const isJson = file.name.toLowerCase().endsWith('.json') || content.trim().startsWith('[');
-          const existingSigs = new Set(vocab.map(wordSignature));
+          const existingByKey = new Map();
+          vocab.forEach(w => {
+            const k = spanishWordKey(w.word);
+            if (k && !existingByKey.has(k)) existingByKey.set(k, w);
+          });
           let imported = 0;
+          let skipped = 0;
 
           if (isJson) {
             try {
@@ -3009,15 +3702,19 @@ hablar - to speak"></textarea>
                   english: String(raw.english).trim(),
                   lesson: String(raw.lesson || 'Imported').trim(),
                   gender: getGenderFromArticle(raw.article),
-                  needsReview: Boolean(raw.needsReview),
+                  temp: normalizeTemp(raw.temp),
+                  correctStreak: Number(raw.correctStreak) || 0,
                   correctCount: Number(raw.correctCount) || 0,
                   wrongCount: Number(raw.wrongCount) || 0,
                   createdAt: Date.now() + idx
                 };
-                if (!existingSigs.has(wordSignature(rec))) {
+                const key = spanishWordKey(rec.word);
+                if (!existingByKey.has(key)) {
                   vocab.unshift(rec);
-                  existingSigs.add(wordSignature(rec));
+                  existingByKey.set(key, rec);
                   imported++;
+                } else {
+                  skipped++;
                 }
               });
             } catch (err) {
@@ -3036,27 +3733,30 @@ hablar - to speak"></textarea>
                 english: parsed.english,
                 lesson: lessonName,
                 gender: parsed.gender,
-                needsReview: false,
+                temp: 1,
+                correctStreak: 0,
                 correctCount: 0,
                 wrongCount: 0,
                 createdAt: Date.now() + idx
               };
-              if (!existingSigs.has(wordSignature(rec))) {
+              const key = spanishWordKey(rec.word);
+              if (!existingByKey.has(key)) {
                 vocab.unshift(rec);
-                existingSigs.add(wordSignature(rec));
+                existingByKey.set(key, rec);
                 imported++;
+              } else {
+                skipped++;
               }
             });
           }
 
           if (imported > 0) {
             saveVocab();
-            renderWordBank();
-            buildTypeQueue();
-            buildFlashcardDeck(false);
-            showToast(`Imported ${imported} new word${imported === 1 ? '' : 's'}!`);
+            rebuildAllDecks();
+            const skipNote = skipped > 0 ? ` (${skipped} duplicate${skipped === 1 ? '' : 's'} skipped)` : '';
+            showToast(`Imported ${imported} new word${imported === 1 ? '' : 's'}${skipNote}!`);
           } else {
-            showToast('No new words found (duplicates were skipped).', 'info');
+            showToast(`No new words found (${skipped} duplicate${skipped === 1 ? '' : 's'} skipped).`, 'info');
           }
         };
         reader.readAsText(file);
@@ -3071,12 +3771,38 @@ hablar - to speak"></textarea>
           btn.addEventListener('click', () => switchTab(btn.dataset.tab));
         });
 
-        // Global Lesson Dropdown & Quick Manage Button
+        // Global Lesson & Temperature Dropdowns & Quick Manage Button
         document.getElementById('global-lesson-select').addEventListener('change', e => {
           setGlobalFilter(e.target.value);
         });
+        document.getElementById('global-temp-select').addEventListener('change', e => {
+          setGlobalTempFilter(e.target.value);
+        });
         document.getElementById('top-manage-lessons-btn').addEventListener('click', openLessonsModal);
         document.getElementById('manage-lessons-btn').addEventListener('click', openLessonsModal);
+
+        // Global Delegated Inline Temperature Picker (works on all 5 study modes & Word Bank)
+        document.addEventListener('click', e => {
+          const btn = e.target.closest('button[data-set-temp][data-word-id]');
+          if (!btn) return;
+          e.stopPropagation();
+          setWordTempManual(btn.dataset.wordId, Number(btn.dataset.setTemp));
+        });
+
+        // Duplicates Modal Events
+        const dupModalEl = document.getElementById('duplicates-modal');
+        document.getElementById('find-duplicates-btn').addEventListener('click', openDuplicatesModal);
+        document.getElementById('duplicates-modal-close-btn').addEventListener('click', closeDuplicatesModal);
+        document.getElementById('duplicates-modal-done-btn').addEventListener('click', closeDuplicatesModal);
+        document.getElementById('duplicates-merge-all-btn').addEventListener('click', mergeAllDuplicateGroups);
+        dupModalEl.addEventListener('click', e => {
+          if (e.target === dupModalEl) closeDuplicatesModal();
+        });
+        document.getElementById('duplicates-modal-list').addEventListener('click', e => {
+          const btn = e.target.closest('button[data-merge-dup-key]');
+          if (!btn) return;
+          mergeDuplicateGroupByKey(btn.dataset.mergeDupKey, false);
+        });
 
         // Quick-pick existing lesson dropdowns in Add Words tab
         document.getElementById('bulk-lesson-pick').addEventListener('change', e => {
@@ -3236,11 +3962,17 @@ hablar - to speak"></textarea>
         document.getElementById('fc-btn-again').addEventListener('click', () => gradeFlashcard(false));
         document.getElementById('fc-btn-gotit').addEventListener('click', () => gradeFlashcard(true));
         document.getElementById('fc-restart-btn').addEventListener('click', () => {
-          if (fcQueue.length === 0) setGlobalFilter('all');
-          else buildFlashcardDeck(true);
+          if (fcQueue.length === 0) {
+            globalFilter = 'all';
+            globalTempFilter = 'all';
+            renderGlobalChrome();
+            rebuildAllDecks();
+          } else {
+            buildFlashcardDeck(true);
+          }
         });
         document.getElementById('fc-review-missed-btn').addEventListener('click', () => {
-          setGlobalFilter('review');
+          setGlobalTempFilter('1');
         });
 
         // --- Tab 4: Gender Drill ---
@@ -3289,6 +4021,7 @@ hablar - to speak"></textarea>
         // --- Tab 5: Add Words ---
         document.getElementById('bulk-textarea').addEventListener('input', updateBulkPreview);
         document.getElementById('bulk-order').addEventListener('change', updateBulkPreview);
+        document.getElementById('bulk-dup-mode').addEventListener('change', updateBulkPreview);
         document.getElementById('bulk-import-btn').addEventListener('click', commitBulkImport);
         document.getElementById('bulk-clear-btn').addEventListener('click', () => {
           document.getElementById('bulk-textarea').value = '';
@@ -3314,6 +4047,23 @@ estudiar - to study`;
           const lesson = document.getElementById('qa-lesson').value.trim() || DEFAULT_LESSON;
           if (!word || !english) return;
 
+          const existing = vocab.find(w => spanishWordKey(w.word) === spanishWordKey(word));
+          if (existing) {
+            const mergedEng = mergeEnglishMeanings(existing.english, english);
+            if (mergedEng !== existing.english) {
+              existing.english = mergedEng;
+              saveVocab();
+              rebuildAllDecks();
+              showToast(`Updated existing "${existing.word}" (merged meaning: ${mergedEng})`, 'info');
+            } else {
+              showToast(`"${existing.word}" already exists in "${existing.lesson}"`, 'info');
+            }
+            document.getElementById('qa-word').value = '';
+            document.getElementById('qa-english').value = '';
+            document.getElementById('qa-word').focus();
+            return;
+          }
+
           const newItem = {
             id: generateId(),
             article,
@@ -3321,7 +4071,8 @@ estudiar - to study`;
             english,
             lesson,
             gender: getGenderFromArticle(article),
-            needsReview: false,
+            temp: 1,
+            correctStreak: 0,
             correctCount: 0,
             wrongCount: 0,
             createdAt: Date.now()
@@ -3334,7 +4085,7 @@ estudiar - to study`;
           document.getElementById('qa-word').value = '';
           document.getElementById('qa-english').value = '';
           document.getElementById('qa-word').focus();
-          showToast(`Added "${formatFullSpanish(newItem)}"`);
+          showToast(`Added "${formatFullSpanish(newItem)}" (🔥 1 · Caliente)`);
         });
 
         // --- Tab 6: Word Bank ---
@@ -3346,6 +4097,11 @@ estudiar - to study`;
           btn.addEventListener('click', () => {
             bankGenderFilter = btn.dataset.gfilter;
             renderWordBank();
+          });
+        });
+        document.querySelectorAll('.bank-bulk-temp-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            bulkSetShownWordsTemp(Number(btn.dataset.bulkTemp));
           });
         });
 
@@ -3368,10 +4124,6 @@ estudiar - to study`;
 
           if (action === 'speak') {
             speakSpanish(formatFullSpanish(item));
-          } else if (action === 'toggle-review') {
-            item.needsReview = !item.needsReview;
-            saveVocab();
-            renderWordBank();
           } else if (action === 'edit') {
             bankEditingId = id;
             renderWordBank();
@@ -3405,6 +4157,10 @@ estudiar - to study`;
           item.english = form.elements.english.value.trim();
           item.lesson = form.elements.lesson.value.trim() || DEFAULT_LESSON;
           item.gender = getGenderFromArticle(item.article);
+          if (form.elements.temp) {
+            item.temp = normalizeTemp(form.elements.temp.value);
+            item.correctStreak = 0;
+          }
 
           bankEditingId = null;
           saveVocab();
@@ -3452,6 +4208,10 @@ estudiar - to study`;
         // Global Keyboard Shortcuts
         document.addEventListener('keydown', e => {
           if (e.key === 'Escape') {
+            if (!document.getElementById('duplicates-modal').classList.contains('hidden')) {
+              closeDuplicatesModal();
+              return;
+            }
             if (!document.getElementById('lessons-modal').classList.contains('hidden')) {
               closeLessonsModal();
               return;
