@@ -1,0 +1,2861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basic Spanish Verbs Studio</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom CSS for Micro-Animations -->
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .animate-shake {
+      animation: shake 0.34s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-stone-50 text-stone-800 min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- ==================== TOP HEADER & NAVIGATION ==================== -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-rose-500 flex items-center justify-center text-white font-extrabold text-xs shadow-sm tracking-tight">
+          -AR
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-stone-900 leading-tight">Spanish Verbs</h1>
+          <p class="text-[11px] font-medium text-stone-500 leading-tight">Conjugation Studio</p>
+        </div>
+      </div>
+
+      <!-- Desktop 5-Tab Navigation -->
+      <nav class="hidden lg:flex items-center gap-1 bg-stone-100/90 p-1 rounded-xl border border-stone-200/60" aria-label="Main Navigation">
+        <button data-tab="blank" class="nav-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          Fill in Blank
+        </button>
+        <button data-tab="choice" class="nav-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          Multiple Choice
+        </button>
+        <button data-tab="drill" class="nav-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          Quick Drill
+        </button>
+        <button data-tab="walk" class="nav-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+          Audio Walk
+        </button>
+        <button data-tab="reference" class="nav-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Verb Reference
+        </button>
+      </nav>
+
+      <!-- Active Verb Count Pill -->
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="header-verb-count" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-stone-100 text-stone-600 border border-stone-200/80">
+          39 verbs
+        </span>
+      </div>
+    </div>
+
+    <!-- Tablet / Medium Nav Row -->
+    <div class="hidden md:flex lg:hidden border-t border-stone-100 bg-stone-50/70 px-4 py-1.5 justify-center">
+      <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+        <button data-tab="blank" class="nav-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Fill in Blank</button>
+        <button data-tab="choice" class="nav-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Multiple Choice</button>
+        <button data-tab="drill" class="nav-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Quick Drill</button>
+        <button data-tab="walk" class="nav-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Audio Walk</button>
+        <button data-tab="reference" class="nav-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">Verb Reference</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== GLOBAL FILTER BAR ==================== -->
+  <div id="global-filter-bar" class="bg-white/85 border-b border-stone-200/70">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Left: Verb Group Pills -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-stone-400 mr-0.5 shrink-0">Group:</span>
+        <button type="button" data-group="all" class="group-filter-btn shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors">All</button>
+        <button type="button" data-group="ar" class="group-filter-btn shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors">-ar</button>
+        <button type="button" data-group="er" class="group-filter-btn shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors">-er</button>
+        <button type="button" data-group="ir" class="group-filter-btn shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors">-ir</button>
+        <button type="button" data-group="irregular" class="group-filter-btn shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors">Irregular</button>
+      </div>
+
+      <!-- Right: Tense, Temperature, Vosotros -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Tense Selector -->
+        <div class="flex items-center gap-1.5">
+          <label for="global-tense-select" class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Tense:</label>
+          <select id="global-tense-select" class="px-2.5 py-1 rounded-lg bg-stone-50 border border-stone-200 text-xs font-semibold text-stone-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400"></select>
+        </div>
+
+        <!-- Temperature Filter -->
+        <div class="flex items-center gap-1 bg-stone-100/90 p-0.5 rounded-lg border border-stone-200/70" title="Filter by mastery temperature">
+          <button type="button" data-temp="all" class="temp-filter-btn px-2 py-0.5 rounded-md text-[11px] font-semibold transition-all">All</button>
+          <button type="button" data-temp="3" class="temp-filter-btn px-2 py-0.5 rounded-md text-[11px] font-semibold transition-all" title="Hot (needs practice)">Hot</button>
+          <button type="button" data-temp="2" class="temp-filter-btn px-2 py-0.5 rounded-md text-[11px] font-semibold transition-all" title="Warm (learning)">Warm</button>
+          <button type="button" data-temp="1" class="temp-filter-btn px-2 py-0.5 rounded-md text-[11px] font-semibold transition-all" title="Cold (mastered)">Cold</button>
+        </div>
+
+        <!-- Vosotros Toggle (Default ON) -->
+        <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-stone-50 border border-stone-200 cursor-pointer select-none hover:bg-stone-100/70 transition-colors" title="Include vosotros/vosotras forms in drills and tables">
+          <input id="global-vosotros-toggle" type="checkbox" checked class="w-3.5 h-3.5 rounded text-indigo-600 border-stone-300 focus:ring-indigo-500" />
+          <span class="text-xs font-semibold text-stone-700">Vosotros</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-24 md:pb-12">
+
+    <!-- ==================== TAB 1: FILL IN THE BLANK (TYPE) ==================== -->
+    <section id="view-blank" class="tab-view space-y-5 animate-fade-in">
+      <!-- Top Controls & Stats -->
+      <div class="bg-white rounded-2xl border border-stone-200/80 p-3.5 sm:p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input id="blank-strict-accents" type="checkbox" class="w-4 h-4 rounded text-indigo-600 border-stone-300 focus:ring-indigo-500" />
+            <span class="text-xs font-semibold text-stone-700">Strict accents</span>
+          </label>
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input id="blank-auto-audio" type="checkbox" checked class="w-4 h-4 rounded text-indigo-600 border-stone-300 focus:ring-indigo-500" />
+            <span class="text-xs font-semibold text-stone-700">Auto-pronounce</span>
+          </label>
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input id="blank-show-english-default" type="checkbox" class="w-4 h-4 rounded text-indigo-600 border-stone-300 focus:ring-indigo-500" />
+            <span class="text-xs font-semibold text-stone-700">Show English by default</span>
+          </label>
+        </div>
+
+        <div class="flex items-center gap-3 text-xs">
+          <div class="flex items-center gap-1.5">
+            <span class="text-stone-400 font-semibold uppercase">Streak</span>
+            <span id="blank-streak" class="font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-lg border border-amber-200/70">0</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-stone-400 font-semibold uppercase">Accuracy</span>
+            <span id="blank-accuracy" class="font-bold text-stone-700 bg-stone-100 px-2 py-0.5 rounded-lg">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty Filter Notice -->
+      <div id="blank-empty" class="hidden max-w-xl mx-auto bg-white rounded-3xl border border-stone-200 p-8 text-center space-y-3 shadow-sm">
+        <p class="text-base font-bold text-stone-800">No verbs match your current filter</p>
+        <p class="text-sm text-stone-500">Try switching the Temperature filter back to <strong>All</strong> or choosing another verb group.</p>
+        <button type="button" class="reset-filters-btn px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors">Reset Filters</button>
+      </div>
+
+      <!-- Sentence Card -->
+      <div id="blank-card" class="max-w-2xl mx-auto bg-white rounded-3xl border border-stone-200/90 shadow-md p-6 sm:p-8 space-y-5">
+        <!-- Card Meta Header -->
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="blank-group-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/70">-ar regular</span>
+            <span id="blank-tense-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-stone-100 text-stone-600">Present</span>
+            <span id="blank-temp-badge" class="text-xs font-semibold px-2 py-0.5 rounded-full"></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="blank-english-toggle" type="button" class="px-2.5 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200/80 text-stone-600 text-xs font-semibold transition-colors flex items-center gap-1.5" title="Toggle English translation">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <span id="blank-english-toggle-label">Show English</span>
+            </button>
+            <button id="blank-audio-btn" type="button" class="p-2 rounded-xl bg-stone-100 hover:bg-indigo-50 hover:text-indigo-600 text-stone-600 transition-colors" title="Listen to Spanish sentence" aria-label="Listen">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sentence Prompt -->
+        <div class="text-center py-3 space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-stone-100/90 border border-stone-200/80">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Verb:</span>
+            <span id="blank-infinitive" class="text-sm font-extrabold text-indigo-700">hablar</span>
+            <span id="blank-verb-meaning" class="text-xs font-medium text-stone-500">(to speak)</span>
+          </div>
+
+          <h2 id="blank-sentence" class="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900 leading-snug px-1">
+            <!-- Populated by JS -->
+          </h2>
+
+          <!-- Hidden English Translation -->
+          <div id="blank-english-box" class="hidden pt-1">
+            <p id="blank-english-text" class="inline-block text-sm font-medium text-stone-600 bg-amber-50/80 border border-amber-200/70 px-3.5 py-1.5 rounded-xl"></p>
+          </div>
+
+          <!-- Progressive Hint Display -->
+          <div id="blank-hint-display" class="hidden pt-1">
+            <span id="blank-hint-text" class="inline-block text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-xl bg-indigo-50/80 text-indigo-700 border border-indigo-200/70"></span>
+          </div>
+        </div>
+
+        <!-- Input Form -->
+        <form id="blank-form" class="space-y-3" autocomplete="off">
+          <input
+            id="blank-input"
+            type="text"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            placeholder="Type the conjugated verb..."
+            class="w-full px-4 py-3.5 rounded-2xl bg-stone-50 border-2 border-stone-200 text-lg font-semibold text-stone-900 placeholder-stone-400 text-center focus:bg-white focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all"
+          />
+
+          <!-- Quick-Tap Spanish Accent Buttons -->
+          <div class="flex flex-wrap items-center justify-center gap-1.5" aria-label="Spanish accent characters">
+            <button type="button" data-accent="á" data-target="blank-input" class="accent-btn w-10 h-10 sm:w-9 sm:h-9 rounded-xl bg-stone-100 hover:bg-indigo-100 hover:text-indigo-700 active:scale-95 text-stone-700 font-bold text-base border border-stone-200/80 transition-all">á</button>
+            <button type="button" data-accent="é" data-target="blank-input" class="accent-btn w-10 h-10 sm:w-9 sm:h-9 rounded-xl bg-stone-100 hover:bg-indigo-100 hover:text-indigo-700 active:scale-95 text-stone-700 font-bold text-base border border-stone-200/80 transition-all">é</button>
+            <button type="button" data-accent="í" data-target="blank-input" class="accent-btn w-10 h-10 sm:w-9 sm:h-9 rounded-xl bg-stone-100 hover:bg-indigo-100 hover:text-indigo-700 active:scale-95 text-stone-700 font-bold text-base border border-stone-200/80 transition-all">í</button>
+            <button type="button" data-accent="ó" data-target="blank-input" class="accent-btn w-10 h-10 sm:w-9 sm:h-9 rounded-xl bg-stone-100 hover:bg-indigo-100 hover:text-indigo-700 active:scale-95 text-stone-700 font-bold text-base border border-stone-200/80 transition-all">ó</button>
+            <button type="button" data-accent="ú" data-target="blank-input" class="accent-btn w-10 h-10 sm:w-9 sm:h-9 rounded-xl bg-stone-100 hover:bg-indigo-100 hover:text-indigo-700 active:scale-95 text-stone-700 font-bold text-base border border-stone-200/80 transition-all">ú</button>
+            <button type="button" data-accent="ü" data-target="blank-input" class="accent-btn w-10 h-10 sm:w-9 sm:h-9 rounded-xl bg-stone-100 hover:bg-indigo-100 hover:text-indigo-700 active:scale-95 text-stone-700 font-bold text-base border border-stone-200/80 transition-all">ü</button>
+            <button type="button" data-accent="ñ" data-target="blank-input" class="accent-btn w-10 h-10 sm:w-9 sm:h-9 rounded-xl bg-stone-100 hover:bg-indigo-100 hover:text-indigo-700 active:scale-95 text-stone-700 font-bold text-base border border-stone-200/80 transition-all">ñ</button>
+          </div>
+
+          <!-- Feedback Box -->
+          <div id="blank-feedback" class="hidden rounded-2xl p-3.5 text-center text-sm font-medium space-y-1"></div>
+
+          <!-- Action Buttons -->
+          <div id="blank-actions-pre" class="grid grid-cols-12 gap-2.5 pt-1">
+            <button type="button" id="blank-hint-btn" class="col-span-4 py-3 px-3 rounded-2xl bg-stone-100 hover:bg-stone-200/80 text-stone-700 font-semibold text-sm transition-colors">
+              Hint
+            </button>
+            <button type="button" id="blank-reveal-btn" class="col-span-3 py-3 px-3 rounded-2xl bg-white border border-stone-200 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-stone-600 font-semibold text-sm transition-colors">
+              Reveal
+            </button>
+            <button type="submit" id="blank-submit-btn" class="col-span-5 py-3 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition-all active:scale-[0.98]">
+              Check ↵
+            </button>
+          </div>
+
+          <div id="blank-actions-post" class="hidden pt-1">
+            <button type="button" id="blank-next-btn" class="w-full py-3.5 px-6 rounded-2xl bg-stone-900 hover:bg-stone-800 text-white font-semibold text-sm shadow-sm transition-all active:scale-[0.99]">
+              Next Sentence → <span class="opacity-60 font-normal ml-1">(Enter)</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: MULTIPLE CHOICE ==================== -->
+    <section id="view-choice" class="tab-view hidden space-y-5 animate-fade-in">
+      <!-- Top Controls & Stats -->
+      <div class="bg-white rounded-2xl border border-stone-200/80 p-3.5 sm:p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input id="choice-auto-audio" type="checkbox" checked class="w-4 h-4 rounded text-indigo-600 border-stone-300 focus:ring-indigo-500" />
+            <span class="text-xs font-semibold text-stone-700">Auto-pronounce</span>
+          </label>
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input id="choice-show-english-default" type="checkbox" class="w-4 h-4 rounded text-indigo-600 border-stone-300 focus:ring-indigo-500" />
+            <span class="text-xs font-semibold text-stone-700">Show English by default</span>
+          </label>
+        </div>
+
+        <div class="flex items-center gap-3 text-xs">
+          <div class="flex items-center gap-1.5">
+            <span class="text-stone-400 font-semibold uppercase">Streak</span>
+            <span id="choice-streak" class="font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-lg border border-amber-200/70">0</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-stone-400 font-semibold uppercase">Accuracy</span>
+            <span id="choice-accuracy" class="font-bold text-stone-700 bg-stone-100 px-2 py-0.5 rounded-lg">—</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="choice-empty" class="hidden max-w-xl mx-auto bg-white rounded-3xl border border-stone-200 p-8 text-center space-y-3 shadow-sm">
+        <p class="text-base font-bold text-stone-800">No verbs match your current filter</p>
+        <p class="text-sm text-stone-500">Try switching the Temperature filter back to <strong>All</strong> or choosing another verb group.</p>
+        <button type="button" class="reset-filters-btn px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors">Reset Filters</button>
+      </div>
+
+      <div id="choice-card" class="max-w-2xl mx-auto bg-white rounded-3xl border border-stone-200/90 shadow-md p-6 sm:p-8 space-y-5">
+        <!-- Card Meta Header -->
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="choice-group-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/70">-ar regular</span>
+            <span id="choice-tense-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-stone-100 text-stone-600">Present</span>
+            <span id="choice-temp-badge" class="text-xs font-semibold px-2 py-0.5 rounded-full"></span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="choice-english-toggle" type="button" class="px-2.5 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200/80 text-stone-600 text-xs font-semibold transition-colors flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <span id="choice-english-toggle-label">Show English</span>
+            </button>
+            <button id="choice-audio-btn" type="button" class="p-2 rounded-xl bg-stone-100 hover:bg-indigo-50 hover:text-indigo-600 text-stone-600 transition-colors" title="Listen to Spanish sentence" aria-label="Listen">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sentence Prompt -->
+        <div class="text-center py-3 space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-stone-100/90 border border-stone-200/80">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Verb:</span>
+            <span id="choice-infinitive" class="text-sm font-extrabold text-indigo-700">hablar</span>
+            <span id="choice-verb-meaning" class="text-xs font-medium text-stone-500">(to speak)</span>
+          </div>
+
+          <h2 id="choice-sentence" class="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900 leading-snug px-1"></h2>
+
+          <div id="choice-english-box" class="hidden pt-1">
+            <p id="choice-english-text" class="inline-block text-sm font-medium text-stone-600 bg-amber-50/80 border border-amber-200/70 px-3.5 py-1.5 rounded-xl"></p>
+          </div>
+        </div>
+
+        <!-- 4 Options Grid -->
+        <div id="choice-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+        <!-- Feedback -->
+        <div id="choice-feedback" class="hidden rounded-2xl p-3.5 text-center text-sm font-medium space-y-1"></div>
+
+        <!-- Next Button -->
+        <div id="choice-actions-post" class="hidden pt-1">
+          <button type="button" id="choice-next-btn" class="w-full py-3.5 px-6 rounded-2xl bg-stone-900 hover:bg-stone-800 text-white font-semibold text-sm shadow-sm transition-all active:scale-[0.99]">
+            Next Sentence → <span class="opacity-60 font-normal ml-1">(Enter)</span>
+          </button>
+        </div>
+
+        <p class="text-[11px] text-center text-stone-400">Tip: Press <kbd class="px-1.5 py-0.5 rounded bg-stone-100 border border-stone-200 font-mono text-stone-600">1</kbd>–<kbd class="px-1.5 py-0.5 rounded bg-stone-100 border border-stone-200 font-mono text-stone-600">4</kbd> to choose, <kbd class="px-1.5 py-0.5 rounded bg-stone-100 border border-stone-200 font-mono text-stone-600">Enter</kbd> for next.</p>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: QUICK CONJUGATION DRILL ==================== -->
+    <section id="view-drill" class="tab-view hidden space-y-5 animate-fade-in">
+      <!-- Top Controls & Stats -->
+      <div class="bg-white rounded-2xl border border-stone-200/80 p-3.5 sm:p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input id="drill-strict-accents" type="checkbox" class="w-4 h-4 rounded text-indigo-600 border-stone-300 focus:ring-indigo-500" />
+            <span class="text-xs font-semibold text-stone-700">Strict accents</span>
+          </label>
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input id="drill-auto-audio" type="checkbox" checked class="w-4 h-4 rounded text-indigo-600 border-stone-300 focus:ring-indigo-500" />
+            <span class="text-xs font-semibold text-stone-700">Auto-pronounce</span>
+          </label>
+        </div>
+
+        <div class="flex items-center gap-3 text-xs">
+          <div class="flex items-center gap-1.5">
+            <span class="text-stone-400 font-semibold uppercase">Streak</span>
+            <span id="drill-streak" class="font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-lg border border-amber-200/70">0</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-stone-400 font-semibold uppercase">Accuracy</span>
+            <span id="drill-accuracy" class="font-bold text-stone-700 bg-stone-100 px-2 py-0.5 rounded-lg">—</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="drill-empty" class="hidden max-w-xl mx-auto bg-white rounded-3xl border border-stone-200 p-8 text-center space-y-3 shadow-sm">
+        <p class="text-base font-bold text-stone-800">No verbs match your current filter</p>
+        <p class="text-sm text-stone-500">Try switching the Temperature filter back to <strong>All</strong> or choosing another verb group.</p>
+        <button type="button" class="reset-filters-btn px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors">Reset Filters</button>
+      </div>
+
+      <div id="drill-card" class="max-w-xl mx-auto bg-white rounded-3xl border border-stone-200/90 shadow-md p-6 sm:p-8 space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="drill-group-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/70">-ar regular</span>
+            <span id="drill-tense-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-stone-100 text-stone-600">Present</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="drill-temp-badge" class="text-xs font-semibold px-2 py-0.5 rounded-full"></span>
+            <button id="drill-audio-btn" type="button" class="p-2 rounded-xl bg-stone-100 hover:bg-indigo-50 hover:text-indigo-600 text-stone-600 transition-colors" title="Listen to Spanish conjugation" aria-label="Listen">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Prompt -->
+        <div class="text-center py-3 space-y-2">
+          <p class="text-[11px] font-bold uppercase tracking-widest text-stone-400">Conjugate in Spanish</p>
+          <div class="flex flex-col items-center justify-center gap-1.5">
+            <span id="drill-pronoun" class="text-sm sm:text-base font-extrabold uppercase tracking-wide px-3.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/80">nosotros</span>
+            <h2 id="drill-infinitive" class="text-4xl sm:text-5xl font-extrabold tracking-tight text-stone-900">escribir</h2>
+            <p id="drill-english" class="text-sm font-medium text-stone-500">to write</p>
+          </div>
+          <div id="drill-hint-display" class="hidden pt-2">
+            <span id="drill-hint-text" class="inline-block font-mono text-sm font-bold tracking-wider px-4 py-1.5 rounded-xl bg-indigo-50/80 text-indigo-700 border border-indigo-200/70"></span>
+          </div>
+        </div>
+
+        <!-- Input Form -->
+        <form id="drill-form" class="space-y-3" autocomplete="off">
+          <input
+            id="drill-input"
+            type="text"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            placeholder="Type the conjugated verb (without pronoun)..."
+            class="w-full px-4 py-3.5 rounded-2xl bg-stone-50 border-2 border-stone-200 text-lg font-semibold text-stone-900 placeholder-stone-400 text-center focus:bg-white focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all"
+          />
+
+          <div class="flex flex-wrap items-center justify-center gap-1.5" aria-label="Spanish accent characters">
+            <button type="button" data-accent="á" data-target="drill-input" class="accent-btn w-10 h-10 sm:w-9 sm:h-9 rounded-xl bg-stone-100 hover:bg-indigo-100 hover:text-indigo-700 active:scale-95 text-stone-700 font-bold text-base border border-stone-200/80 transition-all">á</button>
+            <button type="button" data-accent="é" data-target="drill-input" class="accent-btn w-10 h-10 sm:w-9 sm:h-9 rounded-xl bg-stone-100 hover:bg-indigo-100 hover:text-indigo-700 active:scale-95 text-stone-700 font-bold text-base border border-stone-200/80 transition-all">é</button>
+            <button type="button" data-accent="í" data-target="drill-input" class="accent-btn w-10 h-10 sm:w-9 sm:h-9 rounded-xl bg-stone-100 hover:bg-indigo-100 hover:text-indigo-700 active:scale-95 text-stone-700 font-bold text-base border border-stone-200/80 transition-all">í</button>
+            <button type="button" data-accent="ó" data-target="drill-input" class="accent-btn w-10 h-10 sm:w-9 sm:h-9 rounded-xl bg-stone-100 hover:bg-indigo-100 hover:text-indigo-700 active:scale-95 text-stone-700 font-bold text-base border border-stone-200/80 transition-all">ó</button>
+            <button type="button" data-accent="ú" data-target="drill-input" class="accent-btn w-10 h-10 sm:w-9 sm:h-9 rounded-xl bg-stone-100 hover:bg-indigo-100 hover:text-indigo-700 active:scale-95 text-stone-700 font-bold text-base border border-stone-200/80 transition-all">ú</button>
+            <button type="button" data-accent="ü" data-target="drill-input" class="accent-btn w-10 h-10 sm:w-9 sm:h-9 rounded-xl bg-stone-100 hover:bg-indigo-100 hover:text-indigo-700 active:scale-95 text-stone-700 font-bold text-base border border-stone-200/80 transition-all">ü</button>
+            <button type="button" data-accent="ñ" data-target="drill-input" class="accent-btn w-10 h-10 sm:w-9 sm:h-9 rounded-xl bg-stone-100 hover:bg-indigo-100 hover:text-indigo-700 active:scale-95 text-stone-700 font-bold text-base border border-stone-200/80 transition-all">ñ</button>
+          </div>
+
+          <div id="drill-feedback" class="hidden rounded-2xl p-3.5 text-center text-sm font-medium space-y-1"></div>
+
+          <div id="drill-actions-pre" class="grid grid-cols-12 gap-2.5 pt-1">
+            <button type="button" id="drill-hint-btn" class="col-span-4 py-3 px-3 rounded-2xl bg-stone-100 hover:bg-stone-200/80 text-stone-700 font-semibold text-sm transition-colors">
+              Hint
+            </button>
+            <button type="button" id="drill-reveal-btn" class="col-span-3 py-3 px-3 rounded-2xl bg-white border border-stone-200 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-stone-600 font-semibold text-sm transition-colors">
+              Reveal
+            </button>
+            <button type="submit" id="drill-submit-btn" class="col-span-5 py-3 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition-all active:scale-[0.98]">
+              Check ↵
+            </button>
+          </div>
+
+          <div id="drill-actions-post" class="hidden pt-1">
+            <button type="button" id="drill-next-btn" class="w-full py-3.5 px-6 rounded-2xl bg-stone-900 hover:bg-stone-800 text-white font-semibold text-sm shadow-sm transition-all active:scale-[0.99]">
+              Next Prompt → <span class="opacity-60 font-normal ml-1">(Enter)</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: AUDIO WALK ==================== -->
+    <section id="view-walk" class="tab-view hidden space-y-5 animate-fade-in">
+      <div id="walk-empty" class="hidden max-w-xl mx-auto bg-white rounded-3xl border border-stone-200 p-8 text-center space-y-3 shadow-sm">
+        <p class="text-base font-bold text-stone-800">No verbs match your current filter</p>
+        <p class="text-sm text-stone-500">Reset filters to start Audio Walk.</p>
+        <button type="button" class="reset-filters-btn px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors">Reset Filters</button>
+      </div>
+
+      <div id="walk-player" class="max-w-xl mx-auto space-y-4">
+        <!-- Dark High-Contrast Walking Card -->
+        <div class="bg-stone-900 text-white rounded-3xl shadow-md overflow-hidden border border-stone-800">
+          <div class="h-1.5 bg-stone-800 w-full">
+            <div id="walk-progress-bar" class="h-full bg-indigo-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+
+          <div class="p-6 sm:p-7 space-y-6">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span id="walk-counter" class="font-bold text-stone-300">Item #1</span>
+              <div class="flex items-center gap-2">
+                <span id="walk-wakelock-badge" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                  Screen awake
+                </span>
+                <span id="walk-stage-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-stone-800 text-stone-300 border border-stone-700">
+                  Ready
+                </span>
+              </div>
+            </div>
+
+            <!-- Live Prompt / Reveal Area -->
+            <div class="min-h-[175px] flex flex-col items-center justify-center text-center space-y-3 py-2">
+              <p id="walk-meta-label" class="text-[11px] font-bold uppercase tracking-widest text-indigo-300/90">
+                Present · Sentences
+              </p>
+              <h2 id="walk-prompt-display" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-snug px-2">
+                —
+              </h2>
+              <p id="walk-answer-display" class="text-lg sm:text-xl font-bold text-indigo-300 min-h-[2rem] px-2">
+                &nbsp;
+              </p>
+            </div>
+
+            <!-- Primary Play / Pause -->
+            <div class="space-y-3">
+              <button id="walk-play-btn" type="button" class="w-full py-4 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-500 active:scale-[0.99] text-white font-bold text-base sm:text-lg shadow-lg shadow-indigo-950/50 transition-all flex items-center justify-center gap-2.5">
+                <svg id="walk-play-icon" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <span id="walk-play-label">Start Audio Walk</span>
+              </button>
+
+              <!-- Secondary Controls -->
+              <div class="grid grid-cols-4 gap-2">
+                <button id="walk-prev-btn" type="button" class="py-3 px-2 rounded-xl bg-stone-800 hover:bg-stone-700 active:bg-stone-600 text-stone-200 text-xs font-semibold transition-colors flex flex-col items-center justify-center gap-1" title="Previous">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M19 20L9 12l10-8v16zM5 19V5"/></svg>
+                  Prev
+                </button>
+                <button id="walk-repeat-btn" type="button" class="py-3 px-2 rounded-xl bg-stone-800 hover:bg-stone-700 active:bg-stone-600 text-stone-200 text-xs font-semibold transition-colors flex flex-col items-center justify-center gap-1" title="Repeat">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>
+                  Repeat
+                </button>
+                <button id="walk-next-btn" type="button" class="py-3 px-2 rounded-xl bg-stone-800 hover:bg-stone-700 active:bg-stone-600 text-stone-200 text-xs font-semibold transition-colors flex flex-col items-center justify-center gap-1" title="Next">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M5 4l10 8-10 8V4zM19 5v14"/></svg>
+                  Next
+                </button>
+                <button id="walk-stop-btn" type="button" class="py-3 px-2 rounded-xl bg-stone-800 hover:bg-rose-900/60 active:bg-rose-900 text-stone-200 hover:text-rose-200 text-xs font-semibold transition-colors flex flex-col items-center justify-center gap-1" title="Stop">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+                  Stop
+                </button>
+              </div>
+
+              <button id="walk-dim-btn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-stone-800/70 hover:bg-stone-800 border border-stone-700/80 text-stone-300 text-xs font-semibold transition-colors flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                Dim Screen (Pocket Mode)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Settings Card -->
+        <div class="bg-white rounded-2xl border border-stone-200/80 p-4 sm:p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-stone-500">Audio Walk Settings</h3>
+            <span class="text-[11px] font-medium text-stone-400">Prompt → Pause → Answer → Repeat</span>
+          </div>
+
+          <!-- Walk Mode -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-stone-700">Practice style</span>
+            <div class="inline-flex bg-stone-100 p-1 rounded-xl border border-stone-200/70">
+              <button type="button" data-walk-mode="sentences" class="walk-mode-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all">Sentences</button>
+              <button type="button" data-walk-mode="conjugation" class="walk-mode-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all">Conjugation Drill</button>
+            </div>
+          </div>
+
+          <!-- Pause Duration -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <label for="walk-pause-slider" class="font-semibold text-stone-700">Think-time pause</label>
+              <span id="walk-pause-value" class="font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-lg border border-indigo-200/70">4s</span>
+            </div>
+            <input id="walk-pause-slider" type="range" min="2" max="10" step="1" value="4" class="w-full accent-indigo-600 cursor-pointer" />
+          </div>
+
+          <!-- Spanish Speed -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-stone-700">Spanish speed</span>
+            <div class="inline-flex bg-stone-100 p-1 rounded-xl border border-stone-200/70">
+              <button type="button" data-walk-rate="0.78" class="walk-rate-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all text-stone-600">Slow</button>
+              <button type="button" data-walk-rate="0.92" class="walk-rate-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all bg-white text-indigo-700 shadow-xs">Normal</button>
+              <button type="button" data-walk-rate="1.05" class="walk-rate-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all text-stone-600">Fast</button>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-stone-400 leading-relaxed">
+            Keeps your screen awake while playing. In <strong>Sentences</strong> mode you hear the English sentence and say the Spanish version; in <strong>Conjugation Drill</strong> you hear the subject + infinitive.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: VERB REFERENCE ==================== -->
+    <section id="view-reference" class="tab-view hidden space-y-5 animate-fade-in">
+      <!-- Regular Endings Cheat Sheet -->
+      <div class="bg-white rounded-3xl border border-stone-200/80 shadow-sm p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-stone-900">Regular Endings Cheat Sheet</h2>
+            <p id="ref-tense-subtitle" class="text-xs text-stone-500">Presente de indicativo — drop -ar, -er, or -ir and add the ending</p>
+          </div>
+          <button id="ref-reset-progress-btn" type="button" class="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-rose-50 hover:text-rose-700 text-stone-600 text-xs font-semibold transition-colors">
+            Reset Mastery
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="border-b border-stone-200 text-xs uppercase tracking-wider text-stone-400">
+                <th class="py-2 pr-3 font-bold">Subject</th>
+                <th class="py-2 px-3 font-bold text-indigo-700">-ar <span class="font-normal text-stone-400 normal-case">(hablar)</span></th>
+                <th class="py-2 px-3 font-bold text-emerald-700">-er <span class="font-normal text-stone-400 normal-case">(comer)</span></th>
+                <th class="py-2 pl-3 font-bold text-amber-700">-ir <span class="font-normal text-stone-400 normal-case">(vivir)</span></th>
+              </tr>
+            </thead>
+            <tbody id="ref-endings-tbody" class="divide-y divide-stone-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Search & Grouped Verb Cards -->
+      <div class="bg-white rounded-2xl border border-stone-200/80 p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="relative flex-1 min-w-[200px]">
+          <svg class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input id="ref-search-input" type="text" placeholder="Search Spanish verb or English meaning..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-stone-50 border border-stone-200 text-sm text-stone-800 placeholder-stone-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400" />
+        </div>
+        <div class="flex items-center gap-2 text-xs text-stone-500">
+          <button id="ref-expand-all-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200/80 text-stone-700 font-semibold transition-colors">Expand All</button>
+          <button id="ref-collapse-all-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200/80 text-stone-700 font-semibold transition-colors">Collapse All</button>
+        </div>
+      </div>
+
+      <div id="ref-groups-container" class="space-y-6"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MOBILE BOTTOM NAVIGATION (5 TABS) ==================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-stone-200 px-1.5 py-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))]" aria-label="Mobile Navigation">
+    <div class="grid grid-cols-5 gap-1 max-w-lg mx-auto">
+      <button data-tab="blank" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold transition-colors">
+        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        Blank
+      </button>
+      <button data-tab="choice" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold transition-colors">
+        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+        Choice
+      </button>
+      <button data-tab="drill" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold transition-colors">
+        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        Drill
+      </button>
+      <button data-tab="walk" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold transition-colors">
+        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        Walk
+      </button>
+      <button data-tab="reference" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold transition-colors">
+        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Verbs
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== AUDIO WALK POCKET / DIM OVERLAY ==================== -->
+  <div id="walk-pocket-overlay" class="hidden fixed inset-0 z-50 bg-black text-stone-500 flex flex-col items-center justify-between p-8 select-none">
+    <div class="text-center space-y-1 pt-6">
+      <p id="walk-pocket-counter" class="text-xs font-semibold uppercase tracking-widest text-stone-600">Audio Walk</p>
+      <p id="walk-pocket-stage" class="text-sm font-medium text-stone-500">Playing</p>
+    </div>
+
+    <button id="walk-pocket-toggle-btn" type="button" class="w-48 h-48 rounded-full border border-stone-800 bg-stone-950 active:bg-stone-900 flex flex-col items-center justify-center gap-2 text-stone-400 transition-colors">
+      <svg id="walk-pocket-icon" class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+      <span id="walk-pocket-toggle-label" class="text-xs font-semibold uppercase tracking-wider">Pause</span>
+    </button>
+
+    <button id="walk-pocket-exit-btn" type="button" class="px-6 py-3 rounded-2xl border border-stone-800 text-stone-500 hover:text-stone-300 text-xs font-semibold tracking-wide">
+      Exit Dim Screen
+    </button>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_SETTINGS_KEY = 'spanishVerbsStudioSettingsV1';
+      const STORAGE_PROGRESS_KEY = 'spanishVerbsStudioProgressV1';
+
+      /* ---------------------------------------------------------------
+         1. TENSES & PERSONS (Expandable as the book adds new tenses)
+      --------------------------------------------------------------- */
+      const PERSONS = [
+        { key: 'yo', label: 'yo', short: 'yo', spoken: 'yo', english: 'I' },
+        { key: 'tu', label: 'tú', short: 'tú', spoken: 'tú', english: 'you (informal)' },
+        { key: 'el', label: 'él / ella / usted', short: 'él / ella / Ud.', spoken: 'él o ella', english: 'he / she / you (formal)' },
+        { key: 'nosotros', label: 'nosotros / nosotras', short: 'nosotros', spoken: 'nosotros', english: 'we' },
+        { key: 'vosotros', label: 'vosotros / vosotras', short: 'vosotros', spoken: 'vosotros', english: 'you all (Spain)' },
+        { key: 'ellos', label: 'ellos / ellas / ustedes', short: 'ellos / ellas / Uds.', spoken: 'ellos o ellas', english: 'they / you all' },
+      ];
+
+      const TENSES = {
+        present: {
+          id: 'present',
+          label: 'Present',
+          spanishLabel: 'Presente de indicativo',
+          description: 'Drop -ar, -er, or -ir and add the present-tense ending',
+          regularEndings: {
+            ar: { yo: 'o', tu: 'as', el: 'a', nosotros: 'amos', vosotros: 'áis', ellos: 'an' },
+            er: { yo: 'o', tu: 'es', el: 'e', nosotros: 'emos', vosotros: 'éis', ellos: 'en' },
+            ir: { yo: 'o', tu: 'es', el: 'e', nosotros: 'imos', vosotros: 'ís', ellos: 'en' },
+          },
+          sampleStems: { ar: 'habl', er: 'com', ir: 'viv' },
+        },
+        // Future tenses (e.g., preterite, imperfect, future) can be added here cleanly.
+      };
+
+      const GROUP_META = {
+        irregular: {
+          label: 'Irregular',
+          badge: 'bg-rose-50 text-rose-700 border-rose-200/80',
+          heading: 'Irregular Verbs',
+          subtitle: 'High-frequency verbs with irregular stems or forms',
+        },
+        ar: {
+          label: '-ar regular',
+          badge: 'bg-indigo-50 text-indigo-700 border-indigo-200/80',
+          heading: 'Regular -ar Verbs',
+          subtitle: 'Standard -ar endings: -o, -as, -a, -amos, -áis, -an',
+        },
+        er: {
+          label: '-er regular',
+          badge: 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
+          heading: 'Regular -er Verbs',
+          subtitle: 'Standard -er endings: -o, -es, -e, -emos, -éis, -en',
+        },
+        ir: {
+          label: '-ir regular',
+          badge: 'bg-amber-50 text-amber-700 border-amber-200/80',
+          heading: 'Regular -ir Verbs',
+          subtitle: 'Standard -ir endings: -o, -es, -e, -imos, -ís, -en',
+        },
+      };
+
+      /* ---------------------------------------------------------------
+         2. VERBS & EXAMPLE SENTENCES
+            Built from Spanish Verbs.md (39 verbs) + basic-spanish-backup.json
+            Update this array whenever new verbs or tenses are added.
+      --------------------------------------------------------------- */
+      const VERBS_DATA = [
+        // ==================== IRREGULAR (4) ====================
+        {
+          infinitive: 'ser',
+          english: 'to be (identity, traits, profession)',
+          group: 'irregular',
+          baseType: 'er',
+          patternNote: 'Fully irregular. Use ser for identity, professions, and lasting traits.',
+          tenses: {
+            present: {
+              forms: { yo: 'soy', tu: 'eres', el: 'es', nosotros: 'somos', vosotros: 'sois', ellos: 'son' },
+              irregularKeys: ['yo', 'tu', 'el', 'nosotros', 'vosotros', 'ellos'],
+            },
+          },
+          sentences: [
+            { tense: 'present', person: 'yo', before: 'Yo', after: 'un estudiante inteligente.', english: 'I am a smart student.' },
+            { tense: 'present', person: 'tu', before: 'Tú', after: 'muy amable y amistoso.', english: 'You are very kind and friendly.' },
+            { tense: 'present', person: 'el', before: 'Mi madre', after: 'profesora en la universidad.', english: 'My mother is a professor at the university.' },
+            { tense: 'present', person: 'nosotros', before: 'Nosotros', after: 'una familia grande y feliz.', english: 'We are a big and happy family.' },
+            { tense: 'present', person: 'vosotros', before: 'Vosotros', after: 'muy valientes y fuertes.', english: 'You all are very brave and strong.' },
+            { tense: 'present', person: 'ellos', before: 'Mis primos', after: 'escritores y cantantes.', english: 'My cousins are writers and singers.' },
+          ],
+        },
+        {
+          infinitive: 'estar',
+          english: 'to be (location, mood, physical state)',
+          group: 'irregular',
+          baseType: 'ar',
+          patternNote: 'Irregular yo (estoy) and accent marks on estás, está, están. Use estar for moods, health, and locations.',
+          tenses: {
+            present: {
+              forms: { yo: 'estoy', tu: 'estás', el: 'está', nosotros: 'estamos', vosotros: 'estáis', ellos: 'están' },
+              irregularKeys: ['yo', 'tu', 'el', 'ellos'],
+            },
+          },
+          sentences: [
+            { tense: 'present', person: 'yo', before: 'Yo', after: 'muy cansado después de trabajar.', english: 'I am very tired after working.' },
+            { tense: 'present', person: 'tu', before: '¿Por qué', after: 'tan nervioso hoy?', english: 'Why are you so nervous today?' },
+            { tense: 'present', person: 'el', before: 'El gato', after: 'debajo de la cama en el dormitorio.', english: 'The cat is under the bed in the bedroom.' },
+            { tense: 'present', person: 'nosotros', before: 'Nosotros', after: 'de buen humor en el parque.', english: 'We are in a good mood at the park.' },
+            { tense: 'present', person: 'vosotros', before: 'Vosotros', after: 'en la biblioteca de la escuela.', english: 'You all are in the school library.' },
+            { tense: 'present', person: 'ellos', before: 'Los padres', after: 'orgullosos y emocionados.', english: 'The parents are proud and excited.' },
+          ],
+        },
+        {
+          infinitive: 'tener',
+          english: 'to have',
+          group: 'irregular',
+          baseType: 'er',
+          patternNote: 'Irregular yo (tengo) + e → ie stem change in tú, él/ella, ellos/ellas.',
+          tenses: {
+            present: {
+              forms: { yo: 'tengo', tu: 'tienes', el: 'tiene', nosotros: 'tenemos', vosotros: 'tenéis', ellos: 'tienen' },
+              irregularKeys: ['yo', 'tu', 'el', 'ellos'],
+            },
+          },
+          sentences: [
+            { tense: 'present', person: 'yo', before: 'Yo', after: 'un perro negro y un gato blanco.', english: 'I have a black dog and a white cat.' },
+            { tense: 'present', person: 'tu', before: 'Tú', after: 'mucha suerte y razón.', english: 'You have a lot of luck and are right.' },
+            { tense: 'present', person: 'el', before: 'Mi hermana', after: 'una mochila azul en su escritorio.', english: 'My sister has a blue backpack on her desk.' },
+            { tense: 'present', person: 'nosotros', before: 'Nosotros', after: 'una casa grande con un jardín bonito.', english: 'We have a big house with a pretty yard.' },
+            { tense: 'present', person: 'vosotros', before: 'Vosotros', after: 'muchos libros en el estante.', english: 'You all have many books on the bookcase.' },
+            { tense: 'present', person: 'ellos', before: 'Mis abuelos', after: 'tres hijos y seis nietos.', english: 'My grandparents have three children and six grandchildren.' },
+          ],
+        },
+        {
+          infinitive: 'querer',
+          english: 'to want, to love',
+          group: 'irregular',
+          baseType: 'er',
+          patternNote: 'Stem-changing verb (e → ie) in all forms except nosotros and vosotros.',
+          tenses: {
+            present: {
+              forms: { yo: 'quiero', tu: 'quieres', el: 'quiere', nosotros: 'queremos', vosotros: 'queréis', ellos: 'quieren' },
+              irregularKeys: ['yo', 'tu', 'el', 'ellos'],
+            },
+          },
+          sentences: [
+            { tense: 'present', person: 'yo', before: 'Yo', after: 'un sándwich de queso y un vaso de jugo.', english: 'I want a cheese sandwich and a glass of juice.' },
+            { tense: 'present', person: 'tu', before: '¿Qué', after: 'comer en el restaurante?', english: 'What do you want to eat at the restaurant?' },
+            { tense: 'present', person: 'el', before: 'El niño', after: 'helado después de la ensalada.', english: 'The boy wants ice cream after the salad.' },
+            { tense: 'present', person: 'nosotros', before: 'Nosotros', after: 'comprar una lámpara para la sala.', english: 'We want to buy a lamp for the living room.' },
+            { tense: 'present', person: 'vosotros', before: 'Vosotros', after: 'estudiar español en la biblioteca.', english: 'You all want to study Spanish in the library.' },
+            { tense: 'present', person: 'ellos', before: 'Mis padres', after: 'un café caliente por la mañana.', english: 'My parents want a hot coffee in the morning.' },
+          ],
+        },
+
+        // ==================== REGULAR -AR (13) ====================
+        {
+          infinitive: 'bailar',
+          english: 'to dance',
+          group: 'ar',
+          baseType: 'ar',
+          sentences: [
+            { tense: 'present', person: 'yo', before: 'Yo', after: 'en la sala con mi hermana.', english: 'I dance in the living room with my sister.' },
+            { tense: 'present', person: 'el', before: 'Mi prima', after: 'muy bien el sábado.', english: 'My cousin dances very well on Saturday.' },
+            { tense: 'present', person: 'ellos', before: 'Los chicos', after: 'cuando escuchan música alegre.', english: 'The boys dance when they listen to happy music.' },
+          ],
+        },
+        {
+          infinitive: 'caminar',
+          english: 'to walk',
+          group: 'ar',
+          baseType: 'ar',
+          sentences: [
+            { tense: 'present', person: 'yo', before: 'Yo', after: 'al parque con mi perro cada mañana.', english: 'I walk to the park with my dog every morning.' },
+            { tense: 'present', person: 'nosotros', before: 'Nosotros', after: 'a la escuela todos los lunes.', english: 'We walk to school every Monday.' },
+            { tense: 'present', person: 'tu', before: 'Tú', after: 'al lado de la biblioteca.', english: 'You walk next to the library.' },
+          ],
+        },
+        {
+          infinitive: 'cantar',
+          english: 'to sing',
+          group: 'ar',
+          baseType: 'ar',
+          sentences: [
+            { tense: 'present', person: 'el', before: 'La cantante', after: 'en el teatro el viernes.', english: 'The singer sings at the theater on Friday.' },
+            { tense: 'present', person: 'vosotros', before: 'Vosotros', after: 'en la iglesia cada domingo.', english: 'You all sing in church every Sunday.' },
+            { tense: 'present', person: 'yo', before: 'Yo', after: 'en la ducha por la mañana.', english: 'I sing in the shower in the morning.' },
+          ],
+        },
+        {
+          infinitive: 'comprar',
+          english: 'to buy',
+          group: 'ar',
+          baseType: 'ar',
+          sentences: [
+            { tense: 'present', person: 'yo', before: 'Yo', after: 'una chaqueta roja en la tienda.', english: 'I buy a red jacket at the store.' },
+            { tense: 'present', person: 'el', before: 'Mi mamá', after: 'pan, queso y leche en la zona comercial.', english: 'My mom buys bread, cheese, and milk at the shopping mall.' },
+            { tense: 'present', person: 'nosotros', before: 'Nosotros', after: 'botas y guantes para el invierno.', english: 'We buy boots and gloves for winter.' },
+          ],
+        },
+        {
+          infinitive: 'escuchar',
+          english: 'to listen (to)',
+          group: 'ar',
+          baseType: 'ar',
+          sentences: [
+            { tense: 'present', person: 'ellos', before: 'Los estudiantes', after: 'al maestro en la sala de clase.', english: 'The students listen to the teacher in the classroom.' },
+            { tense: 'present', person: 'tu', before: 'Tú siempre', after: 'a tus padres.', english: 'You always listen to your parents.' },
+            { tense: 'present', person: 'vosotros', before: 'Vosotros', after: 'la lección con mucha atención.', english: 'You all listen to the lesson with great attention.' },
+          ],
+        },
+        {
+          infinitive: 'estudiar',
+          english: 'to study',
+          group: 'ar',
+          baseType: 'ar',
+          sentences: [
+            { tense: 'present', person: 'yo', before: 'Yo', after: 'en el escritorio de mi dormitorio.', english: 'I study at the desk in my bedroom.' },
+            { tense: 'present', person: 'nosotros', before: 'Nosotros', after: 'español en la biblioteca cada martes.', english: 'We study Spanish at the library every Tuesday.' },
+            { tense: 'present', person: 'el', before: 'Mi hermano', after: 'para la lección con su diccionario.', english: 'My brother studies for the lesson with his dictionary.' },
+          ],
+        },
+        {
+          infinitive: 'hablar',
+          english: 'to speak',
+          group: 'ar',
+          baseType: 'ar',
+          sentences: [
+            { tense: 'present', person: 'tu', before: '¿Tú', after: 'español con la maestra?', english: 'Do you speak Spanish with the teacher?' },
+            { tense: 'present', person: 'nosotros', before: 'Nosotros', after: 'con el profesor después de la clase.', english: 'We speak with the professor after class.' },
+            { tense: 'present', person: 'ellos', before: 'Mis tíos', after: 'en el comedor durante la cena.', english: 'My aunt and uncle talk in the dining room during dinner.' },
+          ],
+        },
+        {
+          infinitive: 'mirar',
+          english: 'to watch, to look at',
+          group: 'ar',
+          baseType: 'ar',
+          sentences: [
+            { tense: 'present', person: 'yo', before: 'Yo', after: 'el reloj en la pared de la sala.', english: 'I look at the clock on the living room wall.' },
+            { tense: 'present', person: 'el', before: 'El gato', after: 'al pájaro verde desde la ventana.', english: 'The cat watches the green bird from the window.' },
+            { tense: 'present', person: 'vosotros', before: 'Vosotros', after: 'el mapa grande en la pizarra.', english: 'You all look at the big map on the chalkboard.' },
+          ],
+        },
+        {
+          infinitive: 'pagar',
+          english: 'to pay',
+          group: 'ar',
+          baseType: 'ar',
+          sentences: [
+            { tense: 'present', person: 'yo', before: 'Yo', after: 'el café y el pan tostado en la cafetería.', english: 'I pay for the coffee and toast at the cafeteria.' },
+            { tense: 'present', person: 'el', before: 'Mi papá', after: 'al mesero en el restaurante.', english: 'My dad pays the waiter at the restaurant.' },
+            { tense: 'present', person: 'ellos', before: 'Las personas', after: 'al dependiente en la tienda.', english: 'The people pay the salesperson at the store.' },
+          ],
+        },
+        {
+          infinitive: 'preparar',
+          english: 'to prepare',
+          group: 'ar',
+          baseType: 'ar',
+          sentences: [
+            { tense: 'present', person: 'el', before: 'Mi abuela', after: 'pollo con arroz en la cocina.', english: 'My grandmother prepares chicken with rice in the kitchen.' },
+            { tense: 'present', person: 'nosotros', before: 'Nosotros', after: 'ensalada y limonada para la familia.', english: 'We prepare salad and lemonade for the family.' },
+            { tense: 'present', person: 'tu', before: 'Tú', after: 'tu mochila antes de la escuela.', english: 'You prepare your backpack before school.' },
+          ],
+        },
+        {
+          infinitive: 'tocar',
+          english: 'to play (instrument), to touch',
+          group: 'ar',
+          baseType: 'ar',
+          sentences: [
+            { tense: 'present', person: 'yo', before: 'Yo', after: 'la puerta del garaje con la mano.', english: 'I touch the garage door with my hand.' },
+            { tense: 'present', person: 'el', before: 'El chico', after: 'música muy bonita en el teatro.', english: 'The boy plays very pretty music at the theater.' },
+            { tense: 'present', person: 'vosotros', before: 'Vosotros', after: 'en el gimnasio el jueves.', english: 'You all play in the gymnasium on Thursday.' },
+          ],
+        },
+        {
+          infinitive: 'tomar',
+          english: 'to take, to drink/sip',
+          group: 'ar',
+          baseType: 'ar',
+          sentences: [
+            { tense: 'present', person: 'yo', before: 'Yo', after: 'café con leche cada mañana.', english: 'I drink coffee with milk every morning.' },
+            { tense: 'present', person: 'tu', before: 'Tú', after: 'un vaso de agua después de correr.', english: 'You drink a glass of water after running.' },
+            { tense: 'present', person: 'ellos', before: 'Los estudiantes', after: 'el lápiz y el cuaderno de la mochila.', english: 'The students take the pencil and notebook from the backpack.' },
+          ],
+        },
+        {
+          infinitive: 'trabajar',
+          english: 'to work',
+          group: 'ar',
+          baseType: 'ar',
+          sentences: [
+            { tense: 'present', person: 'el', before: 'El programador', after: 'en su despacho en casa.', english: 'The computer programmer works in his office at home.' },
+            { tense: 'present', person: 'nosotros', before: 'Nosotros', after: 'de lunes a viernes en la ciudad.', english: 'We work from Monday to Friday in the city.' },
+            { tense: 'present', person: 'tu', before: '¿Dónde', after: 'tú durante el verano?', english: 'Where do you work during the summer?' },
+          ],
+        },
+
+        // ==================== REGULAR -ER (12) ====================
+        {
+          infinitive: 'comer',
+          english: 'to eat',
+          group: 'er',
+          baseType: 'er',
+          sentences: [
+            { tense: 'present', person: 'yo', before: 'Yo', after: 'cereal y un huevo por la mañana.', english: 'I eat cereal and an egg in the morning.' },
+            { tense: 'present', person: 'nosotros', before: 'Nosotros', after: 'pizza y papas fritas el viernes.', english: 'We eat pizza and French fries on Friday.' },
+            { tense: 'present', person: 'el', before: 'El perro', after: 'su comida en la cocina.', english: 'The dog eats its food in the kitchen.' },
+          ],
+        },
+        {
+          infinitive: 'beber',
+          english: 'to drink',
+          group: 'er',
+          baseType: 'er',
+          sentences: [
+            { tense: 'present', person: 'el', before: 'Mi hermana', after: 'limonada fría en el porche.', english: 'My sister drinks cold lemonade on the porch.' },
+            { tense: 'present', person: 'tu', before: 'Tú', after: 'leche chocolate con tu sándwich.', english: 'You drink chocolate milk with your sandwich.' },
+            { tense: 'present', person: 'ellos', before: 'Los chicos', after: 'agua y jugo en la cafetería.', english: 'The boys drink water and juice in the cafeteria.' },
+          ],
+        },
+        {
+          infinitive: 'aprender',
+          english: 'to learn',
+          group: 'er',
+          baseType: 'er',
+          sentences: [
+            { tense: 'present', person: 'yo', before: 'Yo', after: 'un idioma nuevo cada día.', english: 'I learn a new language every day.' },
+            { tense: 'present', person: 'nosotros', before: 'Nosotros', after: 'mucho en la sala de clase.', english: 'We learn a lot in the classroom.' },
+            { tense: 'present', person: 'vosotros', before: 'Vosotros', after: 'los colores y los días de la semana.', english: 'You all learn the colors and the days of the week.' },
+          ],
+        },
+        {
+          infinitive: 'comprender',
+          english: 'to understand',
+          group: 'er',
+          baseType: 'er',
+          sentences: [
+            { tense: 'present', person: 'yo', before: 'Yo', after: 'la lección porque el profesor es bueno.', english: 'I understand the lesson because the professor is good.' },
+            { tense: 'present', person: 'tu', before: '¿Tú', after: 'el problema en la pizarra?', english: 'Do you understand the problem on the chalkboard?' },
+            { tense: 'present', person: 'ellos', before: 'Mis padres', after: 'español un poco.', english: 'My parents understand Spanish a little.' },
+          ],
+        },
+        {
+          infinitive: 'correr',
+          english: 'to run',
+          group: 'er',
+          baseType: 'er',
+          sentences: [
+            { tense: 'present', person: 'el', before: 'El caballo', after: 'en el jardín grande.', english: 'The horse runs in the big yard.' },
+            { tense: 'present', person: 'nosotros', before: 'Nosotros', after: 'alrededor del estadio cada miércoles.', english: 'We run around the stadium every Wednesday.' },
+            { tense: 'present', person: 'tu', before: 'Tú', after: 'en el parque con pantalones cortos.', english: 'You run in the park in shorts.' },
+          ],
+        },
+        {
+          infinitive: 'creer',
+          english: 'to believe',
+          group: 'er',
+          baseType: 'er',
+          sentences: [
+            { tense: 'present', person: 'yo', before: 'Yo', after: 'que mi amiga tiene razón.', english: 'I believe that my friend is right.' },
+            { tense: 'present', person: 'el', before: 'La maestra', after: 'en el estudiante inteligente.', english: 'The teacher believes in the smart student.' },
+            { tense: 'present', person: 'vosotros', before: 'Vosotros', after: 'que el museo está al lado del parque.', english: 'You all believe that the museum is next to the park.' },
+          ],
+        },
+        {
+          infinitive: 'deber',
+          english: 'to owe, must/should',
+          group: 'er',
+          baseType: 'er',
+          sentences: [
+            { tense: 'present', person: 'yo', before: 'Yo', after: 'estudiar la tarea antes del lunes.', english: 'I must study the assignment before Monday.' },
+            { tense: 'present', person: 'tu', before: 'Tú', after: 'comer ensalada y beber más agua.', english: 'You should eat salad and drink more water.' },
+            { tense: 'present', person: 'nosotros', before: 'Nosotros', after: 'escuchar a la abuela con respeto.', english: 'We must listen to grandmother with respect.' },
+          ],
+        },
+        {
+          infinitive: 'esconder',
+          english: 'to hide',
+          group: 'er',
+          baseType: 'er',
+          sentences: [
+            { tense: 'present', person: 'el', before: 'El conejo', after: 'la comida debajo del sofá.', english: 'The rabbit hides the food under the sofa.' },
+            { tense: 'present', person: 'yo', before: 'Yo', after: 'la carta en el clóset del dormitorio.', english: 'I hide the letter in the bedroom closet.' },
+            { tense: 'present', person: 'ellos', before: 'Los niños', after: 'sus zapatos detrás de la cortina.', english: 'The children hide their shoes behind the curtain.' },
+          ],
+        },
+        {
+          infinitive: 'leer',
+          english: 'to read',
+          group: 'er',
+          baseType: 'er',
+          sentences: [
+            { tense: 'present', person: 'yo', before: 'Yo', after: 'un libro largo en el sillón.', english: 'I read a long book in the armchair.' },
+            { tense: 'present', person: 'el', before: 'Mi abuelo', after: 'la carta en la mecedora.', english: 'My grandfather reads the letter in the rocking chair.' },
+            { tense: 'present', person: 'vosotros', before: 'Vosotros', after: 'en la biblioteca antes de la clase.', english: 'You all read in the library before class.' },
+          ],
+        },
+        {
+          infinitive: 'responder',
+          english: 'to respond, to answer',
+          group: 'er',
+          baseType: 'er',
+          sentences: [
+            { tense: 'present', person: 'el', before: 'El estudiante', after: 'a la maestra en la sala de clase.', english: 'The student responds to the teacher in the classroom.' },
+            { tense: 'present', person: 'yo', before: 'Yo siempre', after: 'las cartas de mi prima.', english: 'I always answer my cousin’s letters.' },
+            { tense: 'present', person: 'nosotros', before: 'Nosotros', after: 'con una sonrisa amable.', english: 'We respond with a kind smile.' },
+          ],
+        },
+        {
+          infinitive: 'romper',
+          english: 'to break',
+          group: 'er',
+          baseType: 'er',
+          sentences: [
+            { tense: 'present', person: 'el', before: 'El gato', after: 'el plato blanco encima de la mesa.', english: 'The cat breaks the white plate on top of the table.' },
+            { tense: 'present', person: 'tu', before: 'A veces tú', after: 'el lápiz amarillo en clase.', english: 'Sometimes you break the yellow pencil in class.' },
+            { tense: 'present', person: 'ellos', before: 'Los perros', after: 'las zapatillas viejas en el pasillo.', english: 'The dogs break the old slippers in the hall.' },
+          ],
+        },
+        {
+          infinitive: 'vender',
+          english: 'to sell',
+          group: 'er',
+          baseType: 'er',
+          sentences: [
+            { tense: 'present', person: 'el', before: 'El dependiente', after: 'camisas, corbatas y trajes en la tienda.', english: 'The salesperson sells shirts, ties, and suits at the store.' },
+            { tense: 'present', person: 'nosotros', before: 'Nosotros', after: 'limonada fría en el parque.', english: 'We sell cold lemonade at the park.' },
+            { tense: 'present', person: 'ellos', before: 'Ellos', after: 'hamburguesas y refrescos en el estadio.', english: 'They sell hamburgers and sodas at the stadium.' },
+          ],
+        },
+
+        // ==================== REGULAR -IR (10) ====================
+        {
+          infinitive: 'escribir',
+          english: 'to write',
+          group: 'ir',
+          baseType: 'ir',
+          sentences: [
+            { tense: 'present', person: 'yo', before: 'Yo', after: 'con una pluma azul en mi cuaderno.', english: 'I write with a blue pen in my notebook.' },
+            { tense: 'present', person: 'el', before: 'La escritora', after: 'un libro maravilloso en su despacho.', english: 'The writer writes a wonderful book in her office.' },
+            { tense: 'present', person: 'nosotros', before: 'Nosotros', after: 'una carta para nuestros abuelos.', english: 'We write a letter for our grandparents.' },
+          ],
+        },
+        {
+          infinitive: 'vivir',
+          english: 'to live',
+          group: 'ir',
+          baseType: 'ir',
+          sentences: [
+            { tense: 'present', person: 'yo', before: 'Yo', after: 'en una casa pequeña cerca del parque.', english: 'I live in a small house near the park.' },
+            { tense: 'present', person: 'tu', before: '¿Dónde', after: 'tú ahora?', english: 'Where do you live now?' },
+            { tense: 'present', person: 'ellos', before: 'Mis tíos', after: 'en una ciudad grande.', english: 'My aunt and uncle live in a big city.' },
+          ],
+        },
+        {
+          infinitive: 'abrir',
+          english: 'to open',
+          group: 'ir',
+          baseType: 'ir',
+          sentences: [
+            { tense: 'present', person: 'yo', before: 'Yo', after: 'la ventana del dormitorio por la mañana.', english: 'I open the bedroom window in the morning.' },
+            { tense: 'present', person: 'el', before: 'La profesora', after: 'la puerta de la sala de clase.', english: 'The professor opens the classroom door.' },
+            { tense: 'present', person: 'vosotros', before: 'Vosotros', after: 'vuestros libros y cuadernos.', english: 'You all open your books and notebooks.' },
+          ],
+        },
+        {
+          infinitive: 'cubrir',
+          english: 'to cover',
+          group: 'ir',
+          baseType: 'ir',
+          sentences: [
+            { tense: 'present', person: 'el', before: 'La alfombra gris', after: 'el suelo de la sala.', english: 'The gray carpet covers the living room floor.' },
+            { tense: 'present', person: 'yo', before: 'Yo', after: 'la comida en el plato de la cocina.', english: 'I cover the food on the kitchen plate.' },
+            { tense: 'present', person: 'nosotros', before: 'Nosotros', after: 'la mesa de centro con papel.', english: 'We cover the coffee table with paper.' },
+          ],
+        },
+        {
+          infinitive: 'decidir',
+          english: 'to decide',
+          group: 'ir',
+          baseType: 'ir',
+          sentences: [
+            { tense: 'present', person: 'nosotros', before: 'Nosotros', after: 'comer en el restaurante el domingo.', english: 'We decide to eat at the restaurant on Sunday.' },
+            { tense: 'present', person: 'tu', before: 'Tú', after: 'qué ropa llevar para la escuela.', english: 'You decide what clothing to wear to school.' },
+            { tense: 'present', person: 'el', before: 'El director', after: 'el horario de la escuela.', english: 'The principal decides the school schedule.' },
+          ],
+        },
+        {
+          infinitive: 'describir',
+          english: 'to describe',
+          group: 'ir',
+          baseType: 'ir',
+          sentences: [
+            { tense: 'present', person: 'yo', before: 'Yo', after: 'mi casa y mi familia en español.', english: 'I describe my house and my family in Spanish.' },
+            { tense: 'present', person: 'el', before: 'La chica', after: 'la foto bonita a su madre.', english: 'The girl describes the pretty photo to her mother.' },
+            { tense: 'present', person: 'vosotros', before: 'Vosotros', after: 'los animales del libro.', english: 'You all describe the animals in the book.' },
+          ],
+        },
+        {
+          infinitive: 'descubrir',
+          english: 'to discover',
+          group: 'ir',
+          baseType: 'ir',
+          sentences: [
+            { tense: 'present', person: 'el', before: 'Mi sobrino', after: 'un ratón pequeño en el sótano.', english: 'My nephew discovers a small mouse in the basement.' },
+            { tense: 'present', person: 'nosotros', before: 'Nosotros', after: 'un restaurante bueno al lado del cine.', english: 'We discover a good restaurant next to the movie theater.' },
+            { tense: 'present', person: 'ellos', before: 'Los chicos', after: 'libros viejos en el desván.', english: 'The boys discover old books in the attic.' },
+          ],
+        },
+        {
+          infinitive: 'recibir',
+          english: 'to receive',
+          group: 'ir',
+          baseType: 'ir',
+          sentences: [
+            { tense: 'present', person: 'yo', before: 'Yo', after: 'una carta en mi cumpleaños.', english: 'I receive a letter on my birthday.' },
+            { tense: 'present', person: 'tu', before: 'Tú', after: 'un suéter morado de tu abuela.', english: 'You receive a purple sweater from your grandmother.' },
+            { tense: 'present', person: 'ellos', before: 'Los estudiantes', after: 'la tarea cada lunes.', english: 'The students receive the assignment every Monday.' },
+          ],
+        },
+        {
+          infinitive: 'subir',
+          english: 'to climb, to go up',
+          group: 'ir',
+          baseType: 'ir',
+          sentences: [
+            { tense: 'present', person: 'yo', before: 'Yo', after: 'arriba al dormitorio con mi mochila.', english: 'I go upstairs to the bedroom with my backpack.' },
+            { tense: 'present', person: 'el', before: 'El gato', after: 'al sillón del comedor.', english: 'The cat climbs onto the dining room armchair.' },
+            { tense: 'present', person: 'vosotros', before: 'Vosotros', after: 'la torre alta de la ciudad.', english: 'You all climb the tall tower in the city.' },
+          ],
+        },
+        {
+          infinitive: 'sufrir',
+          english: 'to suffer',
+          group: 'ir',
+          baseType: 'ir',
+          sentences: [
+            { tense: 'present', person: 'el', before: 'Mi abuelo', after: 'un poco cuando está enfermo.', english: 'My grandfather suffers a little when he is sick.' },
+            { tense: 'present', person: 'nosotros', before: 'A veces nosotros', after: 'cuando estamos muy cansados.', english: 'Sometimes we suffer when we are very tired.' },
+            { tense: 'present', person: 'ellos', before: 'Los animales', after: 'sin agua durante el día.', english: 'The animals suffer without water during the day.' },
+          ],
+        },
+      ];
+
+      /* ---------------------------------------------------------------
+         3. CONJUGATION HELPERS
+      --------------------------------------------------------------- */
+      function getConjugations(verb, tenseId) {
+        const tenseOverride = verb.tenses && verb.tenses[tenseId];
+        if (tenseOverride && tenseOverride.forms) {
+          return tenseOverride.forms;
+        }
+        const tense = TENSES[tenseId];
+        if (!tense) return null;
+        const type = verb.baseType || verb.group;
+        const endings = tense.regularEndings[type];
+        if (!endings) return null;
+        const stem = verb.infinitive.slice(0, -2);
+        const forms = {};
+        PERSONS.forEach(p => {
+          forms[p.key] = stem + endings[p.key];
+        });
+        return forms;
+      }
+
+      function getConjugation(verb, tenseId, personKey) {
+        const forms = getConjugations(verb, tenseId);
+        return forms ? forms[personKey] : '';
+      }
+
+      function isIrregularForm(verb, tenseId, personKey) {
+        const tenseOverride = verb.tenses && verb.tenses[tenseId];
+        return Boolean(tenseOverride && Array.isArray(tenseOverride.irregularKeys) && tenseOverride.irregularKeys.includes(personKey));
+      }
+
+      function getStemAndEnding(verb, tenseId, personKey) {
+        const form = getConjugation(verb, tenseId, personKey);
+        if (verb.group === 'irregular') {
+          return { stem: '', ending: form, isIrregular: isIrregularForm(verb, tenseId, personKey) };
+        }
+        const stem = verb.infinitive.slice(0, -2);
+        if (form.startsWith(stem)) {
+          return { stem, ending: form.slice(stem.length), isIrregular: false };
+        }
+        return { stem: '', ending: form, isIrregular: true };
+      }
+
+      function formatFullSentence(sentence, conjugated) {
+        const before = (sentence.before || '').trim();
+        const after = (sentence.after || '').trim();
+        let word = conjugated;
+        if (!before) {
+          word = word.charAt(0).toUpperCase() + word.slice(1);
+        }
+        const needsSpaceAfter = after && !/^[,.;:!?]/.test(after);
+        return [before, word, after].filter(Boolean).join(' ').replace(/\s+([,.;:!?])/g, '$1') + (needsSpaceAfter ? '' : '');
+      }
+
+      /* ---------------------------------------------------------------
+         4. STATE & PERSISTENCE
+      --------------------------------------------------------------- */
+      let activeTab = 'blank';
+      let filterGroup = 'all';
+      let filterTense = 'present';
+      let filterTemp = 'all';
+      let includeVosotros = true; // Default ON per user preference
+
+      let progressMap = {}; // { [infinitive]: { temp: 2, correct: 0, wrong: 0, streak: 0 } }
+
+      // Blank mode state
+      let blankCurrent = null;
+      let blankAnswered = false;
+      let blankHintLevel = 0;
+      let blankShowEnglish = false;
+      let blankStreak = 0;
+      let blankCorrectCount = 0;
+      let blankTotalCount = 0;
+
+      // Choice mode state
+      let choiceCurrent = null;
+      let choiceAnswered = false;
+      let choiceShowEnglish = false;
+      let choiceStreak = 0;
+      let choiceCorrectCount = 0;
+      let choiceTotalCount = 0;
+
+      // Drill mode state
+      let drillCurrent = null;
+      let drillAnswered = false;
+      let drillHintLevel = 0;
+      let drillStreak = 0;
+      let drillCorrectCount = 0;
+      let drillTotalCount = 0;
+
+      // Audio Walk state
+      let walkMode = 'sentences'; // 'sentences' | 'conjugation'
+      let walkPauseSec = 4;
+      let walkRate = 0.92;
+      let walkPlaying = false;
+      let walkPaused = false;
+      let walkRunId = 0;
+      let walkTimer = null;
+      let walkHistory = [];
+      let walkIndex = 0;
+      let walkStageText = 'Ready';
+      let walkWakeLock = null;
+
+      // Reference state
+      let refExpandedVerbs = new Set(['ser', 'estar', 'tener', 'querer']);
+
+      function getVerbProgress(infinitive) {
+        if (!progressMap[infinitive]) {
+          progressMap[infinitive] = { temp: 2, correct: 0, wrong: 0, streak: 0 };
+        }
+        return progressMap[infinitive];
+      }
+
+      function recordResult(infinitive, isCorrect) {
+        const p = getVerbProgress(infinitive);
+        if (isCorrect) {
+          p.correct++;
+          p.streak++;
+          if (p.temp === 3 && p.streak >= 2) p.temp = 2;
+          else if (p.temp === 2 && p.streak >= 3) p.temp = 1;
+        } else {
+          p.wrong++;
+          p.streak = 0;
+          p.temp = 3;
+        }
+        saveProgress();
+      }
+
+      function loadState() {
+        try {
+          const rawSettings = localStorage.getItem(STORAGE_SETTINGS_KEY);
+          if (rawSettings) {
+            const s = JSON.parse(rawSettings);
+            if (typeof s.includeVosotros === 'boolean') includeVosotros = s.includeVosotros;
+            if (s.filterGroup) filterGroup = s.filterGroup;
+            if (s.filterTense && TENSES[s.filterTense]) filterTense = s.filterTense;
+            if (s.filterTemp) filterTemp = s.filterTemp;
+            if (s.walkMode === 'sentences' || s.walkMode === 'conjugation') walkMode = s.walkMode;
+            if (typeof s.walkPauseSec === 'number') walkPauseSec = Math.min(10, Math.max(2, s.walkPauseSec));
+            if (typeof s.walkRate === 'number') walkRate = s.walkRate;
+
+            document.getElementById('blank-strict-accents').checked = Boolean(s.blankStrictAccents);
+            document.getElementById('blank-auto-audio').checked = s.blankAutoAudio !== false;
+            document.getElementById('blank-show-english-default').checked = Boolean(s.blankShowEnglishDefault);
+
+            document.getElementById('choice-auto-audio').checked = s.choiceAutoAudio !== false;
+            document.getElementById('choice-show-english-default').checked = Boolean(s.choiceShowEnglishDefault);
+
+            document.getElementById('drill-strict-accents').checked = Boolean(s.drillStrictAccents);
+            document.getElementById('drill-auto-audio').checked = s.drillAutoAudio !== false;
+          }
+        } catch (e) {}
+
+        try {
+          const rawProgress = localStorage.getItem(STORAGE_PROGRESS_KEY);
+          if (rawProgress) {
+            progressMap = JSON.parse(rawProgress) || {};
+          }
+        } catch (e) {
+          progressMap = {};
+        }
+
+        document.getElementById('global-vosotros-toggle').checked = includeVosotros;
+      }
+
+      function saveSettings() {
+        try {
+          localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify({
+            includeVosotros,
+            filterGroup,
+            filterTense,
+            filterTemp,
+            walkMode,
+            walkPauseSec,
+            walkRate,
+            blankStrictAccents: document.getElementById('blank-strict-accents').checked,
+            blankAutoAudio: document.getElementById('blank-auto-audio').checked,
+            blankShowEnglishDefault: document.getElementById('blank-show-english-default').checked,
+            choiceAutoAudio: document.getElementById('choice-auto-audio').checked,
+            choiceShowEnglishDefault: document.getElementById('choice-show-english-default').checked,
+            drillStrictAccents: document.getElementById('drill-strict-accents').checked,
+            drillAutoAudio: document.getElementById('drill-auto-audio').checked,
+          }));
+        } catch (e) {}
+      }
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(STORAGE_PROGRESS_KEY, JSON.stringify(progressMap));
+        } catch (e) {}
+      }
+
+      /* ---------------------------------------------------------------
+         5. UTILITY FUNCTIONS
+      --------------------------------------------------------------- */
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function normalizeText(str) {
+        return String(str || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      }
+
+      function stripAccents(str) {
+        return normalizeText(str).normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        const colorCls =
+          type === 'error'
+            ? 'bg-rose-600 text-white'
+            : type === 'success'
+            ? 'bg-emerald-600 text-white'
+            : 'bg-stone-900 text-white';
+        toast.className = `px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold ${colorCls} animate-fade-in`;
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => toast.remove(), 260);
+        }, 2400);
+      }
+
+      function tempBadgeHtml(temp) {
+        if (temp === 3) {
+          return { text: 'Hot', cls: 'text-xs font-semibold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200/80' };
+        }
+        if (temp === 1) {
+          return { text: 'Cold', cls: 'text-xs font-semibold px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200/80' };
+        }
+        return { text: 'Warm', cls: 'text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200/80' };
+      }
+
+      function getActivePersons() {
+        return includeVosotros ? PERSONS : PERSONS.filter(p => p.key !== 'vosotros');
+      }
+
+      function getFilteredVerbs() {
+        return VERBS_DATA.filter(v => {
+          if (filterGroup !== 'all' && v.group !== filterGroup) return false;
+          if (filterTemp !== 'all') {
+            const p = getVerbProgress(v.infinitive);
+            if (String(p.temp) !== String(filterTemp)) return false;
+          }
+          return Boolean(getConjugations(v, filterTense));
+        });
+      }
+
+      function getFilteredSentencePool() {
+        const verbs = getFilteredVerbs();
+        const items = [];
+        verbs.forEach(verb => {
+          (verb.sentences || []).forEach((s, idx) => {
+            if (s.tense !== filterTense) return;
+            if (!includeVosotros && s.person === 'vosotros') return;
+            const answer = getConjugation(verb, s.tense, s.person);
+            if (!answer) return;
+            items.push({
+              id: `${verb.infinitive}_${s.tense}_${idx}`,
+              verb,
+              sentence: s,
+              answer,
+              fullSpanish: formatFullSentence(s, answer),
+              personObj: PERSONS.find(p => p.key === s.person) || PERSONS[0],
+            });
+          });
+        });
+        return items;
+      }
+
+      function pickWeightedItem(items, lastId) {
+        if (!items.length) return null;
+        if (items.length === 1) return items[0];
+        const pool = items.filter(it => it.id !== lastId);
+        const candidates = pool.length ? pool : items;
+        // Weight hotter verbs slightly higher
+        const weights = candidates.map(it => {
+          const temp = getVerbProgress(it.verb.infinitive).temp;
+          return temp === 3 ? 3 : temp === 2 ? 2 : 1;
+        });
+        const total = weights.reduce((a, b) => a + b, 0);
+        let r = Math.random() * total;
+        for (let i = 0; i < candidates.length; i++) {
+          r -= weights[i];
+          if (r <= 0) return candidates[i];
+        }
+        return candidates[candidates.length - 1];
+      }
+
+      /* ---------------------------------------------------------------
+         6. SPEECH SYNTHESIS (TTS)
+      --------------------------------------------------------------- */
+      let cachedVoices = [];
+      function loadVoices() {
+        if (!('speechSynthesis' in window)) return;
+        cachedVoices = window.speechSynthesis.getVoices() || [];
+      }
+      if ('speechSynthesis' in window) {
+        loadVoices();
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+      }
+
+      function findVoice(langPrefix) {
+        if (!cachedVoices.length) loadVoices();
+        const lower = langPrefix.toLowerCase();
+        return (
+          cachedVoices.find(v => v.lang.toLowerCase() === (lower === 'es' ? 'es-mx' : 'en-us')) ||
+          cachedVoices.find(v => v.lang.toLowerCase() === (lower === 'es' ? 'es-es' : 'en-us')) ||
+          cachedVoices.find(v => v.lang.toLowerCase().startsWith(lower)) ||
+          null
+        );
+      }
+
+      function speakSpanish(text, rate = 0.92) {
+        if (!('speechSynthesis' in window) || !text) return;
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'es-ES';
+          const v = findVoice('es');
+          if (v) {
+            u.voice = v;
+            u.lang = v.lang;
+          }
+          u.rate = rate;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+
+      function insertAccentAtCursor(inputId, char) {
+        const input = document.getElementById(inputId);
+        if (!input || input.disabled) return;
+        const start = input.selectionStart ?? input.value.length;
+        const end = input.selectionEnd ?? input.value.length;
+        input.value = input.value.slice(0, start) + char + input.value.slice(end);
+        input.focus();
+        input.setSelectionRange(start + char.length, start + char.length);
+      }
+
+      /* ---------------------------------------------------------------
+         7. GLOBAL FILTERS & NAVIGATION UI
+      --------------------------------------------------------------- */
+      function populateTenseSelect() {
+        const sel = document.getElementById('global-tense-select');
+        sel.innerHTML = Object.values(TENSES)
+          .map(t => `<option value="${t.id}">${escapeHtml(t.label)}</option>`)
+          .join('');
+        sel.value = filterTense;
+      }
+
+      function renderFilterBarUI() {
+        const filtered = getFilteredVerbs();
+        document.getElementById('header-verb-count').textContent = `${filtered.length} verb${filtered.length === 1 ? '' : 's'}`;
+
+        document.querySelectorAll('.group-filter-btn').forEach(btn => {
+          const isActive = btn.dataset.group === filterGroup;
+          btn.className = isActive
+            ? 'group-filter-btn shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold border bg-indigo-600 text-white border-indigo-600 shadow-xs transition-colors'
+            : 'group-filter-btn shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold border bg-stone-50 hover:bg-stone-100 text-stone-600 border-stone-200 transition-colors';
+        });
+
+        document.querySelectorAll('.temp-filter-btn').forEach(btn => {
+          const isActive = String(btn.dataset.temp) === String(filterTemp);
+          btn.className = isActive
+            ? 'temp-filter-btn px-2 py-0.5 rounded-md text-[11px] font-semibold bg-white text-indigo-700 shadow-xs transition-all'
+            : 'temp-filter-btn px-2 py-0.5 rounded-md text-[11px] font-semibold text-stone-500 hover:text-stone-800 transition-all';
+        });
+      }
+
+      function onFiltersChanged() {
+        saveSettings();
+        renderFilterBarUI();
+        loadNextBlank();
+        loadNextChoice();
+        loadNextDrill();
+        resetWalkSession(true);
+        renderReference();
+      }
+
+      function resetFilters() {
+        filterGroup = 'all';
+        filterTemp = 'all';
+        onFiltersChanged();
+      }
+
+      function switchTab(tab) {
+        if (activeTab === 'walk' && tab !== 'walk' && walkPlaying) {
+          pauseWalk();
+        }
+        activeTab = tab;
+
+        document.querySelectorAll('.tab-view').forEach(sec => sec.classList.add('hidden'));
+        const target = document.getElementById(`view-${tab}`);
+        if (target) target.classList.remove('hidden');
+
+        document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+          const isActive = btn.dataset.tab === tab;
+          btn.className = isActive
+            ? 'nav-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 bg-white text-indigo-700 shadow-xs'
+            : 'nav-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 text-stone-600 hover:text-stone-900';
+        });
+
+        document.querySelectorAll('.mobile-tab-btn').forEach(btn => {
+          const isActive = btn.dataset.tab === tab;
+          btn.className = isActive
+            ? 'mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold text-indigo-700 bg-indigo-50 transition-colors'
+            : 'mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-semibold text-stone-500 hover:text-stone-800 transition-colors';
+        });
+
+        if (tab === 'blank' && !blankAnswered) {
+          setTimeout(() => document.getElementById('blank-input')?.focus(), 50);
+        } else if (tab === 'drill' && !drillAnswered) {
+          setTimeout(() => document.getElementById('drill-input')?.focus(), 50);
+        } else if (tab === 'reference') {
+          renderReference();
+        } else if (tab === 'walk') {
+          renderWalkUI();
+        }
+      }
+
+      /* ---------------------------------------------------------------
+         8. TAB 1: FILL IN THE BLANK (TYPE)
+      --------------------------------------------------------------- */
+      function renderBlankSentence(item, revealedText = null, status = null) {
+        const before = escapeHtml(item.sentence.before || '');
+        const after = escapeHtml(item.sentence.after || '');
+        let blankSpan;
+        if (revealedText) {
+          const colorCls =
+            status === 'correct'
+              ? 'bg-emerald-50 text-emerald-700 border-emerald-300'
+              : status === 'warn'
+              ? 'bg-amber-50 text-amber-800 border-amber-300'
+              : 'bg-rose-50 text-rose-700 border-rose-300';
+          blankSpan = `<span class="inline-block px-3 py-0.5 mx-1 rounded-xl border-2 font-extrabold ${colorCls}">${escapeHtml(revealedText)}</span>`;
+        } else {
+          blankSpan = `<span class="inline-block min-w-[6.5rem] px-3 py-0.5 mx-1 rounded-xl border-2 border-dashed border-indigo-300 bg-indigo-50/60 text-indigo-400 font-bold">______</span>`;
+        }
+        const pieces = [];
+        if (before) pieces.push(before);
+        pieces.push(blankSpan);
+        if (after) pieces.push(after);
+        document.getElementById('blank-sentence').innerHTML = pieces.join(' ');
+      }
+
+      function updateBlankEnglishUI() {
+        const box = document.getElementById('blank-english-box');
+        const label = document.getElementById('blank-english-toggle-label');
+        if (blankShowEnglish && blankCurrent) {
+          box.classList.remove('hidden');
+          document.getElementById('blank-english-text').textContent = blankCurrent.sentence.english;
+          label.textContent = 'Hide English';
+        } else {
+          box.classList.add('hidden');
+          label.textContent = 'Show English';
+        }
+      }
+
+      function loadNextBlank() {
+        const pool = getFilteredSentencePool();
+        const emptyEl = document.getElementById('blank-empty');
+        const cardEl = document.getElementById('blank-card');
+
+        if (!pool.length) {
+          emptyEl.classList.remove('hidden');
+          cardEl.classList.add('hidden');
+          blankCurrent = null;
+          return;
+        }
+
+        emptyEl.classList.add('hidden');
+        cardEl.classList.remove('hidden');
+
+        blankCurrent = pickWeightedItem(pool, blankCurrent ? blankCurrent.id : null);
+        blankAnswered = false;
+        blankHintLevel = 0;
+        blankShowEnglish = document.getElementById('blank-show-english-default').checked;
+
+        const gMeta = GROUP_META[blankCurrent.verb.group];
+        const groupBadge = document.getElementById('blank-group-badge');
+        groupBadge.textContent = gMeta.label;
+        groupBadge.className = `text-xs font-bold px-2.5 py-1 rounded-full border ${gMeta.badge}`;
+
+        document.getElementById('blank-tense-badge').textContent = TENSES[filterTense].label;
+
+        const tBadge = tempBadgeHtml(getVerbProgress(blankCurrent.verb.infinitive).temp);
+        const tempEl = document.getElementById('blank-temp-badge');
+        tempEl.textContent = tBadge.text;
+        tempEl.className = tBadge.cls;
+
+        document.getElementById('blank-infinitive').textContent = blankCurrent.verb.infinitive;
+        document.getElementById('blank-verb-meaning').textContent = `(${blankCurrent.verb.english})`;
+
+        renderBlankSentence(blankCurrent);
+        updateBlankEnglishUI();
+
+        document.getElementById('blank-hint-display').classList.add('hidden');
+        document.getElementById('blank-feedback').classList.add('hidden');
+        document.getElementById('blank-actions-pre').classList.remove('hidden');
+        document.getElementById('blank-actions-post').classList.add('hidden');
+
+        const input = document.getElementById('blank-input');
+        input.disabled = false;
+        input.value = '';
+        input.className = 'w-full px-4 py-3.5 rounded-2xl bg-stone-50 border-2 border-stone-200 text-lg font-semibold text-stone-900 placeholder-stone-400 text-center focus:bg-white focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all';
+        if (activeTab === 'blank') input.focus();
+      }
+
+      function updateBlankStats() {
+        document.getElementById('blank-streak').textContent = blankStreak;
+        document.getElementById('blank-accuracy').textContent = blankTotalCount
+          ? `${Math.round((blankCorrectCount / blankTotalCount) * 100)}%`
+          : '—';
+      }
+
+      function handleBlankSubmit() {
+        if (!blankCurrent || blankAnswered) return;
+        const input = document.getElementById('blank-input');
+        const userVal = normalizeText(input.value);
+        if (!userVal) {
+          input.classList.add('animate-shake');
+          setTimeout(() => input.classList.remove('animate-shake'), 360);
+          return;
+        }
+
+        const expected = normalizeText(blankCurrent.answer);
+        const strict = document.getElementById('blank-strict-accents').checked;
+        const exactMatch = userVal === expected;
+        const accentFreeMatch = stripAccents(userVal) === stripAccents(expected);
+        const isCorrect = strict ? exactMatch : accentFreeMatch;
+
+        blankAnswered = true;
+        blankTotalCount++;
+        input.disabled = true;
+
+        const feedback = document.getElementById('blank-feedback');
+        feedback.classList.remove('hidden');
+
+        if (isCorrect) {
+          blankStreak++;
+          blankCorrectCount++;
+          recordResult(blankCurrent.verb.infinitive, true);
+
+          if (!exactMatch && accentFreeMatch) {
+            renderBlankSentence(blankCurrent, blankCurrent.answer, 'warn');
+            input.className = 'w-full px-4 py-3.5 rounded-2xl bg-amber-50 border-2 border-amber-400 text-lg font-semibold text-amber-900 text-center';
+            feedback.className = 'rounded-2xl p-3.5 text-center text-sm font-medium bg-amber-50 text-amber-800 border border-amber-200 space-y-1';
+            feedback.innerHTML = `<p><strong>Correct!</strong> Watch the accent: <span class="font-bold underline">${escapeHtml(blankCurrent.answer)}</span></p><p class="text-xs text-amber-700/90">${escapeHtml(blankCurrent.sentence.english)}</p>`;
+          } else {
+            renderBlankSentence(blankCurrent, blankCurrent.answer, 'correct');
+            input.className = 'w-full px-4 py-3.5 rounded-2xl bg-emerald-50 border-2 border-emerald-400 text-lg font-semibold text-emerald-900 text-center';
+            feedback.className = 'rounded-2xl p-3.5 text-center text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200 space-y-1';
+            feedback.innerHTML = `<p><strong>¡Correcto!</strong> ${escapeHtml(blankCurrent.personObj.short)} → <span class="font-bold">${escapeHtml(blankCurrent.answer)}</span></p><p class="text-xs text-emerald-700/90">${escapeHtml(blankCurrent.sentence.english)}</p>`;
+          }
+        } else {
+          blankStreak = 0;
+          recordResult(blankCurrent.verb.infinitive, false);
+          renderBlankSentence(blankCurrent, blankCurrent.answer, 'wrong');
+          input.className = 'w-full px-4 py-3.5 rounded-2xl bg-rose-50 border-2 border-rose-400 text-lg font-semibold text-rose-900 text-center animate-shake';
+          feedback.className = 'rounded-2xl p-3.5 text-center text-sm font-medium bg-rose-50 text-rose-800 border border-rose-200 space-y-1';
+          const noteHtml = blankCurrent.verb.patternNote
+            ? `<p class="text-xs text-rose-700/80">${escapeHtml(blankCurrent.verb.patternNote)}</p>`
+            : '';
+          feedback.innerHTML = `<p>Answer: <strong class="text-base">${escapeHtml(blankCurrent.answer)}</strong> <span class="text-xs">(${escapeHtml(blankCurrent.personObj.short)})</span></p><p class="text-xs text-rose-700/90">${escapeHtml(blankCurrent.sentence.english)}</p>${noteHtml}`;
+        }
+
+        updateBlankStats();
+        document.getElementById('blank-actions-pre').classList.add('hidden');
+        document.getElementById('blank-actions-post').classList.remove('hidden');
+
+        if (document.getElementById('blank-auto-audio').checked) {
+          speakSpanish(blankCurrent.fullSpanish);
+        }
+      }
+
+      function handleBlankHint() {
+        if (!blankCurrent || blankAnswered) return;
+        blankHintLevel++;
+        const hintDisplay = document.getElementById('blank-hint-display');
+        const hintText = document.getElementById('blank-hint-text');
+        hintDisplay.classList.remove('hidden');
+
+        if (blankHintLevel === 1) {
+          const base = `Subject: ${blankCurrent.personObj.label}`;
+          const extra = blankCurrent.verb.patternNote ? ` · ${blankCurrent.verb.patternNote}` : ` · Regular -${blankCurrent.verb.baseType} ending`;
+          hintText.textContent = base + extra;
+        } else {
+          const ans = blankCurrent.answer;
+          const revealCount = Math.min(ans.length - 1, Math.max(2, blankHintLevel));
+          const masked = ans.slice(0, revealCount) + '•'.repeat(Math.max(1, ans.length - revealCount));
+          hintText.textContent = `${blankCurrent.personObj.short} → ${masked}`;
+        }
+        document.getElementById('blank-input').focus();
+      }
+
+      function handleBlankReveal() {
+        if (!blankCurrent || blankAnswered) return;
+        blankAnswered = true;
+        blankTotalCount++;
+        blankStreak = 0;
+        recordResult(blankCurrent.verb.infinitive, false);
+        updateBlankStats();
+
+        const input = document.getElementById('blank-input');
+        input.disabled = true;
+        input.value = blankCurrent.answer;
+        input.className = 'w-full px-4 py-3.5 rounded-2xl bg-stone-100 border-2 border-stone-300 text-lg font-semibold text-stone-700 text-center';
+
+        renderBlankSentence(blankCurrent, blankCurrent.answer, 'wrong');
+
+        const feedback = document.getElementById('blank-feedback');
+        feedback.classList.remove('hidden');
+        feedback.className = 'rounded-2xl p-3.5 text-center text-sm font-medium bg-stone-100 text-stone-700 border border-stone-200 space-y-1';
+        feedback.innerHTML = `<p>Revealed: <strong>${escapeHtml(blankCurrent.answer)}</strong> <span class="text-xs">(${escapeHtml(blankCurrent.personObj.short)})</span></p><p class="text-xs text-stone-600">${escapeHtml(blankCurrent.sentence.english)}</p>`;
+
+        document.getElementById('blank-actions-pre').classList.add('hidden');
+        document.getElementById('blank-actions-post').classList.remove('hidden');
+
+        if (document.getElementById('blank-auto-audio').checked) {
+          speakSpanish(blankCurrent.fullSpanish);
+        }
+      }
+
+      /* ---------------------------------------------------------------
+         9. TAB 2: MULTIPLE CHOICE
+      --------------------------------------------------------------- */
+      function renderChoiceSentence(item, revealedText = null, status = null) {
+        const before = escapeHtml(item.sentence.before || '');
+        const after = escapeHtml(item.sentence.after || '');
+        let blankSpan;
+        if (revealedText) {
+          const colorCls =
+            status === 'correct'
+              ? 'bg-emerald-50 text-emerald-700 border-emerald-300'
+              : 'bg-rose-50 text-rose-700 border-rose-300';
+          blankSpan = `<span class="inline-block px-3 py-0.5 mx-1 rounded-xl border-2 font-extrabold ${colorCls}">${escapeHtml(revealedText)}</span>`;
+        } else {
+          blankSpan = `<span class="inline-block min-w-[6.5rem] px-3 py-0.5 mx-1 rounded-xl border-2 border-dashed border-indigo-300 bg-indigo-50/60 text-indigo-400 font-bold">______</span>`;
+        }
+        const pieces = [];
+        if (before) pieces.push(before);
+        pieces.push(blankSpan);
+        if (after) pieces.push(after);
+        document.getElementById('choice-sentence').innerHTML = pieces.join(' ');
+      }
+
+      function updateChoiceEnglishUI() {
+        const box = document.getElementById('choice-english-box');
+        const label = document.getElementById('choice-english-toggle-label');
+        if (choiceShowEnglish && choiceCurrent) {
+          box.classList.remove('hidden');
+          document.getElementById('choice-english-text').textContent = choiceCurrent.sentence.english;
+          label.textContent = 'Hide English';
+        } else {
+          box.classList.add('hidden');
+          label.textContent = 'Show English';
+        }
+      }
+
+      function buildChoiceOptions(item) {
+        const forms = getConjugations(item.verb, item.sentence.tense);
+        const activeKeys = getActivePersons().map(p => p.key);
+        const distractors = [];
+        shuffle(activeKeys).forEach(k => {
+          const form = forms[k];
+          if (form && form !== item.answer && !distractors.includes(form)) {
+            distractors.push(form);
+          }
+        });
+        const picked = [item.answer, ...distractors.slice(0, 3)];
+        return shuffle(picked);
+      }
+
+      function loadNextChoice() {
+        const pool = getFilteredSentencePool();
+        const emptyEl = document.getElementById('choice-empty');
+        const cardEl = document.getElementById('choice-card');
+
+        if (!pool.length) {
+          emptyEl.classList.remove('hidden');
+          cardEl.classList.add('hidden');
+          choiceCurrent = null;
+          return;
+        }
+
+        emptyEl.classList.add('hidden');
+        cardEl.classList.remove('hidden');
+
+        choiceCurrent = pickWeightedItem(pool, choiceCurrent ? choiceCurrent.id : null);
+        choiceAnswered = false;
+        choiceShowEnglish = document.getElementById('choice-show-english-default').checked;
+
+        const gMeta = GROUP_META[choiceCurrent.verb.group];
+        const groupBadge = document.getElementById('choice-group-badge');
+        groupBadge.textContent = gMeta.label;
+        groupBadge.className = `text-xs font-bold px-2.5 py-1 rounded-full border ${gMeta.badge}`;
+
+        document.getElementById('choice-tense-badge').textContent = TENSES[filterTense].label;
+
+        const tBadge = tempBadgeHtml(getVerbProgress(choiceCurrent.verb.infinitive).temp);
+        const tempEl = document.getElementById('choice-temp-badge');
+        tempEl.textContent = tBadge.text;
+        tempEl.className = tBadge.cls;
+
+        document.getElementById('choice-infinitive').textContent = choiceCurrent.verb.infinitive;
+        document.getElementById('choice-verb-meaning').textContent = `(${choiceCurrent.verb.english})`;
+
+        renderChoiceSentence(choiceCurrent);
+        updateChoiceEnglishUI();
+
+        const options = buildChoiceOptions(choiceCurrent);
+        const container = document.getElementById('choice-options');
+        container.innerHTML = options
+          .map(
+            (opt, idx) => `
+              <button type="button" data-option="${escapeHtml(opt)}" data-idx="${idx}" class="choice-opt-btn group flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl bg-stone-50 hover:bg-indigo-50/80 border-2 border-stone-200 hover:border-indigo-400 text-left transition-all active:scale-[0.99]">
+                <span class="text-base font-bold text-stone-800 group-hover:text-indigo-800">${escapeHtml(opt)}</span>
+                <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded-lg bg-white border border-stone-200 text-stone-400">${idx + 1}</span>
+              </button>
+            `
+          )
+          .join('');
+
+        container.querySelectorAll('.choice-opt-btn').forEach(btn => {
+          btn.addEventListener('click', () => handleChoiceSelect(btn.dataset.option));
+        });
+
+        document.getElementById('choice-feedback').classList.add('hidden');
+        document.getElementById('choice-actions-post').classList.add('hidden');
+      }
+
+      function updateChoiceStats() {
+        document.getElementById('choice-streak').textContent = choiceStreak;
+        document.getElementById('choice-accuracy').textContent = choiceTotalCount
+          ? `${Math.round((choiceCorrectCount / choiceTotalCount) * 100)}%`
+          : '—';
+      }
+
+      function handleChoiceSelect(selected) {
+        if (!choiceCurrent || choiceAnswered) return;
+        choiceAnswered = true;
+        choiceTotalCount++;
+
+        const isCorrect = selected === choiceCurrent.answer;
+        recordResult(choiceCurrent.verb.infinitive, isCorrect);
+
+        if (isCorrect) {
+          choiceStreak++;
+          choiceCorrectCount++;
+        } else {
+          choiceStreak = 0;
+        }
+        updateChoiceStats();
+
+        document.querySelectorAll('.choice-opt-btn').forEach(btn => {
+          btn.disabled = true;
+          const val = btn.dataset.option;
+          if (val === choiceCurrent.answer) {
+            btn.className = 'choice-opt-btn flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl bg-emerald-50 border-2 border-emerald-500 text-emerald-900 text-left';
+          } else if (val === selected && !isCorrect) {
+            btn.className = 'choice-opt-btn flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl bg-rose-50 border-2 border-rose-400 text-rose-900 text-left animate-shake';
+          } else {
+            btn.className = 'choice-opt-btn flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl bg-stone-50 border-2 border-stone-200 text-stone-400 opacity-60 text-left';
+          }
+        });
+
+        renderChoiceSentence(choiceCurrent, choiceCurrent.answer, isCorrect ? 'correct' : 'wrong');
+
+        const feedback = document.getElementById('choice-feedback');
+        feedback.classList.remove('hidden');
+        if (isCorrect) {
+          feedback.className = 'rounded-2xl p-3.5 text-center text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200 space-y-1';
+          feedback.innerHTML = `<p><strong>¡Correcto!</strong> ${escapeHtml(choiceCurrent.personObj.short)} → <strong>${escapeHtml(choiceCurrent.answer)}</strong></p><p class="text-xs text-emerald-700/90">${escapeHtml(choiceCurrent.sentence.english)}</p>`;
+        } else {
+          feedback.className = 'rounded-2xl p-3.5 text-center text-sm font-medium bg-rose-50 text-rose-800 border border-rose-200 space-y-1';
+          feedback.innerHTML = `<p>Answer: <strong>${escapeHtml(choiceCurrent.answer)}</strong> <span class="text-xs">(${escapeHtml(choiceCurrent.personObj.short)})</span></p><p class="text-xs text-rose-700/90">${escapeHtml(choiceCurrent.sentence.english)}</p>`;
+        }
+
+        document.getElementById('choice-actions-post').classList.remove('hidden');
+
+        if (document.getElementById('choice-auto-audio').checked) {
+          speakSpanish(choiceCurrent.fullSpanish);
+        }
+      }
+
+      /* ---------------------------------------------------------------
+         10. TAB 3: QUICK CONJUGATION DRILL
+      --------------------------------------------------------------- */
+      function buildDrillPool() {
+        const verbs = getFilteredVerbs();
+        const persons = getActivePersons();
+        const items = [];
+        verbs.forEach(verb => {
+          persons.forEach(personObj => {
+            const answer = getConjugation(verb, filterTense, personObj.key);
+            if (!answer) return;
+            items.push({
+              id: `${verb.infinitive}_${filterTense}_${personObj.key}`,
+              verb,
+              personObj,
+              answer,
+            });
+          });
+        });
+        return items;
+      }
+
+      function loadNextDrill() {
+        const pool = buildDrillPool();
+        const emptyEl = document.getElementById('drill-empty');
+        const cardEl = document.getElementById('drill-card');
+
+        if (!pool.length) {
+          emptyEl.classList.remove('hidden');
+          cardEl.classList.add('hidden');
+          drillCurrent = null;
+          return;
+        }
+
+        emptyEl.classList.add('hidden');
+        cardEl.classList.remove('hidden');
+
+        drillCurrent = pickWeightedItem(pool, drillCurrent ? drillCurrent.id : null);
+        drillAnswered = false;
+        drillHintLevel = 0;
+
+        const gMeta = GROUP_META[drillCurrent.verb.group];
+        const groupBadge = document.getElementById('drill-group-badge');
+        groupBadge.textContent = gMeta.label;
+        groupBadge.className = `text-xs font-bold px-2.5 py-1 rounded-full border ${gMeta.badge}`;
+
+        document.getElementById('drill-tense-badge').textContent = TENSES[filterTense].label;
+
+        const tBadge = tempBadgeHtml(getVerbProgress(drillCurrent.verb.infinitive).temp);
+        const tempEl = document.getElementById('drill-temp-badge');
+        tempEl.textContent = tBadge.text;
+        tempEl.className = tBadge.cls;
+
+        document.getElementById('drill-pronoun').textContent = drillCurrent.personObj.label;
+        document.getElementById('drill-infinitive').textContent = drillCurrent.verb.infinitive;
+        document.getElementById('drill-english').textContent = drillCurrent.verb.english;
+
+        document.getElementById('drill-hint-display').classList.add('hidden');
+        document.getElementById('drill-feedback').classList.add('hidden');
+        document.getElementById('drill-actions-pre').classList.remove('hidden');
+        document.getElementById('drill-actions-post').classList.add('hidden');
+
+        const input = document.getElementById('drill-input');
+        input.disabled = false;
+        input.value = '';
+        input.className = 'w-full px-4 py-3.5 rounded-2xl bg-stone-50 border-2 border-stone-200 text-lg font-semibold text-stone-900 placeholder-stone-400 text-center focus:bg-white focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 transition-all';
+        if (activeTab === 'drill') input.focus();
+      }
+
+      function updateDrillStats() {
+        document.getElementById('drill-streak').textContent = drillStreak;
+        document.getElementById('drill-accuracy').textContent = drillTotalCount
+          ? `${Math.round((drillCorrectCount / drillTotalCount) * 100)}%`
+          : '—';
+      }
+
+      function handleDrillSubmit() {
+        if (!drillCurrent || drillAnswered) return;
+        const input = document.getElementById('drill-input');
+        const userVal = normalizeText(input.value);
+        if (!userVal) {
+          input.classList.add('animate-shake');
+          setTimeout(() => input.classList.remove('animate-shake'), 360);
+          return;
+        }
+
+        const expected = normalizeText(drillCurrent.answer);
+        const strict = document.getElementById('drill-strict-accents').checked;
+        const exactMatch = userVal === expected;
+        const accentFreeMatch = stripAccents(userVal) === stripAccents(expected);
+        const isCorrect = strict ? exactMatch : accentFreeMatch;
+
+        drillAnswered = true;
+        drillTotalCount++;
+        input.disabled = true;
+
+        const feedback = document.getElementById('drill-feedback');
+        feedback.classList.remove('hidden');
+
+        if (isCorrect) {
+          drillStreak++;
+          drillCorrectCount++;
+          recordResult(drillCurrent.verb.infinitive, true);
+          if (!exactMatch && accentFreeMatch) {
+            input.className = 'w-full px-4 py-3.5 rounded-2xl bg-amber-50 border-2 border-amber-400 text-lg font-semibold text-amber-900 text-center';
+            feedback.className = 'rounded-2xl p-3.5 text-center text-sm font-medium bg-amber-50 text-amber-800 border border-amber-200';
+            feedback.innerHTML = `<strong>Correct!</strong> Watch the accent: <strong class="underline">${escapeHtml(drillCurrent.answer)}</strong>`;
+          } else {
+            input.className = 'w-full px-4 py-3.5 rounded-2xl bg-emerald-50 border-2 border-emerald-400 text-lg font-semibold text-emerald-900 text-center';
+            feedback.className = 'rounded-2xl p-3.5 text-center text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
+            feedback.innerHTML = `<strong>¡Correcto!</strong> ${escapeHtml(drillCurrent.personObj.short)} <strong>${escapeHtml(drillCurrent.answer)}</strong>`;
+          }
+        } else {
+          drillStreak = 0;
+          recordResult(drillCurrent.verb.infinitive, false);
+          input.className = 'w-full px-4 py-3.5 rounded-2xl bg-rose-50 border-2 border-rose-400 text-lg font-semibold text-rose-900 text-center animate-shake';
+          feedback.className = 'rounded-2xl p-3.5 text-center text-sm font-medium bg-rose-50 text-rose-800 border border-rose-200 space-y-1';
+          const noteHtml = drillCurrent.verb.patternNote
+            ? `<p class="text-xs text-rose-700/80">${escapeHtml(drillCurrent.verb.patternNote)}</p>`
+            : '';
+          feedback.innerHTML = `<p>Answer: <strong class="text-base">${escapeHtml(drillCurrent.answer)}</strong></p>${noteHtml}`;
+        }
+
+        updateDrillStats();
+        document.getElementById('drill-actions-pre').classList.add('hidden');
+        document.getElementById('drill-actions-post').classList.remove('hidden');
+
+        if (document.getElementById('drill-auto-audio').checked) {
+          speakSpanish(`${drillCurrent.personObj.spoken} ${drillCurrent.answer}`);
+        }
+      }
+
+      function handleDrillHint() {
+        if (!drillCurrent || drillAnswered) return;
+        drillHintLevel++;
+        const display = document.getElementById('drill-hint-display');
+        const text = document.getElementById('drill-hint-text');
+        display.classList.remove('hidden');
+
+        const ans = drillCurrent.answer;
+        if (drillHintLevel === 1 && drillCurrent.verb.group !== 'irregular') {
+          const { stem, ending } = getStemAndEnding(drillCurrent.verb, filterTense, drillCurrent.personObj.key);
+          text.textContent = `${stem}- + -${ending}`;
+        } else {
+          const revealCount = Math.min(ans.length - 1, Math.max(2, drillHintLevel + 1));
+          text.textContent = ans.slice(0, revealCount) + '•'.repeat(Math.max(1, ans.length - revealCount));
+        }
+        document.getElementById('drill-input').focus();
+      }
+
+      function handleDrillReveal() {
+        if (!drillCurrent || drillAnswered) return;
+        drillAnswered = true;
+        drillTotalCount++;
+        drillStreak = 0;
+        recordResult(drillCurrent.verb.infinitive, false);
+        updateDrillStats();
+
+        const input = document.getElementById('drill-input');
+        input.disabled = true;
+        input.value = drillCurrent.answer;
+        input.className = 'w-full px-4 py-3.5 rounded-2xl bg-stone-100 border-2 border-stone-300 text-lg font-semibold text-stone-700 text-center';
+
+        const feedback = document.getElementById('drill-feedback');
+        feedback.classList.remove('hidden');
+        feedback.className = 'rounded-2xl p-3.5 text-center text-sm font-medium bg-stone-100 text-stone-700 border border-stone-200';
+        feedback.innerHTML = `Revealed: <strong>${escapeHtml(drillCurrent.answer)}</strong>`;
+
+        document.getElementById('drill-actions-pre').classList.add('hidden');
+        document.getElementById('drill-actions-post').classList.remove('hidden');
+
+        if (document.getElementById('drill-auto-audio').checked) {
+          speakSpanish(`${drillCurrent.personObj.spoken} ${drillCurrent.answer}`);
+        }
+      }
+
+      /* ---------------------------------------------------------------
+         11. TAB 4: AUDIO WALK
+      --------------------------------------------------------------- */
+      async function requestWalkWakeLock() {
+        if (!('wakeLock' in navigator)) return;
+        try {
+          walkWakeLock = await navigator.wakeLock.request('screen');
+          document.getElementById('walk-wakelock-badge').classList.remove('hidden');
+          walkWakeLock.addEventListener('release', () => {
+            document.getElementById('walk-wakelock-badge').classList.add('hidden');
+          });
+        } catch (e) {}
+      }
+
+      function releaseWalkWakeLock() {
+        if (walkWakeLock) {
+          try { walkWakeLock.release(); } catch (e) {}
+          walkWakeLock = null;
+        }
+        document.getElementById('walk-wakelock-badge').classList.add('hidden');
+      }
+
+      function walkSleep(ms, runId) {
+        return new Promise(resolve => {
+          walkTimer = setTimeout(() => {
+            walkTimer = null;
+            resolve(runId === walkRunId && walkPlaying);
+          }, ms);
+        });
+      }
+
+      function walkSpeak(text, lang, rate, runId) {
+        return new Promise(resolve => {
+          if (runId !== walkRunId || !walkPlaying || !('speechSynthesis' in window)) {
+            resolve(false);
+            return;
+          }
+          try {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            const v = findVoice(lang);
+            if (v) {
+              u.voice = v;
+              u.lang = v.lang;
+            } else {
+              u.lang = lang === 'es' ? 'es-ES' : 'en-US';
+            }
+            u.rate = rate;
+            let settled = false;
+            const done = ok => {
+              if (settled) return;
+              settled = true;
+              resolve(ok && runId === walkRunId && walkPlaying);
+            };
+            u.onend = () => done(true);
+            u.onerror = () => done(true);
+            window.speechSynthesis.speak(u);
+          } catch (e) {
+            resolve(false);
+          }
+        });
+      }
+
+      function generateWalkItem() {
+        if (walkMode === 'sentences') {
+          const pool = getFilteredSentencePool();
+          if (!pool.length) return null;
+          const lastId = walkHistory.length ? walkHistory[walkHistory.length - 1].id : null;
+          const picked = pickWeightedItem(pool, lastId);
+          return {
+            id: picked.id,
+            promptDisplay: picked.sentence.english,
+            promptSpeak: picked.sentence.english,
+            promptLang: 'en',
+            answerDisplay: picked.fullSpanish,
+            answerSpeak: picked.fullSpanish,
+            meta: `${TENSES[filterTense].label} · ${picked.verb.infinitive} (${GROUP_META[picked.verb.group].label})`,
+          };
+        } else {
+          const pool = buildDrillPool();
+          if (!pool.length) return null;
+          const lastId = walkHistory.length ? walkHistory[walkHistory.length - 1].id : null;
+          const picked = pickWeightedItem(pool, lastId);
+          return {
+            id: picked.id,
+            promptDisplay: `${picked.personObj.short} + ${picked.verb.infinitive}`,
+            promptSpeak: `${picked.personObj.english}, ${picked.verb.english.split(',')[0]}`,
+            promptLang: 'en',
+            answerDisplay: `${picked.personObj.short} ${picked.answer}`,
+            answerSpeak: `${picked.personObj.spoken} ${picked.answer}`,
+            meta: `${TENSES[filterTense].label} · Conjugation Drill`,
+          };
+        }
+      }
+
+      function ensureWalkItemAt(idx) {
+        while (walkHistory.length <= idx) {
+          const item = generateWalkItem();
+          if (!item) return null;
+          walkHistory.push(item);
+        }
+        return walkHistory[idx];
+      }
+
+      function syncWalkSettingsUI() {
+        document.getElementById('walk-pause-slider').value = walkPauseSec;
+        document.getElementById('walk-pause-value').textContent = `${walkPauseSec}s`;
+
+        document.querySelectorAll('.walk-mode-btn').forEach(btn => {
+          const isActive = btn.dataset.walkMode === walkMode;
+          btn.className = isActive
+            ? 'walk-mode-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all bg-white text-indigo-700 shadow-xs'
+            : 'walk-mode-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all text-stone-600 hover:text-stone-900';
+        });
+
+        document.querySelectorAll('.walk-rate-btn').forEach(btn => {
+          const isActive = Math.abs(Number(btn.dataset.walkRate) - walkRate) < 0.02;
+          btn.className = isActive
+            ? 'walk-rate-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all bg-white text-indigo-700 shadow-xs'
+            : 'walk-rate-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all text-stone-600 hover:text-stone-900';
+        });
+      }
+
+      function renderWalkUI(options = {}) {
+        const emptyEl = document.getElementById('walk-empty');
+        const playerEl = document.getElementById('walk-player');
+        const item = ensureWalkItemAt(Math.max(0, walkIndex));
+
+        if (!item) {
+          emptyEl.classList.remove('hidden');
+          playerEl.classList.add('hidden');
+          return;
+        }
+        emptyEl.classList.add('hidden');
+        playerEl.classList.remove('hidden');
+
+        const counterText = `Item #${walkIndex + 1}`;
+        document.getElementById('walk-counter').textContent = counterText;
+        document.getElementById('walk-meta-label').textContent = item.meta;
+        document.getElementById('walk-stage-badge').textContent = walkStageText;
+        document.getElementById('walk-progress-bar').style.width = `${options.stageProgress != null ? options.stageProgress : (walkPlaying ? 25 : 0)}%`;
+
+        const promptEl = document.getElementById('walk-prompt-display');
+        const answerEl = document.getElementById('walk-answer-display');
+
+        promptEl.textContent = item.promptDisplay;
+        if (!walkPlaying && !walkPaused && walkIndex === 0 && walkStageText === 'Ready') {
+          answerEl.textContent = 'Tap Start to begin';
+        } else if (options.showAnswer) {
+          answerEl.textContent = item.answerDisplay;
+        } else {
+          answerEl.innerHTML = '&nbsp;';
+        }
+
+        const playBtn = document.getElementById('walk-play-btn');
+        const playLabel = document.getElementById('walk-play-label');
+        const playIcon = document.getElementById('walk-play-icon');
+        if (walkPlaying) {
+          playBtn.className = 'w-full py-4 px-6 rounded-2xl bg-amber-500 hover:bg-amber-400 active:scale-[0.99] text-stone-950 font-bold text-base sm:text-lg shadow-lg transition-all flex items-center justify-center gap-2.5';
+          playLabel.textContent = 'Pause';
+          playIcon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+        } else {
+          playBtn.className = 'w-full py-4 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-500 active:scale-[0.99] text-white font-bold text-base sm:text-lg shadow-lg shadow-indigo-950/50 transition-all flex items-center justify-center gap-2.5';
+          playLabel.textContent = walkPaused ? 'Resume Audio Walk' : 'Start Audio Walk';
+          playIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+        }
+
+        document.getElementById('walk-pocket-counter').textContent = counterText;
+        document.getElementById('walk-pocket-stage').textContent = walkStageText;
+        document.getElementById('walk-pocket-toggle-label').textContent = walkPlaying ? 'Pause' : 'Resume';
+        document.getElementById('walk-pocket-icon').innerHTML = walkPlaying
+          ? '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>'
+          : '<path d="M8 5v14l11-7z"/>';
+      }
+
+      async function runWalkLoop(runId) {
+        while (runId === walkRunId && walkPlaying) {
+          const item = ensureWalkItemAt(walkIndex);
+          if (!item) {
+            pauseWalk();
+            return;
+          }
+
+          walkStageText = 'Prompt';
+          renderWalkUI({ showAnswer: false, stageProgress: 15 });
+          if (!(await walkSpeak(item.promptSpeak, item.promptLang, 0.96, runId))) return;
+
+          for (let sec = walkPauseSec; sec >= 1; sec--) {
+            walkStageText = `Your turn · ${sec}s`;
+            const pct = 20 + Math.round(((walkPauseSec - sec + 1) / walkPauseSec) * 40);
+            renderWalkUI({ showAnswer: false, stageProgress: pct });
+            if (!(await walkSleep(1000, runId))) return;
+          }
+
+          walkStageText = 'Answer';
+          renderWalkUI({ showAnswer: true, stageProgress: 75 });
+          if (!(await walkSpeak(item.answerSpeak, 'es', walkRate, runId))) return;
+          if (!(await walkSleep(750, runId))) return;
+
+          walkStageText = 'Repeat';
+          renderWalkUI({ showAnswer: true, stageProgress: 95 });
+          if (!(await walkSpeak(item.answerSpeak, 'es', walkRate, runId))) return;
+
+          renderWalkUI({ showAnswer: true, stageProgress: 100 });
+          if (!(await walkSleep(1400, runId))) return;
+          walkIndex++;
+        }
+      }
+
+      function startWalk() {
+        if (!('speechSynthesis' in window)) {
+          showToast('Speech synthesis is not supported in this browser.', 'error');
+          return;
+        }
+        walkRunId++;
+        const runId = walkRunId;
+        clearTimeout(walkTimer);
+        walkTimer = null;
+        walkPlaying = true;
+        walkPaused = false;
+        requestWalkWakeLock();
+        renderWalkUI();
+        runWalkLoop(runId);
+      }
+
+      function pauseWalk() {
+        walkRunId++;
+        clearTimeout(walkTimer);
+        walkTimer = null;
+        walkPlaying = false;
+        walkPaused = true;
+        walkStageText = 'Paused';
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        releaseWalkWakeLock();
+        renderWalkUI();
+      }
+
+      function resetWalkSession(stopAudio = true) {
+        if (stopAudio) {
+          walkRunId++;
+          clearTimeout(walkTimer);
+          walkTimer = null;
+          walkPlaying = false;
+          walkPaused = false;
+          if ('speechSynthesis' in window) {
+            try { window.speechSynthesis.cancel(); } catch (e) {}
+          }
+          releaseWalkWakeLock();
+          document.getElementById('walk-pocket-overlay').classList.add('hidden');
+        }
+        walkHistory = [];
+        walkIndex = 0;
+        walkStageText = 'Ready';
+        renderWalkUI();
+      }
+
+      function jumpWalkItem(delta) {
+        const wasPlaying = walkPlaying;
+        walkIndex = Math.max(0, walkIndex + delta);
+        ensureWalkItemAt(walkIndex);
+        if (wasPlaying) {
+          startWalk();
+        } else {
+          walkRunId++;
+          clearTimeout(walkTimer);
+          if ('speechSynthesis' in window) {
+            try { window.speechSynthesis.cancel(); } catch (e) {}
+          }
+          walkStageText = walkPaused ? 'Paused' : 'Ready';
+          renderWalkUI();
+        }
+      }
+
+      /* ---------------------------------------------------------------
+         12. TAB 5: VERB REFERENCE
+      --------------------------------------------------------------- */
+      function renderReference() {
+        const tense = TENSES[filterTense];
+        document.getElementById('ref-tense-subtitle').textContent = `${tense.spanishLabel} — ${tense.description}`;
+
+        const persons = getActivePersons();
+        const tbody = document.getElementById('ref-endings-tbody');
+        tbody.innerHTML = persons
+          .map(p => {
+            const arEnd = tense.regularEndings.ar[p.key];
+            const erEnd = tense.regularEndings.er[p.key];
+            const irEnd = tense.regularEndings.ir[p.key];
+            return `
+              <tr>
+                <td class="py-2 pr-3 font-semibold text-stone-700 text-xs sm:text-sm">${escapeHtml(p.label)}</td>
+                <td class="py-2 px-3 font-mono text-xs sm:text-sm"><span class="text-stone-400">${tense.sampleStems.ar}</span><span class="font-extrabold text-indigo-700">${arEnd}</span></td>
+                <td class="py-2 px-3 font-mono text-xs sm:text-sm"><span class="text-stone-400">${tense.sampleStems.er}</span><span class="font-extrabold text-emerald-700">${erEnd}</span></td>
+                <td class="py-2 pl-3 font-mono text-xs sm:text-sm"><span class="text-stone-400">${tense.sampleStems.ir}</span><span class="font-extrabold text-amber-700">${irEnd}</span></td>
+              </tr>
+            `;
+          })
+          .join('');
+
+        const query = normalizeText(document.getElementById('ref-search-input').value);
+        const verbs = getFilteredVerbs().filter(v => {
+          if (!query) return true;
+          return (
+            stripAccents(v.infinitive).includes(stripAccents(query)) ||
+            stripAccents(v.english).includes(stripAccents(query))
+          );
+        });
+
+        const container = document.getElementById('ref-groups-container');
+        if (!verbs.length) {
+          container.innerHTML = `
+            <div class="bg-white rounded-3xl border border-stone-200 p-8 text-center text-sm text-stone-500">
+              No verbs match your search or filter.
+            </div>
+          `;
+          return;
+        }
+
+        const groupOrder = ['irregular', 'ar', 'er', 'ir'];
+        const sectionsHtml = groupOrder
+          .map(gKey => {
+            const groupVerbs = verbs.filter(v => v.group === gKey);
+            if (!groupVerbs.length) return '';
+            const meta = GROUP_META[gKey];
+
+            const cardsHtml = groupVerbs
+              .map(verb => {
+                const isExpanded = refExpandedVerbs.has(verb.infinitive);
+                const prog = getVerbProgress(verb.infinitive);
+                const tBadge = tempBadgeHtml(prog.temp);
+
+                let bodyHtml = '';
+                if (isExpanded) {
+                  const rowsHtml = persons
+                    .map(p => {
+                      const { stem, ending, isIrregular } = getStemAndEnding(verb, filterTense, p.key);
+                      const fullForm = getConjugation(verb, filterTense, p.key);
+                      const formMarkup = isIrregular
+                        ? `<span class="font-extrabold text-rose-700 bg-rose-50 px-1.5 py-0.5 rounded-md">${escapeHtml(fullForm)}</span>`
+                        : `<span class="text-stone-600">${escapeHtml(stem)}</span><span class="font-extrabold text-indigo-700">${escapeHtml(ending)}</span>`;
+                      return `
+                        <div class="flex items-center justify-between gap-2 py-1.5 px-2.5 rounded-xl hover:bg-stone-50">
+                          <span class="text-xs font-medium text-stone-500">${escapeHtml(p.short)}</span>
+                          <div class="flex items-center gap-2">
+                            <span class="text-sm font-semibold">${formMarkup}</span>
+                            <button type="button" data-speak="${escapeHtml(p.spoken + ' ' + fullForm)}" class="ref-speak-btn p-1 rounded-lg text-stone-400 hover:text-indigo-600 hover:bg-indigo-50 transition-colors" title="Listen">
+                              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                            </button>
+                          </div>
+                        </div>
+                      `;
+                    })
+                    .join('');
+
+                  const verbSentences = (verb.sentences || []).filter(
+                    s => s.tense === filterTense && (includeVosotros || s.person !== 'vosotros')
+                  );
+                  const sentencesHtml = verbSentences
+                    .map(s => {
+                      const ans = getConjugation(verb, s.tense, s.person);
+                      const full = formatFullSentence(s, ans);
+                      return `
+                        <div class="flex items-start justify-between gap-2 p-2.5 rounded-xl bg-stone-50/90 border border-stone-200/60">
+                          <div class="space-y-0.5">
+                            <p class="text-xs sm:text-sm font-semibold text-stone-800">${escapeHtml(full)}</p>
+                            <p class="text-xs text-stone-500">${escapeHtml(s.english)}</p>
+                          </div>
+                          <button type="button" data-speak="${escapeHtml(full)}" class="ref-speak-btn shrink-0 p-1.5 rounded-lg text-stone-400 hover:text-indigo-600 hover:bg-white transition-colors" title="Listen to sentence">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                          </button>
+                        </div>
+                      `;
+                    })
+                    .join('');
+
+                  const noteHtml = verb.patternNote
+                    ? `<p class="text-xs text-rose-700 bg-rose-50/70 border border-rose-200/70 rounded-xl px-3 py-2">${escapeHtml(verb.patternNote)}</p>`
+                    : '';
+
+                  bodyHtml = `
+                    <div class="px-4 pb-4 pt-2 border-t border-stone-100 space-y-3">
+                      ${noteHtml}
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-1">
+                        ${rowsHtml}
+                      </div>
+                      <div class="space-y-1.5 pt-2 border-t border-stone-100">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Example Sentences</p>
+                        ${sentencesHtml}
+                      </div>
+                    </div>
+                  `;
+                }
+
+                return `
+                  <div class="bg-white rounded-2xl border border-stone-200/80 shadow-xs overflow-hidden">
+                    <button type="button" data-verb="${escapeHtml(verb.infinitive)}" class="ref-toggle-btn w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-stone-50/80 transition-colors">
+                      <div class="flex items-center gap-2.5 flex-wrap">
+                        <span class="text-base font-extrabold text-stone-900">${escapeHtml(verb.infinitive)}</span>
+                        <span class="text-xs font-medium text-stone-500">${escapeHtml(verb.english)}</span>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="${tBadge.cls}">${tBadge.text}</span>
+                        <svg class="w-4 h-4 text-stone-400 transition-transform ${isExpanded ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+                      </div>
+                    </button>
+                    ${bodyHtml}
+                  </div>
+                `;
+              })
+              .join('');
+
+            return `
+              <div class="space-y-3">
+                <div class="flex items-baseline justify-between gap-2 px-1">
+                  <div>
+                    <h3 class="text-sm font-extrabold text-stone-800">${meta.heading} <span class="font-semibold text-stone-400">(${groupVerbs.length})</span></h3>
+                    <p class="text-xs text-stone-500">${meta.subtitle}</p>
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 items-start">
+                  ${cardsHtml}
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        container.innerHTML = sectionsHtml;
+
+        container.querySelectorAll('.ref-toggle-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const v = btn.dataset.verb;
+            if (refExpandedVerbs.has(v)) refExpandedVerbs.delete(v);
+            else refExpandedVerbs.add(v);
+            renderReference();
+          });
+        });
+
+        container.querySelectorAll('.ref-speak-btn').forEach(btn => {
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            speakSpanish(btn.dataset.speak);
+          });
+        });
+      }
+
+      /* ---------------------------------------------------------------
+         13. EVENT BINDING & INITIALIZATION
+      --------------------------------------------------------------- */
+      function bindEvents() {
+        // Navigation
+        document.querySelectorAll('.nav-tab-btn, .mobile-tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        // Global filters
+        document.querySelectorAll('.group-filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            filterGroup = btn.dataset.group;
+            onFiltersChanged();
+          });
+        });
+
+        document.querySelectorAll('.temp-filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            filterTemp = btn.dataset.temp;
+            onFiltersChanged();
+          });
+        });
+
+        document.getElementById('global-tense-select').addEventListener('change', e => {
+          filterTense = e.target.value;
+          onFiltersChanged();
+        });
+
+        document.getElementById('global-vosotros-toggle').addEventListener('change', e => {
+          includeVosotros = e.target.checked;
+          onFiltersChanged();
+        });
+
+        document.querySelectorAll('.reset-filters-btn').forEach(btn => {
+          btn.addEventListener('click', resetFilters);
+        });
+
+        // Accent buttons
+        document.querySelectorAll('.accent-btn').forEach(btn => {
+          btn.addEventListener('click', () => insertAccentAtCursor(btn.dataset.target, btn.dataset.accent));
+        });
+
+        // Tab 1: Blank
+        document.getElementById('blank-form').addEventListener('submit', e => {
+          e.preventDefault();
+          handleBlankSubmit();
+        });
+        document.getElementById('blank-hint-btn').addEventListener('click', handleBlankHint);
+        document.getElementById('blank-reveal-btn').addEventListener('click', handleBlankReveal);
+        document.getElementById('blank-next-btn').addEventListener('click', loadNextBlank);
+        document.getElementById('blank-audio-btn').addEventListener('click', () => {
+          if (blankCurrent) speakSpanish(blankCurrent.fullSpanish);
+        });
+        document.getElementById('blank-english-toggle').addEventListener('click', () => {
+          blankShowEnglish = !blankShowEnglish;
+          updateBlankEnglishUI();
+        });
+        document.getElementById('blank-strict-accents').addEventListener('change', saveSettings);
+        document.getElementById('blank-auto-audio').addEventListener('change', saveSettings);
+        document.getElementById('blank-show-english-default').addEventListener('change', e => {
+          blankShowEnglish = e.target.checked;
+          updateBlankEnglishUI();
+          saveSettings();
+        });
+
+        // Tab 2: Multiple Choice
+        document.getElementById('choice-next-btn').addEventListener('click', loadNextChoice);
+        document.getElementById('choice-audio-btn').addEventListener('click', () => {
+          if (choiceCurrent) speakSpanish(choiceCurrent.fullSpanish);
+        });
+        document.getElementById('choice-english-toggle').addEventListener('click', () => {
+          choiceShowEnglish = !choiceShowEnglish;
+          updateChoiceEnglishUI();
+        });
+        document.getElementById('choice-auto-audio').addEventListener('change', saveSettings);
+        document.getElementById('choice-show-english-default').addEventListener('change', e => {
+          choiceShowEnglish = e.target.checked;
+          updateChoiceEnglishUI();
+          saveSettings();
+        });
+
+        // Tab 3: Quick Drill
+        document.getElementById('drill-form').addEventListener('submit', e => {
+          e.preventDefault();
+          handleDrillSubmit();
+        });
+        document.getElementById('drill-hint-btn').addEventListener('click', handleDrillHint);
+        document.getElementById('drill-reveal-btn').addEventListener('click', handleDrillReveal);
+        document.getElementById('drill-next-btn').addEventListener('click', loadNextDrill);
+        document.getElementById('drill-audio-btn').addEventListener('click', () => {
+          if (drillCurrent) speakSpanish(`${drillCurrent.personObj.spoken} ${drillCurrent.answer}`);
+        });
+        document.getElementById('drill-strict-accents').addEventListener('change', saveSettings);
+        document.getElementById('drill-auto-audio').addEventListener('change', saveSettings);
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', e => {
+          const tag = document.activeElement ? document.activeElement.tagName : '';
+          if (activeTab === 'blank' && e.key === 'Enter' && blankAnswered) {
+            e.preventDefault();
+            loadNextBlank();
+          } else if (activeTab === 'drill' && e.key === 'Enter' && drillAnswered) {
+            e.preventDefault();
+            loadNextDrill();
+          } else if (activeTab === 'choice') {
+            if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+            if (e.key === 'Enter' && choiceAnswered) {
+              e.preventDefault();
+              loadNextChoice();
+            } else if (!choiceAnswered && ['1', '2', '3', '4'].includes(e.key)) {
+              const btn = document.querySelector(`.choice-opt-btn[data-idx="${Number(e.key) - 1}"]`);
+              if (btn) btn.click();
+            }
+          }
+        });
+
+        // Tab 4: Audio Walk
+        document.getElementById('walk-play-btn').addEventListener('click', () => {
+          if (walkPlaying) pauseWalk();
+          else startWalk();
+        });
+        document.getElementById('walk-prev-btn').addEventListener('click', () => jumpWalkItem(-1));
+        document.getElementById('walk-repeat-btn').addEventListener('click', () => jumpWalkItem(0));
+        document.getElementById('walk-next-btn').addEventListener('click', () => jumpWalkItem(1));
+        document.getElementById('walk-stop-btn').addEventListener('click', () => resetWalkSession(true));
+        document.getElementById('walk-dim-btn').addEventListener('click', () => {
+          document.getElementById('walk-pocket-overlay').classList.remove('hidden');
+          renderWalkUI();
+        });
+        document.getElementById('walk-pocket-toggle-btn').addEventListener('click', () => {
+          if (walkPlaying) pauseWalk();
+          else startWalk();
+        });
+        document.getElementById('walk-pocket-exit-btn').addEventListener('click', () => {
+          document.getElementById('walk-pocket-overlay').classList.add('hidden');
+        });
+
+        document.querySelectorAll('.walk-mode-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            walkMode = btn.dataset.walkMode;
+            syncWalkSettingsUI();
+            saveSettings();
+            resetWalkSession(true);
+          });
+        });
+
+        document.getElementById('walk-pause-slider').addEventListener('input', e => {
+          walkPauseSec = Number(e.target.value);
+          syncWalkSettingsUI();
+          saveSettings();
+        });
+
+        document.querySelectorAll('.walk-rate-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            walkRate = Number(btn.dataset.walkRate);
+            syncWalkSettingsUI();
+            saveSettings();
+          });
+        });
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible' && walkPlaying && activeTab === 'walk') {
+            requestWalkWakeLock();
+          }
+        });
+
+        // Tab 5: Verb Reference
+        document.getElementById('ref-search-input').addEventListener('input', renderReference);
+        document.getElementById('ref-expand-all-btn').addEventListener('click', () => {
+          getFilteredVerbs().forEach(v => refExpandedVerbs.add(v.infinitive));
+          renderReference();
+        });
+        document.getElementById('ref-collapse-all-btn').addEventListener('click', () => {
+          refExpandedVerbs.clear();
+          renderReference();
+        });
+        document.getElementById('ref-reset-progress-btn').addEventListener('click', () => {
+          progressMap = {};
+          saveProgress();
+          showToast('Mastery progress reset.', 'info');
+          renderFilterBarUI();
+          renderReference();
+        });
+      }
+
+      // Initialize
+      populateTenseSelect();
+      loadState();
+      bindEvents();
+      renderFilterBarUI();
+      syncWalkSettingsUI();
+      loadNextBlank();
+      loadNextChoice();
+      loadNextDrill();
+      resetWalkSession(false);
+      renderReference();
+      switchTab('blank');
+    })();
+  </script>
+</body>
+</html>
