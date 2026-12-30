@@ -39,3 +39,4 @@
 - sufrir
 - ser
 - estar
+- hacer

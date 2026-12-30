@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basic Spanish Sentences Studio</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom CSS for 3D Flashcard Flip & Micro-Animations -->
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .perspective-1000 {
+      perspective: 1100px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-stone-50 text-stone-800 min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- ==================== TOP HEADER & NAVIGATION ==================== -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-rose-500 flex items-center justify-center text-white font-extrabold text-xs shadow-sm tracking-tight">
+          ES⇄
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-stone-900 leading-tight">Spanish Sentences</h1>
+          <p class="text-[11px] font-medium text-stone-500 leading-tight">Translation Studio</p>
+        </div>
+      </div>
+
+      <!-- Desktop / Tablet 2-Tab Navigation -->
+      <nav class="hidden md:flex items-center gap-1 bg-stone-100/90 p-1 rounded-xl border border-stone-200/60" aria-label="Main Navigation">
+        <button data-tab="flashcards" class="nav-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h10M7 13h6"/></svg>
+          Flashcards
+        </button>
+        <button data-tab="walk" class="nav-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+          Audio Walk
+        </button>
+      </nav>
+
+      <!-- Active Sentence Count Pill -->
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="header-sentence-count" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-stone-100 text-stone-600 border border-stone-200/80">
+          0 sentences
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== GLOBAL FILTER BAR ==================== -->
+  <div id="global-filter-bar" class="bg-white/85 border-b border-stone-200/70">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 space-y-2">
+      <!-- Row 1: Complexity Pills + Direction Toggle -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-stone-400 mr-0.5 shrink-0">Complexity:</span>
+          <button type="button" data-level="all" class="level-filter-btn shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors">All</button>
+          <button type="button" data-level="short" class="level-filter-btn shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors">Short</button>
+          <button type="button" data-level="medium" class="level-filter-btn shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors">Medium</button>
+          <button type="button" data-level="compound" class="level-filter-btn shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors">Compound</button>
+        </div>
+
+        <!-- Direction Switch -->
+        <div class="inline-flex items-center bg-stone-100 p-0.5 rounded-xl border border-stone-200/70 shrink-0" title="Translation direction">
+          <button type="button" data-direction="en-es" class="dir-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition-all">EN → ES</button>
+          <button type="button" data-direction="es-en" class="dir-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition-all">ES → EN</button>
+        </div>
+      </div>
+
+      <!-- Row 2: Topic, Tense, Temperature, Vosotros -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Topic Select -->
+          <div class="flex items-center gap-1.5">
+            <label for="global-topic-select" class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Topic:</label>
+            <select id="global-topic-select" class="px-2.5 py-1 rounded-lg bg-stone-50 border border-stone-200 text-xs font-semibold text-stone-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400"></select>
+          </div>
+
+          <!-- Tense Select -->
+          <div class="flex items-center gap-1.5">
+            <label for="global-tense-select" class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Tense:</label>
+            <select id="global-tense-select" class="px-2.5 py-1 rounded-lg bg-stone-50 border border-stone-200 text-xs font-semibold text-stone-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400"></select>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Temperature Filter -->
+          <div class="flex items-center gap-1 bg-stone-100/90 p-0.5 rounded-lg border border-stone-200/70" title="Filter by mastery temperature">
+            <button type="button" data-temp="all" class="temp-filter-btn px-2 py-0.5 rounded-md text-[11px] font-semibold transition-all">All</button>
+            <button type="button" data-temp="3" class="temp-filter-btn px-2 py-0.5 rounded-md text-[11px] font-semibold transition-all">Hot</button>
+            <button type="button" data-temp="2" class="temp-filter-btn px-2 py-0.5 rounded-md text-[11px] font-semibold transition-all">Warm</button>
+            <button type="button" data-temp="1" class="temp-filter-btn px-2 py-0.5 rounded-md text-[11px] font-semibold transition-all">Cold</button>
+          </div>
+
+          <!-- Vosotros Toggle (Default ON) -->
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-stone-50 border border-stone-200 cursor-pointer select-none hover:bg-stone-100/70 transition-colors" title="Include vosotros/vosotras sentences">
+            <input id="global-vosotros-toggle" type="checkbox" checked class="w-3.5 h-3.5 rounded text-indigo-600 border-stone-300 focus:ring-indigo-500" />
+            <span class="text-xs font-semibold text-stone-700">Vosotros</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-24 md:pb-12">
+
+    <!-- ==================== TAB 1: FLASHCARDS ==================== -->
+    <section id="view-flashcards" class="tab-view space-y-5 animate-fade-in">
+      <!-- Top Controls & Session Stats -->
+      <div class="bg-white rounded-2xl border border-stone-200/80 p-3.5 sm:p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input id="fc-auto-audio" type="checkbox" checked class="w-4 h-4 rounded text-indigo-600 border-stone-300 focus:ring-indigo-500" />
+            <span class="text-xs font-semibold text-stone-700">Auto-pronounce Spanish</span>
+          </label>
+          <div class="inline-flex items-center gap-1.5">
+            <span class="text-xs font-semibold text-stone-500">Speed:</span>
+            <div class="inline-flex bg-stone-100 p-0.5 rounded-lg border border-stone-200/70">
+              <button type="button" data-fc-rate="0.78" class="fc-rate-btn px-2 py-0.5 rounded-md text-[11px] font-semibold transition-all">Slow</button>
+              <button type="button" data-fc-rate="0.92" class="fc-rate-btn px-2 py-0.5 rounded-md text-[11px] font-semibold transition-all">Normal</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 text-xs">
+          <div class="flex items-center gap-1.5">
+            <span class="text-stone-400 font-semibold uppercase">Reviewed</span>
+            <span id="fc-reviewed-count" class="font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-lg border border-indigo-200/70">0</span>
+          </div>
+          <button id="fc-reset-progress-btn" type="button" class="text-[11px] font-semibold text-stone-400 hover:text-rose-600 transition-colors" title="Reset all Hot/Warm/Cold ratings">
+            Reset ratings
+          </button>
+        </div>
+      </div>
+
+      <!-- Empty Filter State -->
+      <div id="fc-empty" class="hidden max-w-xl mx-auto bg-white rounded-3xl border border-stone-200 p-8 text-center space-y-3 shadow-sm">
+        <p class="text-base font-bold text-stone-800">No sentences match your current filters</p>
+        <p class="text-sm text-stone-500">Try resetting the Topic, Complexity, or Temperature filters.</p>
+        <button type="button" class="reset-filters-btn px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors">Reset Filters</button>
+      </div>
+
+      <!-- 3D Flashcard Container -->
+      <div id="fc-stage" class="max-w-2xl mx-auto space-y-4">
+        <div class="perspective-1000">
+          <div id="fc-card-inner" class="relative w-full min-h-[310px] sm:min-h-[330px] transition-transform duration-500 transform-style-3d cursor-pointer select-none">
+
+            <!-- FRONT FACE -->
+            <div class="absolute inset-0 backface-hidden bg-white rounded-3xl border border-stone-200/90 shadow-md p-6 sm:p-8 flex flex-col justify-between">
+              <!-- Front Meta -->
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span id="fc-front-level" class="text-[11px] font-bold px-2.5 py-1 rounded-full border">Short</span>
+                  <span id="fc-front-topic" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-stone-100 text-stone-600">Home</span>
+                  <span id="fc-front-temp" class="text-[11px] font-semibold px-2 py-0.5 rounded-full">Warm</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button id="fc-front-audio-btn" type="button" class="hidden p-2 rounded-xl bg-stone-100 hover:bg-indigo-50 hover:text-indigo-600 text-stone-600 transition-colors" title="Listen to Spanish sentence" aria-label="Listen">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                  </button>
+                  <span id="fc-front-dir-label" class="text-[11px] font-bold uppercase tracking-wider text-stone-400">English → Spanish</span>
+                </div>
+              </div>
+
+              <!-- Front Sentence -->
+              <div class="text-center py-4 space-y-3">
+                <p id="fc-front-prompt" class="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900 leading-snug"></p>
+                <div id="fc-verb-hint-box" class="hidden">
+                  <span id="fc-verb-hint-text" class="inline-block text-xs font-semibold px-3 py-1 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200/70"></span>
+                </div>
+              </div>
+
+              <!-- Front Footer Actions -->
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-stone-100">
+                <button id="fc-peek-verb-btn" type="button" class="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-indigo-50 hover:text-indigo-700 text-stone-600 text-xs font-semibold transition-colors">
+                  Peek key verb (H)
+                </button>
+                <span class="text-xs font-semibold text-indigo-600 flex items-center gap-1">
+                  Tap card or press Space to flip
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <!-- BACK FACE -->
+            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-white to-indigo-50/40 rounded-3xl border-2 border-indigo-200/90 shadow-md p-6 sm:p-8 flex flex-col justify-between">
+              <!-- Back Meta -->
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span id="fc-back-label" class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full border border-indigo-200/70">Spanish Translation</span>
+                <div class="flex items-center gap-2">
+                  <button id="fc-back-slow-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-indigo-50 text-stone-600 hover:text-indigo-700 border border-stone-200 text-xs font-semibold transition-colors" title="Listen slowly">
+                    Slow
+                  </button>
+                  <button id="fc-back-audio-btn" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors flex items-center gap-1.5 shadow-xs" title="Replay Spanish audio (R)">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                    Listen (R)
+                  </button>
+                </div>
+              </div>
+
+              <!-- Back Answer -->
+              <div class="text-center py-3 space-y-2.5">
+                <p id="fc-back-answer" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-stone-900 leading-snug"></p>
+                <p id="fc-back-original" class="text-sm font-medium text-stone-500"></p>
+                <p id="fc-back-note" class="hidden text-xs font-medium text-indigo-700 bg-indigo-50/90 border border-indigo-200/70 inline-block px-3 py-1 rounded-xl"></p>
+              </div>
+
+              <!-- Back Footer -->
+              <div class="flex items-center justify-center text-[11px] font-medium text-stone-400 pt-2 border-t border-indigo-100/80">
+                Rate how fast you translated it below — or tap card to flip back
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Action Bar Below Card -->
+        <div id="fc-pre-flip-bar" class="flex items-center justify-center gap-2.5">
+          <button id="fc-flip-btn" type="button" class="flex-1 max-w-sm py-3.5 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm transition-all active:scale-[0.99]">
+            Flip Card <span class="opacity-70 font-normal ml-1">(Space)</span>
+          </button>
+          <button id="fc-skip-btn" type="button" class="py-3.5 px-4 rounded-2xl bg-white hover:bg-stone-100 border border-stone-200 text-stone-600 font-semibold text-sm transition-colors">
+            Skip →
+          </button>
+        </div>
+
+        <div id="fc-rating-bar" class="hidden space-y-2">
+          <div class="grid grid-cols-3 gap-2.5">
+            <button type="button" data-rate-temp="3" class="fc-grade-btn py-3 px-3 rounded-2xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-800 font-bold text-xs sm:text-sm transition-all active:scale-[0.98] flex flex-col items-center gap-0.5">
+              <span>Needs Practice</span>
+              <span class="text-[10px] font-semibold text-rose-600/80">Hot · Key 1</span>
+            </button>
+            <button type="button" data-rate-temp="2" class="fc-grade-btn py-3 px-3 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 font-bold text-xs sm:text-sm transition-all active:scale-[0.98] flex flex-col items-center gap-0.5">
+              <span>Getting It</span>
+              <span class="text-[10px] font-semibold text-amber-700/80">Warm · Key 2</span>
+            </button>
+            <button type="button" data-rate-temp="1" class="fc-grade-btn py-3 px-3 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 font-bold text-xs sm:text-sm transition-all active:scale-[0.98] flex flex-col items-center gap-0.5">
+              <span>Fast &amp; Easy</span>
+              <span class="text-[10px] font-semibold text-emerald-700/80">Cold · Key 3</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: AUDIO WALK ==================== -->
+    <section id="view-walk" class="tab-view hidden space-y-5 animate-fade-in">
+      <div id="walk-empty" class="hidden max-w-xl mx-auto bg-white rounded-3xl border border-stone-200 p-8 text-center space-y-3 shadow-sm">
+        <p class="text-base font-bold text-stone-800">No sentences match your current filters</p>
+        <p class="text-sm text-stone-500">Reset filters to start Audio Walk.</p>
+        <button type="button" class="reset-filters-btn px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors">Reset Filters</button>
+      </div>
+
+      <div id="walk-player" class="max-w-xl mx-auto space-y-4">
+        <!-- Dark High-Contrast Walking Card -->
+        <div class="bg-stone-900 text-white rounded-3xl shadow-md overflow-hidden border border-stone-800">
+          <div class="h-1.5 bg-stone-800 w-full">
+            <div id="walk-progress-bar" class="h-full bg-indigo-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+
+          <div class="p-6 sm:p-7 space-y-6">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span id="walk-counter" class="font-bold text-stone-300">Sentence #1</span>
+              <div class="flex items-center gap-2">
+                <span id="walk-wakelock-badge" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                  Screen awake
+                </span>
+                <span id="walk-stage-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-stone-800 text-stone-300 border border-stone-700">
+                  Ready
+                </span>
+              </div>
+            </div>
+
+            <!-- Live Prompt / Reveal Area -->
+            <div class="min-h-[185px] flex flex-col items-center justify-center text-center space-y-3 py-2">
+              <p id="walk-meta-label" class="text-[11px] font-bold uppercase tracking-widest text-indigo-300/90">
+                EN → ES · Short
+              </p>
+              <h2 id="walk-prompt-display" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-snug px-2">
+                —
+              </h2>
+              <p id="walk-answer-display" class="text-lg sm:text-xl font-bold text-indigo-300 min-h-[2rem] px-2">
+                &nbsp;
+              </p>
+            </div>
+
+            <!-- Primary Play / Pause -->
+            <div class="space-y-3">
+              <button id="walk-play-btn" type="button" class="w-full py-4 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-500 active:scale-[0.99] text-white font-bold text-base sm:text-lg shadow-lg shadow-indigo-950/50 transition-all flex items-center justify-center gap-2.5">
+                <svg id="walk-play-icon" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <span id="walk-play-label">Start Audio Walk</span>
+              </button>
+
+              <!-- Secondary Controls -->
+              <div class="grid grid-cols-4 gap-2">
+                <button id="walk-prev-btn" type="button" class="py-3 px-2 rounded-xl bg-stone-800 hover:bg-stone-700 active:bg-stone-600 text-stone-200 text-xs font-semibold transition-colors flex flex-col items-center justify-center gap-1" title="Previous">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M19 20L9 12l10-8v16zM5 19V5"/></svg>
+                  Prev
+                </button>
+                <button id="walk-repeat-btn" type="button" class="py-3 px-2 rounded-xl bg-stone-800 hover:bg-stone-700 active:bg-stone-600 text-stone-200 text-xs font-semibold transition-colors flex flex-col items-center justify-center gap-1" title="Repeat">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>
+                  Repeat
+                </button>
+                <button id="walk-next-btn" type="button" class="py-3 px-2 rounded-xl bg-stone-800 hover:bg-stone-700 active:bg-stone-600 text-stone-200 text-xs font-semibold transition-colors flex flex-col items-center justify-center gap-1" title="Next">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M5 4l10 8-10 8V4zM19 5v14"/></svg>
+                  Next
+                </button>
+                <button id="walk-stop-btn" type="button" class="py-3 px-2 rounded-xl bg-stone-800 hover:bg-rose-900/60 active:bg-rose-900 text-stone-200 hover:text-rose-200 text-xs font-semibold transition-colors flex flex-col items-center justify-center gap-1" title="Stop">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+                  Stop
+                </button>
+              </div>
+
+              <button id="walk-dim-btn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-stone-800/70 hover:bg-stone-800 border border-stone-700/80 text-stone-300 text-xs font-semibold transition-colors flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                Dim Screen (Pocket Mode)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Settings Card -->
+        <div class="bg-white rounded-2xl border border-stone-200/80 p-4 sm:p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-stone-500">Audio Walk Settings</h3>
+            <span id="walk-flow-hint" class="text-[11px] font-medium text-stone-400">English → Pause → Spanish → Repeat</span>
+          </div>
+
+          <!-- Pause Duration -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <label for="walk-pause-slider" class="font-semibold text-stone-700">Think-time pause</label>
+              <span id="walk-pause-value" class="font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-lg border border-indigo-200/70">5s</span>
+            </div>
+            <input id="walk-pause-slider" type="range" min="2" max="12" step="1" value="5" class="w-full accent-indigo-600 cursor-pointer" />
+          </div>
+
+          <!-- Spanish Speed -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-stone-700">Spanish speed</span>
+            <div class="inline-flex bg-stone-100 p-1 rounded-xl border border-stone-200/70">
+              <button type="button" data-walk-rate="0.78" class="walk-rate-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all text-stone-600">Slow</button>
+              <button type="button" data-walk-rate="0.92" class="walk-rate-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all bg-white text-indigo-700 shadow-xs">Normal</button>
+              <button type="button" data-walk-rate="1.05" class="walk-rate-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all text-stone-600">Fast</button>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-stone-400 leading-relaxed">
+            Uses the direction toggle at the top (<strong>EN → ES</strong> or <strong>ES → EN</strong>) and keeps your screen awake while walking.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MOBILE BOTTOM NAVIGATION (2 TABS) ==================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-stone-200 px-3 py-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))]" aria-label="Mobile Navigation">
+    <div class="grid grid-cols-2 gap-2 max-w-md mx-auto">
+      <button data-tab="flashcards" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-xs font-semibold transition-colors">
+        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h10M7 13h6"/></svg>
+        Flashcards
+      </button>
+      <button data-tab="walk" class="mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-xs font-semibold transition-colors">
+        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        Audio Walk
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== AUDIO WALK POCKET / DIM OVERLAY ==================== -->
+  <div id="walk-pocket-overlay" class="hidden fixed inset-0 z-50 bg-black text-stone-500 flex flex-col items-center justify-between p-8 select-none">
+    <div class="text-center space-y-1 pt-6">
+      <p id="walk-pocket-counter" class="text-xs font-semibold uppercase tracking-widest text-stone-600">Audio Walk</p>
+      <p id="walk-pocket-stage" class="text-sm font-medium text-stone-500">Playing</p>
+    </div>
+
+    <button id="walk-pocket-toggle-btn" type="button" class="w-48 h-48 rounded-full border border-stone-800 bg-stone-950 active:bg-stone-900 flex flex-col items-center justify-center gap-2 text-stone-400 transition-colors">
+      <svg id="walk-pocket-icon" class="w-10 h-10" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+      <span id="walk-pocket-toggle-label" class="text-xs font-semibold uppercase tracking-wider">Pause</span>
+    </button>
+
+    <button id="walk-pocket-exit-btn" type="button" class="px-6 py-3 rounded-2xl border border-stone-800 text-stone-500 hover:text-stone-300 text-xs font-semibold tracking-wide">
+      Exit Dim Screen
+    </button>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_SETTINGS_KEY = 'spanishSentencesStudioSettingsV1';
+      const STORAGE_PROGRESS_KEY = 'spanishSentencesStudioProgressV1';
+
+      /* ---------------------------------------------------------------
+         1. TENSES, TOPICS & COMPLEXITY METADATA
+            Expand TENSES and SENTENCES_DATA as your book progresses.
+      --------------------------------------------------------------- */
+      const TENSES = {
+        present: { id: 'present', label: 'Present' },
+        // Future tenses (e.g., preterite, imperfect, future) drop right in here.
+      };
+
+      const TOPICS = {
+        home: 'Home & Daily Life',
+        food: 'Food & Drinks',
+        school: 'School & Work',
+        family: 'Family & Animals',
+        moods: 'Moods & Health',
+        places: 'Places & Clothing',
+        questions: 'Questions',
+      };
+
+      const LEVEL_META = {
+        short: { label: 'Short', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200/80' },
+        medium: { label: 'Medium', badge: 'bg-indigo-50 text-indigo-700 border-indigo-200/80' },
+        compound: { label: 'Compound', badge: 'bg-rose-50 text-rose-700 border-rose-200/80' },
+      };
+
+      /* ---------------------------------------------------------------
+         2. SENTENCE BANK (Present Tense)
+            Guided by basic-spanish-backup.json + Spanish Verbs.md.
+            Inline hints for significant new/unlisted words use {word (pista)}
+            syntax so they render as styled chips on flashcards and are read
+            cleanly in English during Audio Walk.
+      --------------------------------------------------------------- */
+      const SENTENCES_DATA = [
+        // ==================== SHORT (36) ====================
+        // Home & Daily Life
+        { id: 's01', tense: 'present', level: 'short', topic: 'home', en: 'I open the window.', es: 'Yo abro la ventana.', verbs: 'abrir' },
+        { id: 's02', tense: 'present', level: 'short', topic: 'home', en: 'The lamp is on the table.', es: 'La lámpara está encima de la mesa.', verbs: 'estar' },
+        { id: 's03', tense: 'present', level: 'short', topic: 'home', en: 'We live in a small house.', es: 'Nosotros vivimos en una casa pequeña.', verbs: 'vivir' },
+        { id: 's04', tense: 'present', level: 'short', topic: 'home', en: 'You read in the armchair.', es: 'Tú lees en el sillón.', verbs: 'leer' },
+        { id: 's05', tense: 'present', level: 'short', topic: 'home', en: 'You all climb the stairs {stairs (las escaleras)}.', es: 'Vosotros subís las escaleras.', verbs: 'subir', isVosotros: true },
+        { id: 's06', tense: 'present', level: 'short', topic: 'home', en: 'The gray carpet covers the floor {floor (el suelo)}.', es: 'La alfombra gris cubre el suelo.', verbs: 'cubrir' },
+
+        // Food & Drinks
+        { id: 's07', tense: 'present', level: 'short', topic: 'food', en: 'I drink coffee with milk.', es: 'Yo bebo café con leche.', verbs: 'beber' },
+        { id: 's08', tense: 'present', level: 'short', topic: 'food', en: 'She wants a cheese sandwich.', es: 'Ella quiere un sándwich de queso.', verbs: 'querer' },
+        { id: 's09', tense: 'present', level: 'short', topic: 'food', en: 'We eat chicken and rice.', es: 'Nosotros comemos pollo y arroz.', verbs: 'comer' },
+        { id: 's10', tense: 'present', level: 'short', topic: 'food', en: 'You prepare the salad.', es: 'Tú preparas la ensalada.', verbs: 'preparar' },
+        { id: 's11', tense: 'present', level: 'short', topic: 'food', en: 'You all want ice cream.', es: 'Vosotros queréis helado.', verbs: 'querer', isVosotros: true },
+        { id: 's12', tense: 'present', level: 'short', topic: 'food', en: 'They drink cold {cold (fría)} lemonade.', es: 'Ellos beben limonada fría.', verbs: 'beber' },
+
+        // School & Work
+        { id: 's13', tense: 'present', level: 'short', topic: 'school', en: 'I study Spanish.', es: 'Yo estudio español.', verbs: 'estudiar' },
+        { id: 's14', tense: 'present', level: 'short', topic: 'school', en: 'You write in the notebook.', es: 'Tú escribes en el cuaderno.', verbs: 'escribir' },
+        { id: 's15', tense: 'present', level: 'short', topic: 'school', en: 'The teacher speaks clearly {clearly (claramente)}.', es: 'El maestro habla claramente.', verbs: 'hablar' },
+        { id: 's16', tense: 'present', level: 'short', topic: 'school', en: 'We understand the lesson.', es: 'Nosotros comprendemos la lección.', verbs: 'comprender' },
+        { id: 's17', tense: 'present', level: 'short', topic: 'school', en: 'You all open the books.', es: 'Vosotros abrís los libros.', verbs: 'abrir', isVosotros: true },
+        { id: 's18', tense: 'present', level: 'short', topic: 'school', en: 'My father works in the office.', es: 'Mi padre trabaja en el despacho.', verbs: 'trabajar' },
+
+        // Family & Animals
+        { id: 's19', tense: 'present', level: 'short', topic: 'family', en: 'I have a black dog.', es: 'Yo tengo un perro negro.', verbs: 'tener' },
+        { id: 's20', tense: 'present', level: 'short', topic: 'family', en: 'The white cat runs fast {fast (rápido)}.', es: 'El gato blanco corre rápido.', verbs: 'correr' },
+        { id: 's21', tense: 'present', level: 'short', topic: 'family', en: 'My sister is very smart.', es: 'Mi hermana es muy inteligente.', verbs: 'ser' },
+        { id: 's22', tense: 'present', level: 'short', topic: 'family', en: 'The green bird sings.', es: 'El pájaro verde canta.', verbs: 'cantar' },
+        { id: 's23', tense: 'present', level: 'short', topic: 'family', en: 'You all have a big family.', es: 'Vosotros tenéis una familia grande.', verbs: 'tener', isVosotros: true },
+        { id: 's24', tense: 'present', level: 'short', topic: 'family', en: 'My cousins dance very well.', es: 'Mis primos bailan muy bien.', verbs: 'bailar' },
+
+        // Moods & Health
+        { id: 's25', tense: 'present', level: 'short', topic: 'moods', en: 'I am very tired.', es: 'Yo estoy muy cansado.', verbs: 'estar', note: 'Use estar for physical conditions.' },
+        { id: 's26', tense: 'present', level: 'short', topic: 'moods', en: 'You are in a good mood.', es: 'Tú estás de buen humor.', verbs: 'estar' },
+        { id: 's27', tense: 'present', level: 'short', topic: 'moods', en: 'My grandfather is healthy.', es: 'Mi abuelo está sano.', verbs: 'estar' },
+        { id: 's28', tense: 'present', level: 'short', topic: 'moods', en: 'We are happy and relaxed.', es: 'Nosotros estamos felices y relajados.', verbs: 'estar' },
+        { id: 's29', tense: 'present', level: 'short', topic: 'moods', en: 'You all are very brave.', es: 'Vosotros sois muy valientes.', verbs: 'ser', isVosotros: true, note: 'Use ser for lasting personality traits.' },
+        { id: 's30', tense: 'present', level: 'short', topic: 'moods', en: 'The parents are proud.', es: 'Los padres están orgullosos.', verbs: 'estar' },
+
+        // Places & Clothing
+        { id: 's31', tense: 'present', level: 'short', topic: 'places', en: 'I buy a red shirt.', es: 'Yo compro una camisa roja.', verbs: 'comprar' },
+        { id: 's32', tense: 'present', level: 'short', topic: 'places', en: 'We walk to the park.', es: 'Nosotros caminamos al parque.', verbs: 'caminar' },
+        { id: 's33', tense: 'present', level: 'short', topic: 'places', en: 'She wears a yellow dress.', es: 'Ella lleva un vestido amarillo.', verbs: 'llevar' },
+        { id: 's34', tense: 'present', level: 'short', topic: 'places', en: 'The museum is near {near (cerca de)} the hotel.', es: 'El museo está cerca del hotel.', verbs: 'estar' },
+        { id: 's35', tense: 'present', level: 'short', topic: 'places', en: 'They sell boots and hats.', es: 'Ellos venden botas y sombreros.', verbs: 'vender' },
+
+        // Questions
+        { id: 's36', tense: 'present', level: 'short', topic: 'questions', en: 'Where do you live?', es: '¿Dónde vives tú?', verbs: 'vivir' },
+        { id: 's37', tense: 'present', level: 'short', topic: 'questions', en: 'What do you want to eat?', es: '¿Qué quieres comer?', verbs: 'querer' },
+        { id: 's38', tense: 'present', level: 'short', topic: 'questions', en: 'Why are you nervous?', es: '¿Por qué estás nervioso?', verbs: 'estar' },
+        { id: 's39', tense: 'present', level: 'short', topic: 'questions', en: 'How are you today {today (hoy)}?', es: '¿Cómo estás hoy?', verbs: 'estar' },
+        { id: 's40', tense: 'present', level: 'short', topic: 'questions', en: 'When do you all study?', es: '¿Cuándo estudiáis vosotros?', verbs: 'estudiar', isVosotros: true },
+
+        // ==================== MEDIUM (45) ====================
+        // Home & Daily Life
+        { id: 'm01', tense: 'present', level: 'medium', topic: 'home', en: 'I read a long book in the living room.', es: 'Yo leo un libro largo en la sala.', verbs: 'leer' },
+        { id: 'm02', tense: 'present', level: 'medium', topic: 'home', en: 'The cat hides under the bed in the bedroom.', es: 'El gato se esconde debajo de la cama en el dormitorio.', verbs: 'esconder', note: 'Or simply: El gato esconde algo debajo de la cama.' },
+        { id: 'm03', tense: 'present', level: 'medium', topic: 'home', en: 'My grandfather reads the letter in the rocking chair.', es: 'Mi abuelo lee la carta en la mecedora.', verbs: 'leer' },
+        { id: 'm04', tense: 'present', level: 'medium', topic: 'home', en: 'I look at the clock on the wall every morning.', es: 'Yo miro el reloj en la pared cada mañana.', verbs: 'mirar' },
+        { id: 'm05', tense: 'present', level: 'medium', topic: 'home', en: 'We have a big house with a pretty yard.', es: 'Nosotros tenemos una casa grande con un jardín bonito.', verbs: 'tener' },
+        { id: 'm06', tense: 'present', level: 'medium', topic: 'home', en: 'The boys discover old books in the attic.', es: 'Los chicos descubren libros viejos en el desván.', verbs: 'descubrir' },
+        { id: 'm07', tense: 'present', level: 'medium', topic: 'home', en: 'You all open the bedroom windows in the morning.', es: 'Vosotros abrís las ventanas del dormitorio por la mañana.', verbs: 'abrir', isVosotros: true },
+
+        // Food & Drinks
+        { id: 'm08', tense: 'present', level: 'medium', topic: 'food', en: 'I eat cereal and an egg in the morning.', es: 'Yo como cereal y un huevo por la mañana.', verbs: 'comer' },
+        { id: 'm09', tense: 'present', level: 'medium', topic: 'food', en: 'My grandmother prepares chicken with rice in the kitchen.', es: 'Mi abuela prepara pollo con arroz en la cocina.', verbs: 'preparar' },
+        { id: 'm10', tense: 'present', level: 'medium', topic: 'food', en: 'We eat pizza and French fries on Fridays.', es: 'Nosotros comemos pizza y papas fritas los viernes.', verbs: 'comer' },
+        { id: 'm11', tense: 'present', level: 'medium', topic: 'food', en: 'My dad pays the waiter at the restaurant.', es: 'Mi papá paga al mesero en el restaurante.', verbs: 'pagar' },
+        { id: 'm12', tense: 'present', level: 'medium', topic: 'food', en: 'I pay for the coffee and toast at the cafeteria.', es: 'Yo pago el café y el pan tostado en la cafetería.', verbs: 'pagar' },
+        { id: 'm13', tense: 'present', level: 'medium', topic: 'food', en: 'You drink chocolate milk with your sandwich.', es: 'Tú bebes leche chocolate con tu sándwich.', verbs: 'beber' },
+        { id: 'm14', tense: 'present', level: 'medium', topic: 'food', en: 'They sell hamburgers and sodas at the stadium.', es: 'Ellos venden hamburguesas y refrescos en el estadio.', verbs: 'vender' },
+
+        // School & Work
+        { id: 'm15', tense: 'present', level: 'medium', topic: 'school', en: 'The students listen to the teacher in the classroom.', es: 'Los estudiantes escuchan al maestro en la sala de clase.', verbs: 'escuchar' },
+        { id: 'm16', tense: 'present', level: 'medium', topic: 'school', en: 'I write with a blue pen in my notebook.', es: 'Yo escribo con una pluma azul en mi cuaderno.', verbs: 'escribir' },
+        { id: 'm17', tense: 'present', level: 'medium', topic: 'school', en: 'We study Spanish at the library every Tuesday.', es: 'Nosotros estudiamos español en la biblioteca cada martes.', verbs: 'estudiar' },
+        { id: 'm18', tense: 'present', level: 'medium', topic: 'school', en: 'My mother is a professor at the university.', es: 'Mi madre es profesora en la universidad.', verbs: 'ser', note: 'Drop "un/una" before an unmodified profession.' },
+        { id: 'm19', tense: 'present', level: 'medium', topic: 'school', en: 'The computer programmer works in his office at home.', es: 'El programador trabaja en su despacho en casa.', verbs: 'trabajar' },
+        { id: 'm20', tense: 'present', level: 'medium', topic: 'school', en: 'The writer writes a wonderful book in her office.', es: 'La escritora escribe un libro maravilloso en su despacho.', verbs: 'escribir' },
+        { id: 'm21', tense: 'present', level: 'medium', topic: 'school', en: 'You all learn the colors and the days of the week.', es: 'Vosotros aprendéis los colores y los días de la semana.', verbs: 'aprender', isVosotros: true },
+        { id: 'm22', tense: 'present', level: 'medium', topic: 'school', en: 'The students receive the assignment every Monday.', es: 'Los estudiantes reciben la tarea cada lunes.', verbs: 'recibir' },
+
+        // Family & Animals
+        { id: 'm23', tense: 'present', level: 'medium', topic: 'family', en: 'I walk to the park with my dog every morning.', es: 'Yo camino al parque con mi perro cada mañana.', verbs: 'caminar' },
+        { id: 'm24', tense: 'present', level: 'medium', topic: 'family', en: 'My grandparents have three {three (tres)} children and six {six (seis)} grandchildren.', es: 'Mis abuelos tienen tres hijos y seis nietos.', verbs: 'tener' },
+        { id: 'm25', tense: 'present', level: 'medium', topic: 'family', en: 'The horse runs in the big yard behind {behind (detrás de)} the barn.', es: 'El caballo corre en el jardín grande detrás del granero.', verbs: 'correr' },
+        { id: 'm26', tense: 'present', level: 'medium', topic: 'family', en: 'My nephew discovers a small mouse in the basement.', es: 'Mi sobrino descubre un ratón pequeño en el sótano.', verbs: 'descubrir' },
+        { id: 'm27', tense: 'present', level: 'medium', topic: 'family', en: 'We write a letter for our grandparents on Sunday.', es: 'Nosotros escribimos una carta para nuestros abuelos el domingo.', verbs: 'escribir' },
+        { id: 'm28', tense: 'present', level: 'medium', topic: 'family', en: 'The cat breaks the white plate on top of the table.', es: 'El gato rompe el plato blanco encima de la mesa.', verbs: 'romper' },
+        { id: 'm29', tense: 'present', level: 'medium', topic: 'family', en: 'You receive a purple sweater from your grandmother.', es: 'Tú recibes un suéter morado de tu abuela.', verbs: 'recibir' },
+
+        // Moods & Health
+        { id: 'm30', tense: 'present', level: 'medium', topic: 'moods', en: 'I am very tired after working all day {all day (todo el día)}.', es: 'Yo estoy muy cansado después de trabajar todo el día.', verbs: 'estar, trabajar' },
+        { id: 'm31', tense: 'present', level: 'medium', topic: 'moods', en: 'We are in a good mood at the park today {today (hoy)}.', es: 'Nosotros estamos de buen humor en el parque hoy.', verbs: 'estar' },
+        { id: 'm32', tense: 'present', level: 'medium', topic: 'moods', en: 'You should eat salad and drink more water.', es: 'Tú debes comer ensalada y beber más agua.', verbs: 'deber, comer, beber' },
+        { id: 'm33', tense: 'present', level: 'medium', topic: 'moods', en: 'My sister is excited about {about (por)} her birthday.', es: 'Mi hermana está emocionada por su cumpleaños.', verbs: 'estar' },
+        { id: 'm34', tense: 'present', level: 'medium', topic: 'moods', en: 'You all are worried about {about (por)} the problem.', es: 'Vosotros estáis preocupados por el problema.', verbs: 'estar', isVosotros: true },
+
+        // Places & Clothing
+        { id: 'm35', tense: 'present', level: 'medium', topic: 'places', en: 'I buy a red jacket and blue jeans at the store.', es: 'Yo compro una chaqueta roja y vaqueros en la tienda.', verbs: 'comprar' },
+        { id: 'm36', tense: 'present', level: 'medium', topic: 'places', en: 'The salesperson sells shirts, ties, and suits at the store.', es: 'El dependiente vende camisas, corbatas y trajes en la tienda.', verbs: 'vender' },
+        { id: 'm37', tense: 'present', level: 'medium', topic: 'places', en: 'My mom buys bread and cheese at the shopping mall.', es: 'Mi mamá compra pan y queso en la zona comercial.', verbs: 'comprar' },
+        { id: 'm38', tense: 'present', level: 'medium', topic: 'places', en: 'The singer sings at the theater on Friday night {night (por la noche)}.', es: 'La cantante canta en el teatro el viernes por la noche.', verbs: 'cantar' },
+        { id: 'm39', tense: 'present', level: 'medium', topic: 'places', en: 'We discover a good restaurant next to the movie theater.', es: 'Nosotros descubrimos un restaurante bueno al lado del cine.', verbs: 'descubrir' },
+        { id: 'm40', tense: 'present', level: 'medium', topic: 'places', en: 'You run in the park in shorts and a T-shirt.', es: 'Tú corres en el parque con pantalones cortos y una camiseta.', verbs: 'correr' },
+        { id: 'm41', tense: 'present', level: 'medium', topic: 'places', en: 'You all climb the tall tower in the city.', es: 'Vosotros subís la torre alta de la ciudad.', verbs: 'subir', isVosotros: true },
+
+        // Questions
+        { id: 'm42', tense: 'present', level: 'medium', topic: 'questions', en: 'Do you speak Spanish with the teacher after class?', es: '¿Hablas español con la maestra después de la clase?', verbs: 'hablar' },
+        { id: 'm43', tense: 'present', level: 'medium', topic: 'questions', en: 'Do you understand the problem on the chalkboard?', es: '¿Comprendes el problema en la pizarra?', verbs: 'comprender' },
+        { id: 'm44', tense: 'present', level: 'medium', topic: 'questions', en: 'Where do you work from Monday to Friday?', es: '¿Dónde trabajas de lunes a viernes?', verbs: 'trabajar' },
+        { id: 'm45', tense: 'present', level: 'medium', topic: 'questions', en: 'What do you all read in the library before class?', es: '¿Qué leéis vosotros en la biblioteca antes de la clase?', verbs: 'leer', isVosotros: true },
+
+        // ==================== COMPOUND (35) ====================
+        // Home & Daily Life
+        { id: 'c01', tense: 'present', level: 'compound', topic: 'home', en: 'I open the window in the morning because the room is hot {hot (caliente)}.', es: 'Yo abro la ventana por la mañana porque el cuarto está caliente.', verbs: 'abrir, estar' },
+        { id: 'c02', tense: 'present', level: 'compound', topic: 'home', en: 'We want to buy a new {new (nueva)} lamp for the living room, and we also need a rug.', es: 'Nosotros queremos comprar una lámpara nueva para la sala, y también necesitamos una carpeta.', verbs: 'querer, comprar, necesitar' },
+        { id: 'c03', tense: 'present', level: 'compound', topic: 'home', en: 'My sister reads on the sofa while {while (mientras)} I write a letter at the desk.', es: 'Mi hermana lee en el sofá mientras yo escribo una carta en el escritorio.', verbs: 'leer, escribir' },
+        { id: 'c04', tense: 'present', level: 'compound', topic: 'home', en: 'I always sing in the shower, but my brother is annoyed {annoyed (enojado)}.', es: 'Yo siempre canto en la ducha, pero mi hermano está enojado.', verbs: 'cantar, estar' },
+        { id: 'c05', tense: 'present', level: 'compound', topic: 'home', en: 'You all live in a big city, but your grandparents live near {near (cerca de)} a small park.', es: 'Vosotros vivís en una ciudad grande, pero vuestros abuelos viven cerca de un parque pequeño.', verbs: 'vivir', isVosotros: true },
+
+        // Food & Drinks
+        { id: 'c06', tense: 'present', level: 'compound', topic: 'food', en: 'I want a cheese sandwich and a glass of water because I am hungry {hungry (tengo hambre)}.', es: 'Yo quiero un sándwich de queso y un vaso de agua porque tengo hambre.', verbs: 'querer, tener', note: 'In Spanish, "to be hungry" uses tener: tener hambre.' },
+        { id: 'c07', tense: 'present', level: 'compound', topic: 'food', en: 'My mother prepares salad and chicken, and my father prepares cold {cold (fría)} lemonade.', es: 'Mi madre prepara ensalada y pollo, y mi padre prepara limonada fría.', verbs: 'preparar' },
+        { id: 'c08', tense: 'present', level: 'compound', topic: 'food', en: 'We decide to eat at the restaurant on Sunday because nobody wants to cook {cook (cocinar)}.', es: 'Nosotros decidimos comer en el restaurante el domingo porque nadie quiere cocinar.', verbs: 'decidir, comer, querer' },
+        { id: 'c09', tense: 'present', level: 'compound', topic: 'food', en: 'The boy eats his salad first {first (primero)} because he wants ice cream afterward {afterward (después)}.', es: 'El chico come su ensalada primero porque quiere helado después.', verbs: 'comer, querer' },
+        { id: 'c10', tense: 'present', level: 'compound', topic: 'food', en: 'You drink a glass of water after running, and then {then (luego)} you eat an egg and toast.', es: 'Tú bebes un vaso de agua después de correr, y luego comes un huevo y pan tostado.', verbs: 'beber, correr, comer' },
+        { id: 'c11', tense: 'present', level: 'compound', topic: 'food', en: 'You all buy bread and cheese at the store, and we pay for the coffee at the cafeteria.', es: 'Vosotros compráis pan y queso en la tienda, y nosotros pagamos el café en la cafetería.', verbs: 'comprar, pagar', isVosotros: true },
+
+        // School & Work
+        { id: 'c12', tense: 'present', level: 'compound', topic: 'school', en: 'I understand the lesson because the professor is very good and kind.', es: 'Yo comprendo la lección porque el profesor es muy bueno y amable.', verbs: 'comprender, ser' },
+        { id: 'c13', tense: 'present', level: 'compound', topic: 'school', en: 'I must study the assignment before Monday, but I am a little tired tonight {tonight (esta noche)}.', es: 'Yo debo estudiar la tarea antes del lunes, pero estoy un poco cansado esta noche.', verbs: 'deber, estudiar, estar' },
+        { id: 'c14', tense: 'present', level: 'compound', topic: 'school', en: 'My brother studies with his dictionary, and he always responds to the teacher in class.', es: 'Mi hermano estudia con su diccionario, y siempre responde a la maestra en clase.', verbs: 'estudiar, responder' },
+        { id: 'c15', tense: 'present', level: 'compound', topic: 'school', en: 'We learn a lot in the classroom when we listen to the professor with attention {attention (atención)}.', es: 'Nosotros aprendemos mucho en la sala de clase cuando escuchamos al profesor con atención.', verbs: 'aprender, escuchar' },
+        { id: 'c16', tense: 'present', level: 'compound', topic: 'school', en: 'The students open their notebooks and take a pencil from their backpack.', es: 'Los estudiantes abren sus cuadernos y toman un lápiz de su mochila.', verbs: 'abrir, tomar' },
+        { id: 'c17', tense: 'present', level: 'compound', topic: 'school', en: 'You all want to learn a new {new (nuevo)} language, so {so (así que)} you all study every day.', es: 'Vosotros queréis aprender un idioma nuevo, así que estudiáis todos los días.', verbs: 'querer, aprender, estudiar', isVosotros: true },
+
+        // Family & Animals
+        { id: 'c18', tense: 'present', level: 'compound', topic: 'family', en: 'I describe my house and my family in Spanish when I talk with my aunt.', es: 'Yo describo mi casa y mi familia en español cuando hablo con mi tía.', verbs: 'describir, hablar' },
+        { id: 'c19', tense: 'present', level: 'compound', topic: 'family', en: 'My cousins are writers and singers, and they always dance when they listen to happy music {music (música)}.', es: 'Mis primos son escritores y cantantes, y siempre bailan cuando escuchan música alegre.', verbs: 'ser, bailar, escuchar' },
+        { id: 'c20', tense: 'present', level: 'compound', topic: 'family', en: 'The cat watches the bird from the window, but the dog sleeps {sleeps (duerme)} on the rug.', es: 'El gato mira al pájaro desde la ventana, pero el perro duerme en la carpeta.', verbs: 'mirar' },
+        { id: 'c21', tense: 'present', level: 'compound', topic: 'family', en: 'I always answer my cousin’s letters because I want to know {know (saber)} how she is.', es: 'Yo siempre respondo las cartas de mi prima porque quiero saber cómo está ella.', verbs: 'responder, querer, estar' },
+        { id: 'c22', tense: 'present', level: 'compound', topic: 'family', en: 'My parents understand Spanish a little, so {so (así que)} we speak slowly {slowly (despacio)} at home.', es: 'Mis padres comprenden español un poco, así que hablamos despacio en casa.', verbs: 'comprender, hablar' },
+
+        // Moods & Health
+        { id: 'c23', tense: 'present', level: 'compound', topic: 'moods', en: 'My grandfather suffers a little when he is sick, so {so (así que)} my mom prepares soup {soup (sopa)} for him.', es: 'Mi abuelo sufre un poco cuando está enfermo, así que mi mamá prepara sopa para él.', verbs: 'sufrir, estar, preparar' },
+        { id: 'c24', tense: 'present', level: 'compound', topic: 'moods', en: 'Sometimes we are frustrated, but we believe that everything is going to be {is going to be (va a estar)} fine.', es: 'A veces nosotros estamos frustrados, pero creemos que todo va a estar bien.', verbs: 'estar, creer' },
+        { id: 'c25', tense: 'present', level: 'compound', topic: 'moods', en: 'I am nervous before the lesson, but I am relaxed when I understand the problem.', es: 'Yo estoy nervioso antes de la lección, pero estoy relajado cuando comprendo el problema.', verbs: 'estar, comprender' },
+        { id: 'c26', tense: 'present', level: 'compound', topic: 'moods', en: 'My parents are proud and excited because my sister is a doctor {doctor (médica)}.', es: 'Mis padres están orgullosos y emocionados porque mi hermana es médica.', verbs: 'estar, ser' },
+        { id: 'c27', tense: 'present', level: 'compound', topic: 'moods', en: 'You all are tired after running in the park, so {so (así que)} you all drink a lot of water.', es: 'Vosotros estáis cansados después de correr en el parque, así que bebéis mucha agua.', verbs: 'estar, correr, beber', isVosotros: true },
+
+        // Places & Clothing
+        { id: 'c28', tense: 'present', level: 'compound', topic: 'places', en: 'We buy boots, gloves, and a scarf because winter {winter (el invierno)} is very cold {cold (frío)}.', es: 'Nosotros compramos botas, guantes y una bufanda porque el invierno es muy frío.', verbs: 'comprar, ser' },
+        { id: 'c29', tense: 'present', level: 'compound', topic: 'places', en: 'You decide what clothing to wear to school, and you prepare your backpack before leaving {leaving (salir)}.', es: 'Tú decides qué ropa llevar para la escuela, y preparas tu mochila antes de salir.', verbs: 'decidir, llevar, preparar' },
+        { id: 'c30', tense: 'present', level: 'compound', topic: 'places', en: 'The train station is next to the hotel, and the library is next to the museum.', es: 'La estación de tren está al lado del hotel, y la biblioteca está al lado del museo.', verbs: 'estar' },
+        { id: 'c31', tense: 'present', level: 'compound', topic: 'places', en: 'I walk to the store to buy a raincoat because I do not have a good coat.', es: 'Yo camino a la tienda para comprar un impermeable porque no tengo un abrigo bueno.', verbs: 'caminar, comprar, tener' },
+        { id: 'c32', tense: 'present', level: 'compound', topic: 'places', en: 'You all believe that the museum is next to the park, but it is near {near (cerca de)} the theater.', es: 'Vosotros creéis que el museo está al lado del parque, pero está cerca del teatro.', verbs: 'creer, estar', isVosotros: true },
+
+        // Questions
+        { id: 'c33', tense: 'present', level: 'compound', topic: 'questions', en: 'Why are you in a bad mood today {today (hoy)} when everyone {everyone (todos)} is happy?', es: '¿Por qué estás de mal humor hoy cuando todos están felices?', verbs: 'estar' },
+        { id: 'c34', tense: 'present', level: 'compound', topic: 'questions', en: 'Where do you want to eat dinner {dinner (la cena)} after the movie {movie (la película)} at the movie theater?', es: '¿Dónde quieres comer la cena después de la película en el cine?', verbs: 'querer, comer' },
+        { id: 'c35', tense: 'present', level: 'compound', topic: 'questions', en: 'When do you all walk to the park, and do you all bring {bring (traer)} your dog?', es: '¿Cuándo camináis vosotros al parque, y traéis a vuestro perro?', verbs: 'caminar', isVosotros: true },
+      ];
+
+      /* ---------------------------------------------------------------
+         3. STATE & PERSISTENCE
+      --------------------------------------------------------------- */
+      let activeTab = 'flashcards';
+      let filterLevel = 'all';
+      let filterTopic = 'all';
+      let filterTense = 'present';
+      let filterTemp = 'all';
+      let includeVosotros = true; // Default ON
+      let direction = 'en-es'; // 'en-es' | 'es-en'
+
+      let progressMap = {}; // { [id]: { temp: 2, reviews: 0 } }
+
+      // Flashcards state
+      let fcCurrent = null;
+      let fcFlipped = false;
+      let fcReviewedCount = 0;
+      let fcRate = 0.92;
+
+      // Audio Walk state
+      let walkPauseSec = 5;
+      let walkRate = 0.92;
+      let walkPlaying = false;
+      let walkPaused = false;
+      let walkRunId = 0;
+      let walkTimer = null;
+      let walkHistory = [];
+      let walkIndex = 0;
+      let walkStageText = 'Ready';
+      let walkWakeLock = null;
+
+      function getSentenceProgress(id) {
+        if (!progressMap[id]) {
+          progressMap[id] = { temp: 2, reviews: 0 };
+        }
+        return progressMap[id];
+      }
+
+      function setSentenceTemp(id, temp) {
+        const p = getSentenceProgress(id);
+        p.temp = temp;
+        p.reviews++;
+        saveProgress();
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_SETTINGS_KEY);
+          if (raw) {
+            const s = JSON.parse(raw);
+            if (typeof s.includeVosotros === 'boolean') includeVosotros = s.includeVosotros;
+            if (s.filterLevel) filterLevel = s.filterLevel;
+            if (s.filterTopic) filterTopic = s.filterTopic;
+            if (s.filterTense && TENSES[s.filterTense]) filterTense = s.filterTense;
+            if (s.filterTemp) filterTemp = s.filterTemp;
+            if (s.direction === 'en-es' || s.direction === 'es-en') direction = s.direction;
+            if (typeof s.fcRate === 'number') fcRate = s.fcRate;
+            if (typeof s.walkPauseSec === 'number') walkPauseSec = Math.min(12, Math.max(2, s.walkPauseSec));
+            if (typeof s.walkRate === 'number') walkRate = s.walkRate;
+            document.getElementById('fc-auto-audio').checked = s.fcAutoAudio !== false;
+          }
+        } catch (e) {}
+
+        try {
+          const rawP = localStorage.getItem(STORAGE_PROGRESS_KEY);
+          if (rawP) progressMap = JSON.parse(rawP) || {};
+        } catch (e) {
+          progressMap = {};
+        }
+
+        document.getElementById('global-vosotros-toggle').checked = includeVosotros;
+      }
+
+      function saveSettings() {
+        try {
+          localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify({
+            includeVosotros,
+            filterLevel,
+            filterTopic,
+            filterTense,
+            filterTemp,
+            direction,
+            fcRate,
+            fcAutoAudio: document.getElementById('fc-auto-audio').checked,
+            walkPauseSec,
+            walkRate,
+          }));
+        } catch (e) {}
+      }
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(STORAGE_PROGRESS_KEY, JSON.stringify(progressMap));
+        } catch (e) {}
+      }
+
+      /* ---------------------------------------------------------------
+         4. TEXT & HINT FORMATTING HELPERS
+      --------------------------------------------------------------- */
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Renders "{word (pista)}" as: word <span class="hint">(pista)</span>
+      function renderEnglishWithHints(rawEn) {
+        const escaped = escapeHtml(rawEn);
+        return escaped.replace(/\{([^{}()]+?)\s*\(([^{}()]+?)\)\}/g, (_, word, hint) => {
+          return `${word.trim()} <span class="inline-block align-baseline text-[0.72em] font-semibold px-1.5 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200/80">(${hint.trim()})</span>`;
+        });
+      }
+
+      // Plain English text without inline Spanish hints (for TTS and ES->EN answer)
+      function stripInlineHints(rawEn) {
+        return String(rawEn)
+          .replace(/\{([^{}()]+?)\s*\(([^{}()]+?)\)\}/g, (_, word) => word.trim())
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      // Plain text with hints for dark Audio Walk display
+      function renderWalkEnglishWithHints(rawEn) {
+        const escaped = escapeHtml(rawEn);
+        return escaped.replace(/\{([^{}()]+?)\s*\(([^{}()]+?)\)\}/g, (_, word, hint) => {
+          return `${word.trim()} <span class="text-amber-300 text-[0.75em] font-semibold">(${hint.trim()})</span>`;
+        });
+      }
+
+      function tempBadgeMeta(temp) {
+        if (temp === 3) {
+          return { text: 'Hot', cls: 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200/80' };
+        }
+        if (temp === 1) {
+          return { text: 'Cold', cls: 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200/80' };
+        }
+        return { text: 'Warm', cls: 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200/80' };
+      }
+
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        const colorCls =
+          type === 'error'
+            ? 'bg-rose-600 text-white'
+            : type === 'success'
+            ? 'bg-emerald-600 text-white'
+            : 'bg-stone-900 text-white';
+        toast.className = `px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold ${colorCls} animate-fade-in`;
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => toast.remove(), 260);
+        }, 2200);
+      }
+
+      function getFilteredSentences() {
+        return SENTENCES_DATA.filter(s => {
+          if (s.tense !== filterTense) return false;
+          if (!includeVosotros && s.isVosotros) return false;
+          if (filterLevel !== 'all' && s.level !== filterLevel) return false;
+          if (filterTopic !== 'all' && s.topic !== filterTopic) return false;
+          if (filterTemp !== 'all') {
+            const p = getSentenceProgress(s.id);
+            if (String(p.temp) !== String(filterTemp)) return false;
+          }
+          return true;
+        });
+      }
+
+      function pickWeightedSentence(pool, lastId) {
+        if (!pool.length) return null;
+        if (pool.length === 1) return pool[0];
+        const candidates = pool.filter(s => s.id !== lastId);
+        const list = candidates.length ? candidates : pool;
+        const weights = list.map(s => {
+          const temp = getSentenceProgress(s.id).temp;
+          return temp === 3 ? 3 : temp === 2 ? 2 : 1;
+        });
+        const total = weights.reduce((a, b) => a + b, 0);
+        let r = Math.random() * total;
+        for (let i = 0; i < list.length; i++) {
+          r -= weights[i];
+          if (r <= 0) return list[i];
+        }
+        return list[list.length - 1];
+      }
+
+      /* ---------------------------------------------------------------
+         5. SPEECH SYNTHESIS (TTS)
+      --------------------------------------------------------------- */
+      let cachedVoices = [];
+      function loadVoices() {
+        if (!('speechSynthesis' in window)) return;
+        cachedVoices = window.speechSynthesis.getVoices() || [];
+      }
+      if ('speechSynthesis' in window) {
+        loadVoices();
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+      }
+
+      function findVoice(langPrefix) {
+        if (!cachedVoices.length) loadVoices();
+        const lower = langPrefix.toLowerCase();
+        return (
+          cachedVoices.find(v => v.lang.toLowerCase() === (lower === 'es' ? 'es-mx' : 'en-us')) ||
+          cachedVoices.find(v => v.lang.toLowerCase() === (lower === 'es' ? 'es-es' : 'en-us')) ||
+          cachedVoices.find(v => v.lang.toLowerCase().startsWith(lower)) ||
+          null
+        );
+      }
+
+      function speakText(text, lang = 'es', rate = 0.92) {
+        if (!('speechSynthesis' in window) || !text) return;
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          const v = findVoice(lang);
+          if (v) {
+            u.voice = v;
+            u.lang = v.lang;
+          } else {
+            u.lang = lang === 'es' ? 'es-ES' : 'en-US';
+          }
+          u.rate = rate;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+
+      /* ---------------------------------------------------------------
+         6. GLOBAL FILTER BAR & NAVIGATION
+      --------------------------------------------------------------- */
+      function populateDropdowns() {
+        const topicSel = document.getElementById('global-topic-select');
+        topicSel.innerHTML =
+          `<option value="all">All Topics</option>` +
+          Object.entries(TOPICS)
+            .map(([id, label]) => `<option value="${id}">${escapeHtml(label)}</option>`)
+            .join('');
+        topicSel.value = filterTopic;
+
+        const tenseSel = document.getElementById('global-tense-select');
+        tenseSel.innerHTML = Object.values(TENSES)
+          .map(t => `<option value="${t.id}">${escapeHtml(t.label)}</option>`)
+          .join('');
+        tenseSel.value = filterTense;
+      }
+
+      function renderFilterBarUI() {
+        const pool = getFilteredSentences();
+        document.getElementById('header-sentence-count').textContent = `${pool.length} sentence${pool.length === 1 ? '' : 's'}`;
+
+        document.querySelectorAll('.level-filter-btn').forEach(btn => {
+          const isActive = btn.dataset.level === filterLevel;
+          btn.className = isActive
+            ? 'level-filter-btn shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold border bg-indigo-600 text-white border-indigo-600 shadow-xs transition-colors'
+            : 'level-filter-btn shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold border bg-stone-50 hover:bg-stone-100 text-stone-600 border-stone-200 transition-colors';
+        });
+
+        document.querySelectorAll('.dir-btn').forEach(btn => {
+          const isActive = btn.dataset.direction === direction;
+          btn.className = isActive
+            ? 'dir-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-xs transition-all'
+            : 'dir-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-stone-500 hover:text-stone-800 transition-all';
+        });
+
+        document.querySelectorAll('.temp-filter-btn').forEach(btn => {
+          const isActive = String(btn.dataset.temp) === String(filterTemp);
+          btn.className = isActive
+            ? 'temp-filter-btn px-2 py-0.5 rounded-md text-[11px] font-semibold bg-white text-indigo-700 shadow-xs transition-all'
+            : 'temp-filter-btn px-2 py-0.5 rounded-md text-[11px] font-semibold text-stone-500 hover:text-stone-800 transition-all';
+        });
+      }
+
+      function onFiltersChanged() {
+        saveSettings();
+        renderFilterBarUI();
+        syncWalkSettingsUI();
+        loadNextFlashcard();
+        resetWalkSession(true);
+      }
+
+      function resetFilters() {
+        filterLevel = 'all';
+        filterTopic = 'all';
+        filterTemp = 'all';
+        document.getElementById('global-topic-select').value = 'all';
+        onFiltersChanged();
+      }
+
+      function switchTab(tab) {
+        if (activeTab === 'walk' && tab !== 'walk' && walkPlaying) {
+          pauseWalk();
+        }
+        activeTab = tab;
+
+        document.querySelectorAll('.tab-view').forEach(sec => sec.classList.add('hidden'));
+        const target = document.getElementById(`view-${tab}`);
+        if (target) target.classList.remove('hidden');
+
+        document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+          const isActive = btn.dataset.tab === tab;
+          btn.className = isActive
+            ? 'nav-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 bg-white text-indigo-700 shadow-xs'
+            : 'nav-tab-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 text-stone-600 hover:text-stone-900';
+        });
+
+        document.querySelectorAll('.mobile-tab-btn').forEach(btn => {
+          const isActive = btn.dataset.tab === tab;
+          btn.className = isActive
+            ? 'mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-xs font-bold text-indigo-700 bg-indigo-50 transition-colors'
+            : 'mobile-tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-xs font-semibold text-stone-500 hover:text-stone-800 transition-colors';
+        });
+
+        if (tab === 'walk') renderWalkUI();
+      }
+
+      /* ---------------------------------------------------------------
+         7. TAB 1: FLASHCARDS
+      --------------------------------------------------------------- */
+      function syncFlashcardRateUI() {
+        document.querySelectorAll('.fc-rate-btn').forEach(btn => {
+          const isActive = Math.abs(Number(btn.dataset.fcRate) - fcRate) < 0.02;
+          btn.className = isActive
+            ? 'fc-rate-btn px-2 py-0.5 rounded-md text-[11px] font-semibold bg-white text-indigo-700 shadow-xs transition-all'
+            : 'fc-rate-btn px-2 py-0.5 rounded-md text-[11px] font-semibold text-stone-500 hover:text-stone-800 transition-all';
+        });
+      }
+
+      function renderFlashcard() {
+        const emptyEl = document.getElementById('fc-empty');
+        const stageEl = document.getElementById('fc-stage');
+
+        if (!fcCurrent) {
+          emptyEl.classList.remove('hidden');
+          stageEl.classList.add('hidden');
+          return;
+        }
+        emptyEl.classList.add('hidden');
+        stageEl.classList.remove('hidden');
+
+        const lMeta = LEVEL_META[fcCurrent.level];
+        const levelEl = document.getElementById('fc-front-level');
+        levelEl.textContent = lMeta.label;
+        levelEl.className = `text-[11px] font-bold px-2.5 py-1 rounded-full border ${lMeta.badge}`;
+
+        document.getElementById('fc-front-topic').textContent = TOPICS[fcCurrent.topic] || fcCurrent.topic;
+
+        const tMeta = tempBadgeMeta(getSentenceProgress(fcCurrent.id).temp);
+        const tempEl = document.getElementById('fc-front-temp');
+        tempEl.textContent = tMeta.text;
+        tempEl.className = tMeta.cls;
+
+        const frontAudioBtn = document.getElementById('fc-front-audio-btn');
+        const peekBtn = document.getElementById('fc-peek-verb-btn');
+
+        if (direction === 'en-es') {
+          document.getElementById('fc-front-dir-label').textContent = 'English → Spanish';
+          document.getElementById('fc-front-prompt').innerHTML = renderEnglishWithHints(fcCurrent.en);
+          frontAudioBtn.classList.add('hidden');
+          peekBtn.classList.remove('hidden');
+
+          document.getElementById('fc-back-label').textContent = 'Spanish Translation';
+          document.getElementById('fc-back-answer').textContent = fcCurrent.es;
+          document.getElementById('fc-back-original').textContent = stripInlineHints(fcCurrent.en);
+        } else {
+          document.getElementById('fc-front-dir-label').textContent = 'Spanish → English';
+          document.getElementById('fc-front-prompt').textContent = fcCurrent.es;
+          frontAudioBtn.classList.remove('hidden');
+          peekBtn.classList.add('hidden');
+
+          document.getElementById('fc-back-label').textContent = 'English Meaning';
+          document.getElementById('fc-back-answer').textContent = stripInlineHints(fcCurrent.en);
+          document.getElementById('fc-back-original').textContent = fcCurrent.es;
+        }
+
+        const noteEl = document.getElementById('fc-back-note');
+        if (fcCurrent.note) {
+          noteEl.textContent = fcCurrent.note;
+          noteEl.classList.remove('hidden');
+        } else {
+          noteEl.classList.add('hidden');
+        }
+
+        document.getElementById('fc-verb-hint-box').classList.add('hidden');
+        setFlashcardFlipped(false, false);
+      }
+
+      function setFlashcardFlipped(flipped, triggerAudio = true) {
+        fcFlipped = flipped;
+        const inner = document.getElementById('fc-card-inner');
+        const preBar = document.getElementById('fc-pre-flip-bar');
+        const rateBar = document.getElementById('fc-rating-bar');
+
+        if (flipped) {
+          inner.classList.add('rotate-y-180');
+          preBar.classList.add('hidden');
+          rateBar.classList.remove('hidden');
+          if (triggerAudio && fcCurrent && document.getElementById('fc-auto-audio').checked && direction === 'en-es') {
+            speakText(fcCurrent.es, 'es', fcRate);
+          }
+        } else {
+          inner.classList.remove('rotate-y-180');
+          preBar.classList.remove('hidden');
+          rateBar.classList.add('hidden');
+        }
+      }
+
+      function loadNextFlashcard() {
+        const pool = getFilteredSentences();
+        fcCurrent = pickWeightedSentence(pool, fcCurrent ? fcCurrent.id : null);
+        renderFlashcard();
+        if (fcCurrent && activeTab === 'flashcards' && direction === 'es-en' && document.getElementById('fc-auto-audio').checked) {
+          speakText(fcCurrent.es, 'es', fcRate);
+        }
+      }
+
+      function handleFlashcardGrade(temp) {
+        if (!fcCurrent) return;
+        setSentenceTemp(fcCurrent.id, Number(temp));
+        fcReviewedCount++;
+        document.getElementById('fc-reviewed-count').textContent = fcReviewedCount;
+        renderFilterBarUI();
+        loadNextFlashcard();
+      }
+
+      function handlePeekVerb() {
+        if (!fcCurrent || fcFlipped || direction !== 'en-es') return;
+        const box = document.getElementById('fc-verb-hint-box');
+        const text = document.getElementById('fc-verb-hint-text');
+        text.textContent = `Key verb${fcCurrent.verbs.includes(',') ? 's' : ''}: ${fcCurrent.verbs}`;
+        box.classList.remove('hidden');
+      }
+
+      /* ---------------------------------------------------------------
+         8. TAB 2: AUDIO WALK
+      --------------------------------------------------------------- */
+      async function requestWalkWakeLock() {
+        if (!('wakeLock' in navigator)) return;
+        try {
+          walkWakeLock = await navigator.wakeLock.request('screen');
+          document.getElementById('walk-wakelock-badge').classList.remove('hidden');
+          walkWakeLock.addEventListener('release', () => {
+            document.getElementById('walk-wakelock-badge').classList.add('hidden');
+          });
+        } catch (e) {}
+      }
+
+      function releaseWalkWakeLock() {
+        if (walkWakeLock) {
+          try { walkWakeLock.release(); } catch (e) {}
+          walkWakeLock = null;
+        }
+        document.getElementById('walk-wakelock-badge').classList.add('hidden');
+      }
+
+      function walkSleep(ms, runId) {
+        return new Promise(resolve => {
+          walkTimer = setTimeout(() => {
+            walkTimer = null;
+            resolve(runId === walkRunId && walkPlaying);
+          }, ms);
+        });
+      }
+
+      function walkSpeak(text, lang, rate, runId) {
+        return new Promise(resolve => {
+          if (runId !== walkRunId || !walkPlaying || !('speechSynthesis' in window)) {
+            resolve(false);
+            return;
+          }
+          try {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            const v = findVoice(lang);
+            if (v) {
+              u.voice = v;
+              u.lang = v.lang;
+            } else {
+              u.lang = lang === 'es' ? 'es-ES' : 'en-US';
+            }
+            u.rate = rate;
+            let settled = false;
+            const done = ok => {
+              if (settled) return;
+              settled = true;
+              resolve(ok && runId === walkRunId && walkPlaying);
+            };
+            u.onend = () => done(true);
+            u.onerror = () => done(true);
+            window.speechSynthesis.speak(u);
+          } catch (e) {
+            resolve(false);
+          }
+        });
+      }
+
+      function ensureWalkItemAt(idx) {
+        const pool = getFilteredSentences();
+        if (!pool.length) return null;
+        while (walkHistory.length <= idx) {
+          const lastId = walkHistory.length ? walkHistory[walkHistory.length - 1].id : null;
+          const picked = pickWeightedSentence(pool, lastId);
+          if (!picked) return null;
+          walkHistory.push(picked);
+        }
+        return walkHistory[idx];
+      }
+
+      function syncWalkSettingsUI() {
+        document.getElementById('walk-pause-slider').value = walkPauseSec;
+        document.getElementById('walk-pause-value').textContent = `${walkPauseSec}s`;
+        document.getElementById('walk-flow-hint').textContent =
+          direction === 'en-es'
+            ? 'English → Pause → Spanish → Repeat'
+            : 'Spanish → Pause → English → Repeat Spanish';
+
+        document.querySelectorAll('.walk-rate-btn').forEach(btn => {
+          const isActive = Math.abs(Number(btn.dataset.walkRate) - walkRate) < 0.02;
+          btn.className = isActive
+            ? 'walk-rate-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all bg-white text-indigo-700 shadow-xs'
+            : 'walk-rate-btn px-3 py-1 rounded-lg text-xs font-semibold transition-all text-stone-600 hover:text-stone-900';
+        });
+      }
+
+      function renderWalkUI(options = {}) {
+        const emptyEl = document.getElementById('walk-empty');
+        const playerEl = document.getElementById('walk-player');
+        const item = ensureWalkItemAt(Math.max(0, walkIndex));
+
+        if (!item) {
+          emptyEl.classList.remove('hidden');
+          playerEl.classList.add('hidden');
+          return;
+        }
+        emptyEl.classList.add('hidden');
+        playerEl.classList.remove('hidden');
+
+        const counterText = `Sentence #${walkIndex + 1}`;
+        document.getElementById('walk-counter').textContent = counterText;
+        document.getElementById('walk-meta-label').textContent =
+          `${direction === 'en-es' ? 'EN → ES' : 'ES → EN'} · ${LEVEL_META[item.level].label} · ${TOPICS[item.topic]}`;
+        document.getElementById('walk-stage-badge').textContent = walkStageText;
+        document.getElementById('walk-progress-bar').style.width = `${options.stageProgress != null ? options.stageProgress : (walkPlaying ? 25 : 0)}%`;
+
+        const promptEl = document.getElementById('walk-prompt-display');
+        const answerEl = document.getElementById('walk-answer-display');
+
+        if (direction === 'en-es') {
+          promptEl.innerHTML = renderWalkEnglishWithHints(item.en);
+        } else {
+          promptEl.textContent = item.es;
+        }
+
+        if (!walkPlaying && !walkPaused && walkIndex === 0 && walkStageText === 'Ready') {
+          answerEl.textContent = 'Tap Start to begin';
+        } else if (options.showAnswer) {
+          answerEl.textContent = direction === 'en-es' ? item.es : stripInlineHints(item.en);
+        } else {
+          answerEl.innerHTML = '&nbsp;';
+        }
+
+        const playBtn = document.getElementById('walk-play-btn');
+        const playLabel = document.getElementById('walk-play-label');
+        const playIcon = document.getElementById('walk-play-icon');
+        if (walkPlaying) {
+          playBtn.className = 'w-full py-4 px-6 rounded-2xl bg-amber-500 hover:bg-amber-400 active:scale-[0.99] text-stone-950 font-bold text-base sm:text-lg shadow-lg transition-all flex items-center justify-center gap-2.5';
+          playLabel.textContent = 'Pause';
+          playIcon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+        } else {
+          playBtn.className = 'w-full py-4 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-500 active:scale-[0.99] text-white font-bold text-base sm:text-lg shadow-lg shadow-indigo-950/50 transition-all flex items-center justify-center gap-2.5';
+          playLabel.textContent = walkPaused ? 'Resume Audio Walk' : 'Start Audio Walk';
+          playIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+        }
+
+        document.getElementById('walk-pocket-counter').textContent = counterText;
+        document.getElementById('walk-pocket-stage').textContent = walkStageText;
+        document.getElementById('walk-pocket-toggle-label').textContent = walkPlaying ? 'Pause' : 'Resume';
+        document.getElementById('walk-pocket-icon').innerHTML = walkPlaying
+          ? '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>'
+          : '<path d="M8 5v14l11-7z"/>';
+      }
+
+      async function runWalkLoop(runId) {
+        while (runId === walkRunId && walkPlaying) {
+          const item = ensureWalkItemAt(walkIndex);
+          if (!item) {
+            pauseWalk();
+            return;
+          }
+
+          const cleanEn = stripInlineHints(item.en);
+
+          // 1. Prompt
+          walkStageText = 'Prompt';
+          renderWalkUI({ showAnswer: false, stageProgress: 15 });
+          if (direction === 'en-es') {
+            if (!(await walkSpeak(cleanEn, 'en', 0.96, runId))) return;
+          } else {
+            if (!(await walkSpeak(item.es, 'es', walkRate, runId))) return;
+          }
+
+          // 2. Think-time pause
+          for (let sec = walkPauseSec; sec >= 1; sec--) {
+            walkStageText = `Your turn · ${sec}s`;
+            const pct = 20 + Math.round(((walkPauseSec - sec + 1) / walkPauseSec) * 40);
+            renderWalkUI({ showAnswer: false, stageProgress: pct });
+            if (!(await walkSleep(1000, runId))) return;
+          }
+
+          // 3. Answer
+          walkStageText = 'Answer';
+          renderWalkUI({ showAnswer: true, stageProgress: 75 });
+          if (direction === 'en-es') {
+            if (!(await walkSpeak(item.es, 'es', walkRate, runId))) return;
+          } else {
+            if (!(await walkSpeak(cleanEn, 'en', 0.96, runId))) return;
+          }
+          if (!(await walkSleep(750, runId))) return;
+
+          // 4. Repeat Spanish for reinforcement
+          walkStageText = 'Repeat Spanish';
+          renderWalkUI({ showAnswer: true, stageProgress: 95 });
+          if (!(await walkSpeak(item.es, 'es', walkRate, runId))) return;
+
+          renderWalkUI({ showAnswer: true, stageProgress: 100 });
+          if (!(await walkSleep(1400, runId))) return;
+          walkIndex++;
+        }
+      }
+
+      function startWalk() {
+        if (!('speechSynthesis' in window)) {
+          showToast('Speech synthesis is not supported in this browser.', 'error');
+          return;
+        }
+        walkRunId++;
+        const runId = walkRunId;
+        clearTimeout(walkTimer);
+        walkTimer = null;
+        walkPlaying = true;
+        walkPaused = false;
+        requestWalkWakeLock();
+        renderWalkUI();
+        runWalkLoop(runId);
+      }
+
+      function pauseWalk() {
+        walkRunId++;
+        clearTimeout(walkTimer);
+        walkTimer = null;
+        walkPlaying = false;
+        walkPaused = true;
+        walkStageText = 'Paused';
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        releaseWalkWakeLock();
+        renderWalkUI();
+      }
+
+      function resetWalkSession(stopAudio = true) {
+        if (stopAudio) {
+          walkRunId++;
+          clearTimeout(walkTimer);
+          walkTimer = null;
+          walkPlaying = false;
+          walkPaused = false;
+          if ('speechSynthesis' in window) {
+            try { window.speechSynthesis.cancel(); } catch (e) {}
+          }
+          releaseWalkWakeLock();
+          document.getElementById('walk-pocket-overlay').classList.add('hidden');
+        }
+        walkHistory = [];
+        walkIndex = 0;
+        walkStageText = 'Ready';
+        renderWalkUI();
+      }
+
+      function jumpWalkItem(delta) {
+        const wasPlaying = walkPlaying;
+        walkIndex = Math.max(0, walkIndex + delta);
+        ensureWalkItemAt(walkIndex);
+        if (wasPlaying) {
+          startWalk();
+        } else {
+          walkRunId++;
+          clearTimeout(walkTimer);
+          if ('speechSynthesis' in window) {
+            try { window.speechSynthesis.cancel(); } catch (e) {}
+          }
+          walkStageText = walkPaused ? 'Paused' : 'Ready';
+          renderWalkUI();
+        }
+      }
+
+      /* ---------------------------------------------------------------
+         9. EVENT BINDING & INITIALIZATION
+      --------------------------------------------------------------- */
+      function bindEvents() {
+        // Tabs
+        document.querySelectorAll('.nav-tab-btn, .mobile-tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        // Global filters
+        document.querySelectorAll('.level-filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            filterLevel = btn.dataset.level;
+            onFiltersChanged();
+          });
+        });
+
+        document.querySelectorAll('.dir-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            direction = btn.dataset.direction;
+            onFiltersChanged();
+          });
+        });
+
+        document.querySelectorAll('.temp-filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            filterTemp = btn.dataset.temp;
+            onFiltersChanged();
+          });
+        });
+
+        document.getElementById('global-topic-select').addEventListener('change', e => {
+          filterTopic = e.target.value;
+          onFiltersChanged();
+        });
+
+        document.getElementById('global-tense-select').addEventListener('change', e => {
+          filterTense = e.target.value;
+          onFiltersChanged();
+        });
+
+        document.getElementById('global-vosotros-toggle').addEventListener('change', e => {
+          includeVosotros = e.target.checked;
+          onFiltersChanged();
+        });
+
+        document.querySelectorAll('.reset-filters-btn').forEach(btn => {
+          btn.addEventListener('click', resetFilters);
+        });
+
+        // Flashcard controls
+        document.getElementById('fc-card-inner').addEventListener('click', e => {
+          if (e.target.closest('button')) return;
+          setFlashcardFlipped(!fcFlipped, true);
+        });
+        document.getElementById('fc-flip-btn').addEventListener('click', () => setFlashcardFlipped(true, true));
+        document.getElementById('fc-skip-btn').addEventListener('click', loadNextFlashcard);
+        document.getElementById('fc-peek-verb-btn').addEventListener('click', e => {
+          e.stopPropagation();
+          handlePeekVerb();
+        });
+        document.getElementById('fc-front-audio-btn').addEventListener('click', e => {
+          e.stopPropagation();
+          if (fcCurrent) speakText(fcCurrent.es, 'es', fcRate);
+        });
+        document.getElementById('fc-back-audio-btn').addEventListener('click', e => {
+          e.stopPropagation();
+          if (fcCurrent) speakText(fcCurrent.es, 'es', fcRate);
+        });
+        document.getElementById('fc-back-slow-btn').addEventListener('click', e => {
+          e.stopPropagation();
+          if (fcCurrent) speakText(fcCurrent.es, 'es', 0.74);
+        });
+
+        document.querySelectorAll('.fc-grade-btn').forEach(btn => {
+          btn.addEventListener('click', () => handleFlashcardGrade(btn.dataset.rateTemp));
+        });
+
+        document.getElementById('fc-auto-audio').addEventListener('change', saveSettings);
+        document.querySelectorAll('.fc-rate-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            fcRate = Number(btn.dataset.fcRate);
+            syncFlashcardRateUI();
+            saveSettings();
+          });
+        });
+
+        document.getElementById('fc-reset-progress-btn').addEventListener('click', () => {
+          progressMap = {};
+          saveProgress();
+          showToast('Sentence ratings reset.', 'info');
+          renderFilterBarUI();
+          if (fcCurrent) renderFlashcard();
+        });
+
+        // Keyboard shortcuts for Flashcards
+        document.addEventListener('keydown', e => {
+          if (activeTab !== 'flashcards' || !fcCurrent) return;
+          const tag = document.activeElement ? document.activeElement.tagName : '';
+          if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+          if (e.code === 'Space') {
+            e.preventDefault();
+            setFlashcardFlipped(!fcFlipped, true);
+          } else if (e.key.toLowerCase() === 'r') {
+            e.preventDefault();
+            speakText(fcCurrent.es, 'es', fcRate);
+          } else if (e.key.toLowerCase() === 'h' && !fcFlipped) {
+            e.preventDefault();
+            handlePeekVerb();
+          } else if (fcFlipped && ['1', '2', '3'].includes(e.key)) {
+            e.preventDefault();
+            const map = { '1': 3, '2': 2, '3': 1 };
+            handleFlashcardGrade(map[e.key]);
+          }
+        });
+
+        // Audio Walk controls
+        document.getElementById('walk-play-btn').addEventListener('click', () => {
+          if (walkPlaying) pauseWalk();
+          else startWalk();
+        });
+        document.getElementById('walk-prev-btn').addEventListener('click', () => jumpWalkItem(-1));
+        document.getElementById('walk-repeat-btn').addEventListener('click', () => jumpWalkItem(0));
+        document.getElementById('walk-next-btn').addEventListener('click', () => jumpWalkItem(1));
+        document.getElementById('walk-stop-btn').addEventListener('click', () => resetWalkSession(true));
+        document.getElementById('walk-dim-btn').addEventListener('click', () => {
+          document.getElementById('walk-pocket-overlay').classList.remove('hidden');
+          renderWalkUI();
+        });
+        document.getElementById('walk-pocket-toggle-btn').addEventListener('click', () => {
+          if (walkPlaying) pauseWalk();
+          else startWalk();
+        });
+        document.getElementById('walk-pocket-exit-btn').addEventListener('click', () => {
+          document.getElementById('walk-pocket-overlay').classList.add('hidden');
+        });
+
+        document.getElementById('walk-pause-slider').addEventListener('input', e => {
+          walkPauseSec = Number(e.target.value);
+          syncWalkSettingsUI();
+          saveSettings();
+        });
+
+        document.querySelectorAll('.walk-rate-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            walkRate = Number(btn.dataset.walkRate);
+            syncWalkSettingsUI();
+            saveSettings();
+          });
+        });
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible' && walkPlaying && activeTab === 'walk') {
+            requestWalkWakeLock();
+          }
+        });
+      }
+
+      // Initialize
+      loadState();
+      populateDropdowns();
+      bindEvents();
+      renderFilterBarUI();
+      syncFlashcardRateUI();
+      syncWalkSettingsUI();
+      loadNextFlashcard();
+      resetWalkSession(false);
+      switchTab('flashcards');
+    })();
+  </script>
+</body>
+</html>
