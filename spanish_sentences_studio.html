@@ -172,6 +172,10 @@
 
         <div class="flex items-center gap-3 text-xs">
           <div class="flex items-center gap-1.5">
+            <span class="text-stone-400 font-semibold uppercase">Deck</span>
+            <span id="fc-deck-progress" class="font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-lg border border-emerald-200/70">0 / 0</span>
+          </div>
+          <div class="flex items-center gap-1.5">
             <span class="text-stone-400 font-semibold uppercase">Reviewed</span>
             <span id="fc-reviewed-count" class="font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-lg border border-indigo-200/70">0</span>
           </div>
@@ -454,6 +458,8 @@
       };
 
       const TOPICS = {
+        weather: 'Weather & Seasons',
+        time: 'Telling Time',
         home: 'Home & Daily Life',
         food: 'Food & Drinks',
         school: 'School & Work',
@@ -477,7 +483,7 @@
             cleanly in English during Audio Walk.
       --------------------------------------------------------------- */
       const SENTENCES_DATA = [
-        // ==================== SHORT (36) ====================
+        // ==================== SHORT (100) ====================
         // Home & Daily Life
         { id: 's01', tense: 'present', level: 'short', topic: 'home', en: 'I open the window.', es: 'Yo abro la ventana.', verbs: 'abrir' },
         { id: 's02', tense: 'present', level: 'short', topic: 'home', en: 'The lamp is on the table.', es: 'La lámpara está encima de la mesa.', verbs: 'estar' },
@@ -529,8 +535,74 @@
         { id: 's36', tense: 'present', level: 'short', topic: 'questions', en: 'Where do you live?', es: '¿Dónde vives tú?', verbs: 'vivir' },
         { id: 's37', tense: 'present', level: 'short', topic: 'questions', en: 'What do you want to eat?', es: '¿Qué quieres comer?', verbs: 'querer' },
         { id: 's38', tense: 'present', level: 'short', topic: 'questions', en: 'Why are you nervous?', es: '¿Por qué estás nervioso?', verbs: 'estar' },
-        { id: 's39', tense: 'present', level: 'short', topic: 'questions', en: 'How are you today {today (hoy)}?', es: '¿Cómo estás hoy?', verbs: 'estar' },
+        { id: 's39', tense: 'present', level: 'short', topic: 'questions', en: 'How are you today?', es: '¿Cómo estás hoy?', verbs: 'estar' },
         { id: 's40', tense: 'present', level: 'short', topic: 'questions', en: 'When do you all study?', es: '¿Cuándo estudiáis vosotros?', verbs: 'estudiar', isVosotros: true },
+
+        // Weather & Seasons (20)
+        { id: 's41', tense: 'present', level: 'short', topic: 'weather', en: 'It is cold today.', es: 'Hace frío hoy.', verbs: 'hacer', note: 'Spanish uses hacer for weather expressions.' },
+        { id: 's42', tense: 'present', level: 'short', topic: 'weather', en: 'It is hot in the summer.', es: 'Hace calor en el verano.', verbs: 'hacer' },
+        { id: 's43', tense: 'present', level: 'short', topic: 'weather', en: 'It is sunny today.', es: 'Hace sol hoy.', verbs: 'hacer' },
+        { id: 's44', tense: 'present', level: 'short', topic: 'weather', en: 'It is windy in the fall.', es: 'Hace viento en el otoño.', verbs: 'hacer' },
+        { id: 's45', tense: 'present', level: 'short', topic: 'weather', en: 'It is cool in the spring.', es: 'Hace fresco en la primavera.', verbs: 'hacer' },
+        { id: 's46', tense: 'present', level: 'short', topic: 'weather', en: 'What is the weather like today?', es: '¿Qué tiempo hace hoy?', verbs: 'hacer' },
+        { id: 's47', tense: 'present', level: 'short', topic: 'weather', en: 'It is very cold in the winter.', es: 'Hace mucho frío en el invierno.', verbs: 'hacer' },
+        { id: 's48', tense: 'present', level: 'short', topic: 'weather', en: 'The sky is blue today.', es: 'El cielo está azul hoy.', verbs: 'estar' },
+        { id: 's49', tense: 'present', level: 'short', topic: 'weather', en: 'The clouds are gray.', es: 'Las nubes son grises.', verbs: 'ser' },
+        { id: 's50', tense: 'present', level: 'short', topic: 'weather', en: 'We look at the rainbow.', es: 'Nosotros miramos el arco iris.', verbs: 'mirar' },
+        { id: 's51', tense: 'present', level: 'short', topic: 'weather', en: 'I hear the thunder.', es: 'Yo escucho el trueno.', verbs: 'escuchar' },
+        { id: 's52', tense: 'present', level: 'short', topic: 'weather', en: 'The storm begins now.', es: 'La tormenta comienza ahora.', verbs: 'comenzar' },
+        { id: 's53', tense: 'present', level: 'short', topic: 'weather', en: 'The rain ends at noon.', es: 'La lluvia termina al mediodía.', verbs: 'terminar' },
+        { id: 's54', tense: 'present', level: 'short', topic: 'weather', en: 'The dog runs in the snow.', es: 'El perro corre en la nieve.', verbs: 'correr' },
+        { id: 's55', tense: 'present', level: 'short', topic: 'weather', en: 'I want shade in the summer.', es: 'Yo quiero sombra en el verano.', verbs: 'querer' },
+        { id: 's56', tense: 'present', level: 'short', topic: 'weather', en: 'The climate is very good here.', es: 'El clima es muy bueno aquí.', verbs: 'ser' },
+        { id: 's57', tense: 'present', level: 'short', topic: 'weather', en: 'We have frost in the morning.', es: 'Nosotros tenemos helada por la mañana.', verbs: 'tener' },
+        { id: 's58', tense: 'present', level: 'short', topic: 'weather', en: 'You wear a coat in the snow.', es: 'Tú llevas un abrigo en la nieve.', verbs: 'llevar' },
+        { id: 's59', tense: 'present', level: 'short', topic: 'weather', en: 'You all look at the lightning.', es: 'Vosotros miráis el relámpago.', verbs: 'mirar', isVosotros: true },
+        { id: 's60', tense: 'present', level: 'short', topic: 'weather', en: 'The water has ice.', es: 'El agua tiene hielo.', verbs: 'tener' },
+
+        // Telling Time (20)
+        { id: 's61', tense: 'present', level: 'short', topic: 'time', en: 'What time {time (hora)} is it?', es: '¿Qué hora es?', verbs: 'ser' },
+        { id: 's62', tense: 'present', level: 'short', topic: 'time', en: 'It is one o’clock.', es: 'Es la una.', verbs: 'ser', note: 'Use "Es la una" (singular) for one o’clock.' },
+        { id: 's63', tense: 'present', level: 'short', topic: 'time', en: 'It is two o’clock.', es: 'Son las dos.', verbs: 'ser' },
+        { id: 's64', tense: 'present', level: 'short', topic: 'time', en: 'It is three fifteen.', es: 'Son las tres y cuarto.', verbs: 'ser' },
+        { id: 's65', tense: 'present', level: 'short', topic: 'time', en: 'It is four thirty.', es: 'Son las cuatro y media.', verbs: 'ser' },
+        { id: 's66', tense: 'present', level: 'short', topic: 'time', en: 'It is five ten in the afternoon.', es: 'Son las cinco y diez de la tarde.', verbs: 'ser' },
+        { id: 's67', tense: 'present', level: 'short', topic: 'time', en: 'It is six twenty in the morning.', es: 'Son las seis y veinte de la mañana.', verbs: 'ser' },
+        { id: 's68', tense: 'present', level: 'short', topic: 'time', en: 'It is quarter to seven.', es: 'Son las siete menos cuarto.', verbs: 'ser' },
+        { id: 's69', tense: 'present', level: 'short', topic: 'time', en: 'It is ten to eight.', es: 'Son las ocho menos diez.', verbs: 'ser' },
+        { id: 's70', tense: 'present', level: 'short', topic: 'time', en: 'It is nine twenty-five.', es: 'Son las nueve y veinticinco.', verbs: 'ser' },
+        { id: 's71', tense: 'present', level: 'short', topic: 'time', en: 'It is ten oh-five at night.', es: 'Son las diez y cinco de la noche.', verbs: 'ser' },
+        { id: 's72', tense: 'present', level: 'short', topic: 'time', en: 'It is eleven thirty.', es: 'Son las once y media.', verbs: 'ser' },
+        { id: 's73', tense: 'present', level: 'short', topic: 'time', en: 'It is five to twelve.', es: 'Son las doce menos cinco.', verbs: 'ser' },
+        { id: 's74', tense: 'present', level: 'short', topic: 'time', en: 'It is noon right now.', es: 'Es el mediodía ahora mismo.', verbs: 'ser' },
+        { id: 's75', tense: 'present', level: 'short', topic: 'time', en: 'It is midnight now.', es: 'Es la medianoche ahora.', verbs: 'ser' },
+        { id: 's76', tense: 'present', level: 'short', topic: 'time', en: 'The class begins at eight o’clock.', es: 'La clase comienza a las ocho.', verbs: 'comenzar' },
+        { id: 's77', tense: 'present', level: 'short', topic: 'time', en: 'The lesson ends at ten thirty.', es: 'La lección termina a las diez y media.', verbs: 'terminar' },
+        { id: 's78', tense: 'present', level: 'short', topic: 'time', en: 'I study Spanish all the time.', es: 'Yo estudio español todo el tiempo.', verbs: 'estudiar' },
+        { id: 's79', tense: 'present', level: 'short', topic: 'time', en: 'We never eat at midnight.', es: 'Nosotros nunca comemos a la medianoche.', verbs: 'comer' },
+        { id: 's80', tense: 'present', level: 'short', topic: 'time', en: 'I work right now.', es: 'Yo trabajo ahora mismo.', verbs: 'trabajar' },
+
+        // More Everyday Short Sentences (20)
+        { id: 's81', tense: 'present', level: 'short', topic: 'school', en: 'I do the assignment now.', es: 'Yo hago la tarea ahora.', verbs: 'hacer', note: 'Irregular yo form: hago.' },
+        { id: 's82', tense: 'present', level: 'short', topic: 'food', en: 'You make coffee in the morning.', es: 'Tú haces café por la mañana.', verbs: 'hacer' },
+        { id: 's83', tense: 'present', level: 'short', topic: 'food', en: 'We make sandwiches for the family.', es: 'Nosotros hacemos sándwiches para la familia.', verbs: 'hacer' },
+        { id: 's84', tense: 'present', level: 'short', topic: 'school', en: 'You all do the lesson.', es: 'Vosotros hacéis la lección.', verbs: 'hacer', isVosotros: true },
+        { id: 's85', tense: 'present', level: 'short', topic: 'home', en: 'She closes {closes (cierra)} the door.', es: 'Ella cierra la puerta.', verbs: 'cerrar' },
+        { id: 's86', tense: 'present', level: 'short', topic: 'home', en: 'The mirror is in the bathroom.', es: 'El espejo está en el baño.', verbs: 'estar' },
+        { id: 's87', tense: 'present', level: 'short', topic: 'home', en: 'We sit {sit (nos sentamos)} on the sofa.', es: 'Nosotros nos sentamos en el sofá.', verbs: 'sentarse' },
+        { id: 's88', tense: 'present', level: 'short', topic: 'food', en: 'I drink a glass of water.', es: 'Yo tomo un vaso de agua.', verbs: 'tomar' },
+        { id: 's89', tense: 'present', level: 'short', topic: 'food', en: 'He eats bread with cheese.', es: 'Él come pan con queso.', verbs: 'comer' },
+        { id: 's90', tense: 'present', level: 'short', topic: 'food', en: 'I pay at the restaurant.', es: 'Yo pago en el restaurante.', verbs: 'pagar' },
+        { id: 's91', tense: 'present', level: 'short', topic: 'school', en: 'I use a yellow pencil.', es: 'Yo uso un lápiz amarillo.', verbs: 'usar' },
+        { id: 's92', tense: 'present', level: 'short', topic: 'school', en: 'She reads the dictionary many times.', es: 'Ella lee el diccionario muchas veces.', verbs: 'leer' },
+        { id: 's93', tense: 'present', level: 'short', topic: 'school', en: 'We answer the teacher.', es: 'Nosotros respondemos al maestro.', verbs: 'responder' },
+        { id: 's94', tense: 'present', level: 'short', topic: 'family', en: 'My brother is tall and strong.', es: 'Mi hermano es alto y fuerte.', verbs: 'ser' },
+        { id: 's95', tense: 'present', level: 'short', topic: 'family', en: 'I receive a letter today.', es: 'Yo recibo una carta hoy.', verbs: 'recibir' },
+        { id: 's96', tense: 'present', level: 'short', topic: 'moods', en: 'I am fine today.', es: 'Yo estoy bien hoy.', verbs: 'estar' },
+        { id: 's97', tense: 'present', level: 'short', topic: 'moods', en: 'She is a little sad.', es: 'Ella está un poco triste.', verbs: 'estar' },
+        { id: 's98', tense: 'present', level: 'short', topic: 'places', en: 'He walks to the library.', es: 'Él camina a la biblioteca.', verbs: 'caminar' },
+        { id: 's99', tense: 'present', level: 'short', topic: 'places', en: 'I wear blue jeans and boots.', es: 'Yo llevo vaqueros y botas.', verbs: 'llevar' },
+        { id: 's100', tense: 'present', level: 'short', topic: 'questions', en: 'What are you doing right now?', es: '¿Qué haces ahora mismo?', verbs: 'hacer' },
 
         // ==================== MEDIUM (45) ====================
         // Home & Daily Life
@@ -661,6 +733,7 @@
       let fcFlipped = false;
       let fcReviewedCount = 0;
       let fcRate = 0.92;
+      let fcSeenIds = new Set();
 
       // Audio Walk state
       let walkPauseSec = 5;
@@ -670,6 +743,7 @@
       let walkRunId = 0;
       let walkTimer = null;
       let walkHistory = [];
+      let walkSeenIds = new Set();
       let walkIndex = 0;
       let walkStageText = 'Ready';
       let walkWakeLock = null;
@@ -818,22 +892,36 @@
         });
       }
 
-      function pickWeightedSentence(pool, lastId) {
+      function drawRandomNoRepeat(pool, seenSet, lastId, notifyOnReset = false) {
         if (!pool.length) return null;
-        if (pool.length === 1) return pool[0];
-        const candidates = pool.filter(s => s.id !== lastId);
-        const list = candidates.length ? candidates : pool;
-        const weights = list.map(s => {
-          const temp = getSentenceProgress(s.id).temp;
-          return temp === 3 ? 3 : temp === 2 ? 2 : 1;
-        });
-        const total = weights.reduce((a, b) => a + b, 0);
-        let r = Math.random() * total;
-        for (let i = 0; i < list.length; i++) {
-          r -= weights[i];
-          if (r <= 0) return list[i];
+        if (pool.length === 1) {
+          seenSet.add(pool[0].id);
+          return pool[0];
         }
-        return list[list.length - 1];
+        let unseen = pool.filter(s => !seenSet.has(s.id));
+        if (!unseen.length) {
+          seenSet.clear();
+          if (notifyOnReset) {
+            showToast(`All ${pool.length} sentences seen! Starting a fresh random pass.`, 'success');
+          }
+          unseen = pool.filter(s => s.id !== lastId);
+          if (!unseen.length) unseen = pool;
+        }
+        const picked = unseen[Math.floor(Math.random() * unseen.length)];
+        seenSet.add(picked.id);
+        return picked;
+      }
+
+      function updateDeckProgressUI() {
+        const pool = getFilteredSentences();
+        const el = document.getElementById('fc-deck-progress');
+        if (!el) return;
+        if (!pool.length) {
+          el.textContent = '0 / 0';
+          return;
+        }
+        const seenInPool = pool.filter(s => fcSeenIds.has(s.id)).length;
+        el.textContent = `${seenInPool} / ${pool.length}`;
       }
 
       /* ---------------------------------------------------------------
@@ -924,6 +1012,7 @@
 
       function onFiltersChanged() {
         saveSettings();
+        fcSeenIds.clear();
         renderFilterBarUI();
         syncWalkSettingsUI();
         loadNextFlashcard();
@@ -1058,7 +1147,8 @@
 
       function loadNextFlashcard() {
         const pool = getFilteredSentences();
-        fcCurrent = pickWeightedSentence(pool, fcCurrent ? fcCurrent.id : null);
+        fcCurrent = drawRandomNoRepeat(pool, fcSeenIds, fcCurrent ? fcCurrent.id : null, true);
+        updateDeckProgressUI();
         renderFlashcard();
         if (fcCurrent && activeTab === 'flashcards' && direction === 'es-en' && document.getElementById('fc-auto-audio').checked) {
           speakText(fcCurrent.es, 'es', fcRate);
@@ -1150,7 +1240,7 @@
         if (!pool.length) return null;
         while (walkHistory.length <= idx) {
           const lastId = walkHistory.length ? walkHistory[walkHistory.length - 1].id : null;
-          const picked = pickWeightedSentence(pool, lastId);
+          const picked = drawRandomNoRepeat(pool, walkSeenIds, lastId, false);
           if (!picked) return null;
           walkHistory.push(picked);
         }
@@ -1323,6 +1413,7 @@
           document.getElementById('walk-pocket-overlay').classList.add('hidden');
         }
         walkHistory = [];
+        walkSeenIds.clear();
         walkIndex = 0;
         walkStageText = 'Ready';
         renderWalkUI();

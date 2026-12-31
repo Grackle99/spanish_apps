@@ -1,12 +1,610 @@
 [
   {
+    "id": "w_mybmt8xq_ea4u9",
+    "article": "",
+    "word": "to",
+    "english": "your",
+    "lesson": "La sala de clase",
+    "gender": "none",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798725653630
+  },
+  {
+    "id": "w_mybm5tx0_83tsa0",
+    "article": "el",
+    "word": "desayuno",
+    "english": "breakfast",
+    "lesson": "La comida y las bebidas",
+    "gender": "m",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798724561075
+  },
+  {
+    "id": "w_mybm5tx0_ip94h1",
+    "article": "el",
+    "word": "almuerzo",
+    "english": "lunch",
+    "lesson": "La comida y las bebidas",
+    "gender": "m",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798724561076
+  },
+  {
+    "id": "w_mybm5tx0_mfxe82",
+    "article": "la",
+    "word": "comida",
+    "english": "food",
+    "lesson": "La comida y las bebidas",
+    "gender": "f",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798724561077
+  },
+  {
+    "id": "w_mybm5tx0_7ob8o3",
+    "article": "la",
+    "word": "cena",
+    "english": "dinner",
+    "lesson": "La comida y las bebidas",
+    "gender": "f",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798724561078
+  },
+  {
+    "id": "w_mybltw81_bleyc",
+    "article": "",
+    "word": "nuestros",
+    "english": "our",
+    "lesson": "Palabras cotidianas",
+    "gender": "none",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798724004193
+  },
+  {
+    "id": "w_myblbe4z_9wfxf0",
+    "article": "la",
+    "word": "una",
+    "english": "one o'clock",
+    "lesson": "Expressions de la hora",
+    "gender": "f",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140947
+  },
+  {
+    "id": "w_myblbe50_i0sxk1",
+    "article": "las",
+    "word": "dos",
+    "english": "two o'clock",
+    "lesson": "Expressions de la hora",
+    "gender": "f",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140948
+  },
+  {
+    "id": "w_myblbe50_8anf12",
+    "article": "las",
+    "word": "tres",
+    "english": "three o'clock",
+    "lesson": "Expressions de la hora",
+    "gender": "f",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140949
+  },
+  {
+    "id": "w_myblbe50_tep7j3",
+    "article": "las",
+    "word": "cuatro",
+    "english": "four o'clock",
+    "lesson": "Expressions de la hora",
+    "gender": "f",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140950
+  },
+  {
+    "id": "w_myblbe50_zg5pp4",
+    "article": "las",
+    "word": "cinco",
+    "english": "five o'clock",
+    "lesson": "Expressions de la hora",
+    "gender": "f",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140951
+  },
+  {
+    "id": "w_myblbe50_5g1t35",
+    "article": "las",
+    "word": "seis",
+    "english": "six o'clock",
+    "lesson": "Expressions de la hora",
+    "gender": "f",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140952
+  },
+  {
+    "id": "w_myblbe50_q3uvm6",
+    "article": "las",
+    "word": "siete",
+    "english": "seven o'clock",
+    "lesson": "Expressions de la hora",
+    "gender": "f",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140953
+  },
+  {
+    "id": "w_myblbe50_wvbqh7",
+    "article": "las",
+    "word": "ocho",
+    "english": "eight o'clock",
+    "lesson": "Expressions de la hora",
+    "gender": "f",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140954
+  },
+  {
+    "id": "w_myblbe50_0owte8",
+    "article": "las",
+    "word": "nueve",
+    "english": "nine o'clock",
+    "lesson": "Expressions de la hora",
+    "gender": "f",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140955
+  },
+  {
+    "id": "w_myblbe50_2p7o59",
+    "article": "las",
+    "word": "diez",
+    "english": "ten o'clock",
+    "lesson": "Expressions de la hora",
+    "gender": "f",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140956
+  },
+  {
+    "id": "w_myblbe50_0i2lg10",
+    "article": "las",
+    "word": "once",
+    "english": "eleven o'clock",
+    "lesson": "Expressions de la hora",
+    "gender": "f",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140957
+  },
+  {
+    "id": "w_myblbe50_nlrx611",
+    "article": "las",
+    "word": "doce",
+    "english": "twelve o'clock",
+    "lesson": "Expressions de la hora",
+    "gender": "f",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140958
+  },
+  {
+    "id": "w_myblbe50_cnnzx12",
+    "article": "el",
+    "word": "mediodía",
+    "english": "noon",
+    "lesson": "Expressions de la hora",
+    "gender": "m",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140959
+  },
+  {
+    "id": "w_myblbe50_yy8yq13",
+    "article": "la",
+    "word": "medianoche",
+    "english": "midnight",
+    "lesson": "Expressions de la hora",
+    "gender": "f",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140960
+  },
+  {
+    "id": "w_myblbe50_7xf0i14",
+    "article": "",
+    "word": "de la mañana",
+    "english": "in the morning",
+    "lesson": "Expressions de la hora",
+    "gender": "none",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140961
+  },
+  {
+    "id": "w_myblbe50_mzkos15",
+    "article": "",
+    "word": "de la tarde",
+    "english": "in the afternoon",
+    "lesson": "Expressions de la hora",
+    "gender": "none",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140962
+  },
+  {
+    "id": "w_myblbe50_zxa0d16",
+    "article": "",
+    "word": "de la noche",
+    "english": "in the evening/night",
+    "lesson": "Expressions de la hora",
+    "gender": "none",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140963
+  },
+  {
+    "id": "w_myblbe50_ufygr17",
+    "article": "",
+    "word": "todo el tiempo",
+    "english": "all the time",
+    "lesson": "Expressions de la hora",
+    "gender": "none",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140964
+  },
+  {
+    "id": "w_myblbe50_im0sj20",
+    "article": "",
+    "word": "comienza",
+    "english": "begins",
+    "lesson": "Expressions de la hora",
+    "gender": "none",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140967
+  },
+  {
+    "id": "w_myblbe50_vjjb621",
+    "article": "",
+    "word": "termina",
+    "english": "ends",
+    "lesson": "Expressions de la hora",
+    "gender": "none",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140968
+  },
+  {
+    "id": "w_myblbe50_4iblt22",
+    "article": "",
+    "word": "cada vez",
+    "english": "every time",
+    "lesson": "Expressions de la hora",
+    "gender": "none",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140969
+  },
+  {
+    "id": "w_myblbe50_txdyz23",
+    "article": "",
+    "word": "por primera vez",
+    "english": "for the first time",
+    "lesson": "Expressions de la hora",
+    "gender": "none",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140970
+  },
+  {
+    "id": "w_myblbe50_gc71524",
+    "article": "",
+    "word": "por la última vez",
+    "english": "for the last time",
+    "lesson": "Expressions de la hora",
+    "gender": "none",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140971
+  },
+  {
+    "id": "w_myblbe50_0aqcw25",
+    "article": "",
+    "word": "muchas veces",
+    "english": "many times",
+    "lesson": "Expressions de la hora",
+    "gender": "none",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140972
+  },
+  {
+    "id": "w_myblbe50_pwa2d26",
+    "article": "",
+    "word": "nunca",
+    "english": "never",
+    "lesson": "Expressions de la hora",
+    "gender": "none",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140973
+  },
+  {
+    "id": "w_myblbe50_kglpy27",
+    "article": "",
+    "word": "ahora",
+    "english": "now",
+    "lesson": "Expressions de la hora",
+    "gender": "none",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140974
+  },
+  {
+    "id": "w_myblbe50_2opmy28",
+    "article": "",
+    "word": "ahora mismo",
+    "english": "right now",
+    "lesson": "Expressions de la hora",
+    "gender": "none",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140975
+  },
+  {
+    "id": "w_myblbe50_mw8pv29",
+    "article": "",
+    "word": "varias veces",
+    "english": "several times",
+    "lesson": "Expressions de la hora",
+    "gender": "none",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140976
+  },
+  {
+    "id": "w_myblbe50_819k831",
+    "article": "una",
+    "word": "y otra vez",
+    "english": "time after time",
+    "lesson": "Expressions de la hora",
+    "gender": "f",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140978
+  },
+  {
+    "id": "w_myblbe50_r781l33",
+    "article": "",
+    "word": "y cinco",
+    "english": ":05 past the hour",
+    "lesson": "Expressions de la hora",
+    "gender": "none",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140980
+  },
+  {
+    "id": "w_myblbe50_h54k934",
+    "article": "",
+    "word": "y diez",
+    "english": ":10 past the hour",
+    "lesson": "Expressions de la hora",
+    "gender": "none",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140981
+  },
+  {
+    "id": "w_myblbe50_ldijo35",
+    "article": "",
+    "word": "y cuarto",
+    "english": ":15 past the hour (quarter past)",
+    "lesson": "Expressions de la hora",
+    "gender": "none",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140982
+  },
+  {
+    "id": "w_myblbe50_xcza036",
+    "article": "",
+    "word": "y veinte",
+    "english": ":20 past the hour",
+    "lesson": "Expressions de la hora",
+    "gender": "none",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140983
+  },
+  {
+    "id": "w_myblbe50_40gzg37",
+    "article": "",
+    "word": "y veinticinco",
+    "english": ":25 past the hour",
+    "lesson": "Expressions de la hora",
+    "gender": "none",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140984
+  },
+  {
+    "id": "w_myblbe50_m20jn38",
+    "article": "",
+    "word": "y media",
+    "english": ":30 past the hour (half past)",
+    "lesson": "Expressions de la hora",
+    "gender": "none",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140985
+  },
+  {
+    "id": "w_myblbe50_dy2w439",
+    "article": "",
+    "word": "menos veinticinco",
+    "english": ":25 before the hour (:35)",
+    "lesson": "Expressions de la hora",
+    "gender": "none",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140986
+  },
+  {
+    "id": "w_myblbe50_wck5v40",
+    "article": "",
+    "word": "menos veinte",
+    "english": ":20 before the hour (:40)",
+    "lesson": "Expressions de la hora",
+    "gender": "none",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140987
+  },
+  {
+    "id": "w_myblbe50_ndly541",
+    "article": "",
+    "word": "menos cuarto",
+    "english": ":15 before the hour (quarter to, :45)",
+    "lesson": "Expressions de la hora",
+    "gender": "none",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140988
+  },
+  {
+    "id": "w_myblbe50_z5eam42",
+    "article": "",
+    "word": "menos diez",
+    "english": ":10 before the hour (:50)",
+    "lesson": "Expressions de la hora",
+    "gender": "none",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140989
+  },
+  {
+    "id": "w_myblbe50_48q6943",
+    "article": "",
+    "word": "menos cinco",
+    "english": ":05 before the hour (:55)",
+    "lesson": "Expressions de la hora",
+    "gender": "none",
+    "temp": 1,
+    "correctStreak": 0,
+    "correctCount": 0,
+    "wrongCount": 0,
+    "createdAt": 1798723140990
+  },
+  {
     "id": "w_mya7a14p_9zuft0",
     "article": "la",
     "word": "estación",
     "english": "season, station",
     "lesson": "El tiempo",
     "gender": "f",
-    "temp": 1,
+    "temp": 2,
     "correctStreak": 0,
     "correctCount": 0,
     "wrongCount": 0,
@@ -201,7 +799,7 @@
     "english": "monsoon",
     "lesson": "El tiempo",
     "gender": "m",
-    "temp": 1,
+    "temp": 2,
     "correctStreak": 0,
     "correctCount": 0,
     "wrongCount": 0,
@@ -331,7 +929,7 @@
     "english": "tornado, cyclone",
     "lesson": "El tiempo",
     "gender": "m",
-    "temp": 1,
+    "temp": 2,
     "correctStreak": 0,
     "correctCount": 0,
     "wrongCount": 0,
@@ -344,7 +942,7 @@
     "english": "tsunami",
     "lesson": "El tiempo",
     "gender": "m",
-    "temp": 1,
+    "temp": 2,
     "correctStreak": 0,
     "correctCount": 0,
     "wrongCount": 0,
@@ -357,7 +955,7 @@
     "english": "to do, to make (used idiomatically for weather)",
     "lesson": "El tiempo",
     "gender": "none",
-    "temp": 1,
+    "temp": 3,
     "correctStreak": 0,
     "correctCount": 0,
     "wrongCount": 0,
@@ -370,7 +968,7 @@
     "english": "weather, time",
     "lesson": "El tiempo",
     "gender": "none",
-    "temp": 1,
+    "temp": 3,
     "correctStreak": 0,
     "correctCount": 0,
     "wrongCount": 0,
@@ -409,7 +1007,7 @@
     "english": "cold",
     "lesson": "El tiempo",
     "gender": "none",
-    "temp": 1,
+    "temp": 3,
     "correctStreak": 0,
     "correctCount": 0,
     "wrongCount": 0,
@@ -422,7 +1020,7 @@
     "english": "cool, fresh",
     "lesson": "El tiempo",
     "gender": "none",
-    "temp": 1,
+    "temp": 2,
     "correctStreak": 0,
     "correctCount": 0,
     "wrongCount": 0,
@@ -435,7 +1033,7 @@
     "english": "sun",
     "lesson": "El tiempo",
     "gender": "none",
-    "temp": 1,
+    "temp": 3,
     "correctStreak": 0,
     "correctCount": 0,
     "wrongCount": 0,
@@ -461,9 +1059,9 @@
     "english": "luck",
     "lesson": "La sala de clase",
     "gender": "f",
-    "temp": 1,
-    "correctStreak": 0,
-    "correctCount": 0,
+    "temp": 2,
+    "correctStreak": 1,
+    "correctCount": 1,
     "wrongCount": 0,
     "createdAt": 1798462391255
   },
@@ -487,9 +1085,9 @@
     "english": "bathrobe",
     "lesson": "La ropa",
     "gender": "f",
-    "temp": 4,
-    "correctStreak": 1,
-    "correctCount": 1,
+    "temp": 5,
+    "correctStreak": 0,
+    "correctCount": 2,
     "wrongCount": 0,
     "createdAt": 1798461431348
   },
@@ -515,8 +1113,8 @@
     "gender": "m",
     "temp": 4,
     "correctStreak": 1,
-    "correctCount": 1,
-    "wrongCount": 0,
+    "correctCount": 2,
+    "wrongCount": 1,
     "createdAt": 1798461431350
   },
   {
@@ -527,8 +1125,8 @@
     "lesson": "La ropa",
     "gender": "f",
     "temp": 4,
-    "correctStreak": 1,
-    "correctCount": 1,
+    "correctStreak": 2,
+    "correctCount": 2,
     "wrongCount": 0,
     "createdAt": 1798461431351
   },
@@ -565,10 +1163,10 @@
     "english": "mittens",
     "lesson": "La ropa",
     "gender": "f",
-    "temp": 4,
-    "correctStreak": 1,
+    "temp": 3,
+    "correctStreak": 0,
     "correctCount": 1,
-    "wrongCount": 0,
+    "wrongCount": 1,
     "createdAt": 1798461431354
   },
   {
@@ -580,8 +1178,8 @@
     "gender": "m",
     "temp": 4,
     "correctStreak": 1,
-    "correctCount": 1,
-    "wrongCount": 0,
+    "correctCount": 2,
+    "wrongCount": 1,
     "createdAt": 1798461431355
   },
   {
@@ -617,10 +1215,10 @@
     "english": "shorts",
     "lesson": "La ropa",
     "gender": "m",
-    "temp": 4,
-    "correctStreak": 1,
+    "temp": 3,
+    "correctStreak": 0,
     "correctCount": 2,
-    "wrongCount": 0,
+    "wrongCount": 1,
     "createdAt": 1798461431358
   },
   {
@@ -630,7 +1228,7 @@
     "english": "slippers",
     "lesson": "La ropa",
     "gender": "f",
-    "temp": 1,
+    "temp": 2,
     "correctStreak": 0,
     "correctCount": 0,
     "wrongCount": 0,
@@ -643,7 +1241,7 @@
     "english": "suit",
     "lesson": "La ropa",
     "gender": "m",
-    "temp": 1,
+    "temp": 3,
     "correctStreak": 0,
     "correctCount": 0,
     "wrongCount": 0,
@@ -669,9 +1267,9 @@
     "english": "swimsuit",
     "lesson": "La ropa",
     "gender": "m",
-    "temp": 4,
-    "correctStreak": 1,
-    "correctCount": 1,
+    "temp": 5,
+    "correctStreak": 0,
+    "correctCount": 3,
     "wrongCount": 0,
     "createdAt": 1798461431362
   },
@@ -737,8 +1335,8 @@
     "correctCount": 2,
     "wrongCount": 1,
     "createdAt": 1798289844350,
-    "temp": 1,
-    "correctStreak": 2
+    "temp": 2,
+    "correctStreak": 0
   },
   {
     "id": "w_my4fccce_j412u1",
@@ -747,11 +1345,11 @@
     "english": "bad, not well",
     "lesson": "La condición fisica",
     "gender": "none",
-    "correctCount": 1,
+    "correctCount": 2,
     "wrongCount": 0,
     "createdAt": 1798289844351,
     "temp": 4,
-    "correctStreak": 1
+    "correctStreak": 2
   },
   {
     "id": "w_my4fccce_8j07f2",
@@ -774,9 +1372,9 @@
     "lesson": "La condición fisica",
     "gender": "none",
     "correctCount": 0,
-    "wrongCount": 0,
+    "wrongCount": 1,
     "createdAt": 1798289844353,
-    "temp": 4,
+    "temp": 3,
     "correctStreak": 0
   },
   {
@@ -789,8 +1387,8 @@
     "correctCount": 2,
     "wrongCount": 0,
     "createdAt": 1798289844354,
-    "temp": 1,
-    "correctStreak": 2
+    "temp": 3,
+    "correctStreak": 0
   },
   {
     "id": "w_my4fccce_35t5e5",
@@ -813,10 +1411,10 @@
     "lesson": "La condición fisica",
     "gender": "none",
     "correctCount": 4,
-    "wrongCount": 0,
+    "wrongCount": 1,
     "createdAt": 1798289844356,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 3,
+    "correctStreak": 0
   },
   {
     "id": "w_my4fccce_qt2f37",
@@ -864,11 +1462,11 @@
     "english": "so-so",
     "lesson": "La condición fisica",
     "gender": "none",
-    "correctCount": 2,
+    "correctCount": 3,
     "wrongCount": 0,
     "createdAt": 1798289844360,
     "temp": 4,
-    "correctStreak": 1
+    "correctStreak": 2
   },
   {
     "id": "w_my4fccce_edjw811",
@@ -877,11 +1475,11 @@
     "english": "tired",
     "lesson": "La condición fisica",
     "gender": "none",
-    "correctCount": 3,
+    "correctCount": 4,
     "wrongCount": 0,
     "createdAt": 1798289844361,
     "temp": 4,
-    "correctStreak": 1
+    "correctStreak": 2
   },
   {
     "id": "w_my4fccce_fs7fp12",
@@ -903,10 +1501,10 @@
     "english": "wide awake, alert",
     "lesson": "La condición fisica",
     "gender": "none",
-    "correctCount": 2,
+    "correctCount": 3,
     "wrongCount": 0,
     "createdAt": 1798289844363,
-    "temp": 4,
+    "temp": 5,
     "correctStreak": 0
   },
   {
@@ -916,8 +1514,8 @@
     "english": "here",
     "lesson": "Palabras cotidianas",
     "gender": "none",
-    "correctCount": 3,
-    "wrongCount": 0,
+    "correctCount": 4,
+    "wrongCount": 1,
     "createdAt": 1798126967150,
     "temp": 4,
     "correctStreak": 1
@@ -930,10 +1528,10 @@
     "lesson": "Palabras cotidianas",
     "gender": "none",
     "correctCount": 6,
-    "wrongCount": 0,
+    "wrongCount": 1,
     "createdAt": 1798126967151,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 3,
+    "correctStreak": 0
   },
   {
     "id": "w_my1qdbhq_uw2312",
@@ -955,11 +1553,11 @@
     "english": "nobody, no one",
     "lesson": "Palabras cotidianas",
     "gender": "none",
-    "correctCount": 4,
-    "wrongCount": 0,
+    "correctCount": 5,
+    "wrongCount": 1,
     "createdAt": 1798126967153,
     "temp": 4,
-    "correctStreak": 0
+    "correctStreak": 1
   },
   {
     "id": "w_my1q4g9t_dx6680",
@@ -969,10 +1567,10 @@
     "lesson": "Humores",
     "gender": "none",
     "correctCount": 4,
-    "wrongCount": 0,
+    "wrongCount": 1,
     "createdAt": 1798126553441,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_my1q4g9t_c68s51",
@@ -1047,10 +1645,10 @@
     "lesson": "Humores",
     "gender": "none",
     "correctCount": 3,
-    "wrongCount": 0,
+    "wrongCount": 1,
     "createdAt": 1798126553447,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_my1q4g9t_3f9qc7",
@@ -1073,9 +1671,9 @@
     "lesson": "Humores",
     "gender": "none",
     "correctCount": 2,
-    "wrongCount": 0,
+    "wrongCount": 1,
     "createdAt": 1798126553449,
-    "temp": 4,
+    "temp": 3,
     "correctStreak": 0
   },
   {
@@ -1112,10 +1710,10 @@
     "lesson": "Humores",
     "gender": "none",
     "correctCount": 4,
-    "wrongCount": 0,
+    "wrongCount": 1,
     "createdAt": 1798126553452,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 3,
+    "correctStreak": 0
   },
   {
     "id": "w_my1q4g9t_st3lz12",
@@ -1177,10 +1775,10 @@
     "lesson": "Humores",
     "gender": "none",
     "correctCount": 3,
-    "wrongCount": 0,
+    "wrongCount": 1,
     "createdAt": 1798126553457,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 3,
+    "correctStreak": 0
   },
   {
     "id": "w_my1ndr76_9uhk90",
@@ -1203,10 +1801,10 @@
     "lesson": "Palabras cotidianas",
     "gender": "none",
     "correctCount": 7,
-    "wrongCount": 0,
+    "wrongCount": 1,
     "createdAt": 1798121948659,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 3,
+    "correctStreak": 0
   },
   {
     "id": "w_my1ndr76_kbm6k2",
@@ -1216,10 +1814,10 @@
     "lesson": "Palabras cotidianas",
     "gender": "none",
     "correctCount": 2,
-    "wrongCount": 0,
+    "wrongCount": 1,
     "createdAt": 1798121948660,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 3,
+    "correctStreak": 0
   },
   {
     "id": "w_my1lsj98_cn5gm0",
@@ -1254,11 +1852,11 @@
     "english": "church",
     "lesson": "Edificios y lugares",
     "gender": "f",
-    "correctCount": 4,
+    "correctCount": 5,
     "wrongCount": 1,
     "createdAt": 1798119278974,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_my1lsj98_tdl5f3",
@@ -1280,11 +1878,11 @@
     "english": "gas station",
     "lesson": "Edificios y lugares",
     "gender": "f",
-    "correctCount": 3,
+    "correctCount": 4,
     "wrongCount": 0,
     "createdAt": 1798119278976,
     "temp": 4,
-    "correctStreak": 1
+    "correctStreak": 2
   },
   {
     "id": "w_my1lsj98_6c99o5",
@@ -1293,11 +1891,11 @@
     "english": "gymnasium",
     "lesson": "Edificios y lugares",
     "gender": "m",
-    "correctCount": 4,
+    "correctCount": 6,
     "wrongCount": 0,
     "createdAt": 1798119278977,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_my1lsj98_85to96",
@@ -1306,11 +1904,11 @@
     "english": "hotel",
     "lesson": "Edificios y lugares",
     "gender": "m",
-    "correctCount": 1,
+    "correctCount": 2,
     "wrongCount": 0,
     "createdAt": 1798119278978,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_my1lsj98_8t8ci7",
@@ -1345,11 +1943,11 @@
     "english": "movie theater",
     "lesson": "Edificios y lugares",
     "gender": "m",
-    "correctCount": 4,
+    "correctCount": 5,
     "wrongCount": 0,
     "createdAt": 1798119278981,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_my1lsj98_evc1010",
@@ -1358,11 +1956,11 @@
     "english": "museum",
     "lesson": "Edificios y lugares",
     "gender": "m",
-    "correctCount": 4,
+    "correctCount": 5,
     "wrongCount": 0,
     "createdAt": 1798119278982,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_my1lsj98_59keu11",
@@ -1372,10 +1970,10 @@
     "lesson": "Edificios y lugares",
     "gender": "m",
     "correctCount": 4,
-    "wrongCount": 0,
+    "wrongCount": 1,
     "createdAt": 1798119278983,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 3,
+    "correctStreak": 0
   },
   {
     "id": "w_my1lsj98_7zzlm12",
@@ -1397,11 +1995,11 @@
     "english": "shopping mall",
     "lesson": "Edificios y lugares",
     "gender": "f",
-    "correctCount": 3,
+    "correctCount": 5,
     "wrongCount": 0,
     "createdAt": 1798119278985,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_my1lsj98_crhgh14",
@@ -1423,11 +2021,11 @@
     "english": "store",
     "lesson": "Edificios y lugares",
     "gender": "f",
-    "correctCount": 1,
+    "correctCount": 3,
     "wrongCount": 0,
     "createdAt": 1798119278987,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_my1lsj98_0zgmc16",
@@ -1436,11 +2034,11 @@
     "english": "synagogue",
     "lesson": "Edificios y lugares",
     "gender": "f",
-    "correctCount": 2,
-    "wrongCount": 0,
+    "correctCount": 3,
+    "wrongCount": 1,
     "createdAt": 1798119278988,
     "temp": 4,
-    "correctStreak": 0
+    "correctStreak": 1
   },
   {
     "id": "w_my1lsj98_2y2ap17",
@@ -1462,11 +2060,11 @@
     "english": "theater",
     "lesson": "Edificios y lugares",
     "gender": "m",
-    "correctCount": 3,
+    "correctCount": 4,
     "wrongCount": 0,
     "createdAt": 1798119278990,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_my1lsj98_z56e219",
@@ -1475,10 +2073,10 @@
     "english": "tower",
     "lesson": "Edificios y lugares",
     "gender": "f",
-    "correctCount": 2,
+    "correctCount": 3,
     "wrongCount": 0,
     "createdAt": 1798119278991,
-    "temp": 4,
+    "temp": 5,
     "correctStreak": 0
   },
   {
@@ -1501,10 +2099,10 @@
     "english": "university",
     "lesson": "Edificios y lugares",
     "gender": "f",
-    "correctCount": 2,
+    "correctCount": 3,
     "wrongCount": 0,
     "createdAt": 1798119278993,
-    "temp": 4,
+    "temp": 5,
     "correctStreak": 0
   },
   {
@@ -1514,11 +2112,11 @@
     "english": "carpet (common)",
     "lesson": "La sala de clase",
     "gender": "f",
-    "correctCount": 2,
+    "correctCount": 3,
     "wrongCount": 0,
     "createdAt": 1797944404316,
-    "temp": 2,
-    "correctStreak": 2
+    "temp": 3,
+    "correctStreak": 0
   },
   {
     "id": "w_mxyocw6k_qssaw0",
@@ -1553,11 +2151,11 @@
     "english": "bed",
     "lesson": "Por la casa",
     "gender": "f",
-    "correctCount": 3,
+    "correctCount": 4,
     "wrongCount": 0,
     "createdAt": 1797942189550,
     "temp": 4,
-    "correctStreak": 0
+    "correctStreak": 1
   },
   {
     "id": "w_mxyocw6k_3s8p63",
@@ -1657,11 +2255,11 @@
     "english": "lamp",
     "lesson": "Por la casa",
     "gender": "f",
-    "correctCount": 3,
-    "wrongCount": 0,
+    "correctCount": 4,
+    "wrongCount": 1,
     "createdAt": 1797942189558,
     "temp": 4,
-    "correctStreak": 0
+    "correctStreak": 1
   },
   {
     "id": "w_mxyocw6k_a92bi11",
@@ -1710,10 +2308,10 @@
     "lesson": "Por la casa",
     "gender": "f",
     "correctCount": 1,
-    "wrongCount": 0,
+    "wrongCount": 1,
     "createdAt": 1797942189562,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 3,
+    "correctStreak": 0
   },
   {
     "id": "w_mxyocw6k_jatou15",
@@ -1775,10 +2373,10 @@
     "lesson": "Por la casa",
     "gender": "m",
     "correctCount": 3,
-    "wrongCount": 0,
+    "wrongCount": 1,
     "createdAt": 1797942189567,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 3,
+    "correctStreak": 0
   },
   {
     "id": "w_mxyocw6k_7nxi520",
@@ -1800,11 +2398,11 @@
     "english": "City",
     "lesson": "Palabras cotidianas",
     "gender": "f",
-    "correctCount": 5,
+    "correctCount": 7,
     "wrongCount": 0,
     "createdAt": 1797856247687,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxx96v0n_0pxt81",
@@ -1814,10 +2412,10 @@
     "lesson": "Palabras cotidianas",
     "gender": "m",
     "correctCount": 7,
-    "wrongCount": 0,
+    "wrongCount": 1,
     "createdAt": 1797856247688,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 3,
+    "correctStreak": 0
   },
   {
     "id": "w_mxx96v0n_81r8y2",
@@ -1853,10 +2451,10 @@
     "lesson": "Las profesiones",
     "gender": "m",
     "correctCount": 7,
-    "wrongCount": 0,
+    "wrongCount": 1,
     "createdAt": 1797730794602,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 3,
+    "correctStreak": 0
   },
   {
     "id": "w_mxv6hysr_mglm62",
@@ -1866,10 +2464,10 @@
     "lesson": "Las profesiones",
     "gender": "m",
     "correctCount": 2,
-    "wrongCount": 0,
+    "wrongCount": 1,
     "createdAt": 1797730794604,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 3,
+    "correctStreak": 0
   },
   {
     "id": "w_mxv6hysr_h47ad3",
@@ -2048,10 +2646,10 @@
     "lesson": "Las profesiones",
     "gender": "m",
     "correctCount": 4,
-    "wrongCount": 0,
+    "wrongCount": 1,
     "createdAt": 1797730794620,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 3,
+    "correctStreak": 0
   },
   {
     "id": "w_mxv6hysr_a085t19",
@@ -2061,10 +2659,10 @@
     "lesson": "Las profesiones",
     "gender": "f",
     "correctCount": 5,
-    "wrongCount": 0,
+    "wrongCount": 1,
     "createdAt": 1797730794621,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 3,
+    "correctStreak": 0
   },
   {
     "id": "w_mxv6hysr_njlyk20",
@@ -2073,11 +2671,11 @@
     "english": "plumber (masculine)",
     "lesson": "Las profesiones",
     "gender": "m",
-    "correctCount": 2,
+    "correctCount": 3,
     "wrongCount": 0,
     "createdAt": 1797730794622,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxv6hyss_p4mqy21",
@@ -2087,10 +2685,10 @@
     "lesson": "Las profesiones",
     "gender": "f",
     "correctCount": 2,
-    "wrongCount": 0,
+    "wrongCount": 1,
     "createdAt": 1797730794623,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 3,
+    "correctStreak": 0
   },
   {
     "id": "w_mxv6hyss_yh32122",
@@ -2099,11 +2697,11 @@
     "english": "policeman / policewoman (masculine) / policewoman (feminine)",
     "lesson": "Las profesiones",
     "gender": "m",
-    "correctCount": 3,
+    "correctCount": 4,
     "wrongCount": 0,
     "createdAt": 1797730794624,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxv6hyss_2o72824",
@@ -2112,11 +2710,11 @@
     "english": "politician (masculine)",
     "lesson": "Las profesiones",
     "gender": "m",
-    "correctCount": 2,
+    "correctCount": 3,
     "wrongCount": 0,
     "createdAt": 1797730794626,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxv6hyss_o0mk425",
@@ -2125,11 +2723,11 @@
     "english": "politician (feminine)",
     "lesson": "Las profesiones",
     "gender": "f",
-    "correctCount": 3,
+    "correctCount": 4,
     "wrongCount": 0,
     "createdAt": 1797730794627,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxv6hyss_gchgs26",
@@ -2138,11 +2736,11 @@
     "english": "principal (masculine) / principal (feminine)",
     "lesson": "Las profesiones",
     "gender": "m",
-    "correctCount": 3,
+    "correctCount": 4,
     "wrongCount": 0,
     "createdAt": 1797730794628,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxv6hyss_7qryx28",
@@ -2151,11 +2749,11 @@
     "english": "professor (masculine)",
     "lesson": "Las profesiones",
     "gender": "m",
-    "correctCount": 2,
+    "correctCount": 3,
     "wrongCount": 0,
     "createdAt": 1797730794630,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxv6hyss_c938m29",
@@ -2164,11 +2762,11 @@
     "english": "professor (feminine)",
     "lesson": "Las profesiones",
     "gender": "f",
-    "correctCount": 2,
+    "correctCount": 3,
     "wrongCount": 0,
     "createdAt": 1797730794631,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxv6hyss_bu3v430",
@@ -2177,11 +2775,11 @@
     "english": "salesperson (masculine)",
     "lesson": "Las profesiones",
     "gender": "m",
-    "correctCount": 4,
+    "correctCount": 5,
     "wrongCount": 0,
     "createdAt": 1797730794632,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxv6hyss_ab3ip31",
@@ -2203,11 +2801,11 @@
     "english": "secretary (masculine)",
     "lesson": "Las profesiones",
     "gender": "m",
-    "correctCount": 4,
+    "correctCount": 5,
     "wrongCount": 0,
     "createdAt": 1797730794634,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxv6hyss_2zbt233",
@@ -2216,11 +2814,11 @@
     "english": "secretary (feminine)",
     "lesson": "Las profesiones",
     "gender": "f",
-    "correctCount": 4,
+    "correctCount": 6,
     "wrongCount": 0,
     "createdAt": 1797730794635,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxv6hyss_zb69m34",
@@ -2229,11 +2827,11 @@
     "english": "serviceman / servicewoman (masculine) / servicewoman (feminine)",
     "lesson": "Las profesiones",
     "gender": "m",
-    "correctCount": 3,
+    "correctCount": 5,
     "wrongCount": 0,
     "createdAt": 1797730794636,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxv6hyss_gbw0h36",
@@ -2242,11 +2840,11 @@
     "english": "singer (masculine) / singer (feminine)",
     "lesson": "Las profesiones",
     "gender": "m",
-    "correctCount": 3,
+    "correctCount": 4,
     "wrongCount": 1,
     "createdAt": 1797730794638,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxv6hyss_3ombb38",
@@ -2307,11 +2905,11 @@
     "english": "writer (masculine)",
     "lesson": "Las profesiones",
     "gender": "m",
-    "correctCount": 3,
+    "correctCount": 4,
     "wrongCount": 0,
     "createdAt": 1797730794644,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxv6hyss_4njex43",
@@ -2321,10 +2919,10 @@
     "lesson": "Las profesiones",
     "gender": "f",
     "correctCount": 2,
-    "wrongCount": 0,
+    "wrongCount": 1,
     "createdAt": 1797730794645,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 3,
+    "correctStreak": 0
   },
   {
     "id": "w_mxv6av4u_aezvd0",
@@ -2346,11 +2944,11 @@
     "english": "because",
     "lesson": "Palabras cotidianas",
     "gender": "none",
-    "correctCount": 11,
+    "correctCount": 12,
     "wrongCount": 0,
     "createdAt": 1797730463263,
     "temp": 4,
-    "correctStreak": 1
+    "correctStreak": 2
   },
   {
     "id": "w_mxv6av4u_vk1l92",
@@ -2359,11 +2957,11 @@
     "english": "before",
     "lesson": "Palabras cotidianas",
     "gender": "none",
-    "correctCount": 9,
+    "correctCount": 10,
     "wrongCount": 1,
     "createdAt": 1797730463264,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxv6av4u_sknsg3",
@@ -2385,11 +2983,11 @@
     "english": "(to) use / to use",
     "lesson": "Palabras cotidianas",
     "gender": "none",
-    "correctCount": 13,
+    "correctCount": 14,
     "wrongCount": 1,
     "createdAt": 1797730463266,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxomtdml_v3b0j0",
@@ -2411,8 +3009,8 @@
     "english": "Where?",
     "lesson": "Interrogativos",
     "gender": "none",
-    "correctCount": 1,
-    "wrongCount": 0,
+    "correctCount": 2,
+    "wrongCount": 1,
     "createdAt": 1797334937662,
     "temp": 4,
     "correctStreak": 1
@@ -2528,11 +3126,11 @@
     "english": "year",
     "lesson": "Palabras cotidianas",
     "gender": "m",
-    "correctCount": 12,
+    "correctCount": 13,
     "wrongCount": 0,
     "createdAt": 1797172644888,
     "temp": 4,
-    "correctStreak": 1
+    "correctStreak": 2
   },
   {
     "id": "w_mxly3iro_bwilo0",
@@ -2541,11 +3139,11 @@
     "english": "to open",
     "lesson": "Verbos comunes -ir",
     "gender": "none",
-    "correctCount": 3,
+    "correctCount": 5,
     "wrongCount": 0,
     "createdAt": 1797172488131,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxly3iro_nt8dg1",
@@ -2554,8 +3152,8 @@
     "english": "to cover",
     "lesson": "Verbos comunes -ir",
     "gender": "none",
-    "correctCount": 3,
-    "wrongCount": 0,
+    "correctCount": 4,
+    "wrongCount": 1,
     "createdAt": 1797172488132,
     "temp": 4,
     "correctStreak": 1
@@ -2567,11 +3165,11 @@
     "english": "to decide",
     "lesson": "Verbos comunes -ir",
     "gender": "none",
-    "correctCount": 1,
+    "correctCount": 2,
     "wrongCount": 0,
     "createdAt": 1797172488133,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxly3iro_72tnu3",
@@ -2580,11 +3178,11 @@
     "english": "to describe",
     "lesson": "Verbos comunes -ir",
     "gender": "none",
-    "correctCount": 1,
+    "correctCount": 2,
     "wrongCount": 0,
     "createdAt": 1797172488134,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxly3iro_bg8i24",
@@ -2593,8 +3191,8 @@
     "english": "to discover",
     "lesson": "Verbos comunes -ir",
     "gender": "none",
-    "correctCount": 3,
-    "wrongCount": 0,
+    "correctCount": 4,
+    "wrongCount": 1,
     "createdAt": 1797172488135,
     "temp": 4,
     "correctStreak": 1
@@ -2619,11 +3217,11 @@
     "english": "to receive",
     "lesson": "Verbos comunes -ir",
     "gender": "none",
-    "correctCount": 1,
+    "correctCount": 2,
     "wrongCount": 0,
     "createdAt": 1797172488137,
     "temp": 4,
-    "correctStreak": 1
+    "correctStreak": 2
   },
   {
     "id": "w_mxly3iro_a4zws7",
@@ -2645,11 +3243,11 @@
     "english": "to suffer",
     "lesson": "Verbos comunes -ir",
     "gender": "none",
-    "correctCount": 1,
+    "correctCount": 2,
     "wrongCount": 0,
     "createdAt": 1797172488139,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxly3iro_sc35q9",
@@ -2658,11 +3256,11 @@
     "english": "to live",
     "lesson": "Verbos comunes -ir",
     "gender": "none",
-    "correctCount": 1,
+    "correctCount": 2,
     "wrongCount": 0,
     "createdAt": 1797172488140,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxiwt4n3_zwik60",
@@ -2684,11 +3282,11 @@
     "english": "or",
     "lesson": "Palabras cotidianas",
     "gender": "none",
-    "correctCount": 8,
+    "correctCount": 9,
     "wrongCount": 0,
     "createdAt": 1796988925120,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxiwt4n3_ivbos2",
@@ -2697,11 +3295,11 @@
     "english": "upstairs",
     "lesson": "Palabras cotidianas",
     "gender": "none",
-    "correctCount": 10,
+    "correctCount": 11,
     "wrongCount": 1,
     "createdAt": 1796988925121,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxiwt4n3_q70jy3",
@@ -2710,11 +3308,11 @@
     "english": "very",
     "lesson": "Palabras cotidianas",
     "gender": "none",
-    "correctCount": 13,
+    "correctCount": 14,
     "wrongCount": 0,
     "createdAt": 1796988925122,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxdyn1f4_xk4ut0",
@@ -2723,11 +3321,11 @@
     "english": "big (two-form)",
     "lesson": "Adjetivos descriptivos comunes",
     "gender": "none",
-    "correctCount": 10,
+    "correctCount": 11,
     "wrongCount": 0,
     "createdAt": 1796689669359,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxdyn1f4_5t79x1",
@@ -2736,11 +3334,11 @@
     "english": "brave (two-form)",
     "lesson": "Adjetivos descriptivos comunes",
     "gender": "none",
-    "correctCount": 5,
+    "correctCount": 6,
     "wrongCount": 6,
     "createdAt": 1796689669360,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxdyn1f4_dpgj52",
@@ -2749,11 +3347,11 @@
     "english": "nice, kind (two-form)",
     "lesson": "Adjetivos descriptivos comunes",
     "gender": "none",
-    "correctCount": 6,
+    "correctCount": 7,
     "wrongCount": 8,
     "createdAt": 1796689669361,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxdyn1f4_duxtl3",
@@ -2762,10 +3360,10 @@
     "english": "poor (two-form)",
     "lesson": "Adjetivos descriptivos comunes",
     "gender": "none",
-    "correctCount": 5,
+    "correctCount": 6,
     "wrongCount": 3,
     "createdAt": 1796689669362,
-    "temp": 4,
+    "temp": 5,
     "correctStreak": 0
   },
   {
@@ -2775,10 +3373,10 @@
     "english": "smart (two-form)",
     "lesson": "Adjetivos descriptivos comunes",
     "gender": "none",
-    "correctCount": 7,
+    "correctCount": 8,
     "wrongCount": 2,
     "createdAt": 1796689669363,
-    "temp": 4,
+    "temp": 5,
     "correctStreak": 0
   },
   {
@@ -2788,11 +3386,11 @@
     "english": "strong (two-form)",
     "lesson": "Adjetivos descriptivos comunes",
     "gender": "none",
-    "correctCount": 7,
+    "correctCount": 8,
     "wrongCount": 4,
     "createdAt": 1796689669364,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxdyn1f4_zn3n26",
@@ -2801,11 +3399,11 @@
     "english": "young (two-form)",
     "lesson": "Adjetivos descriptivos comunes",
     "gender": "none",
-    "correctCount": 7,
+    "correctCount": 8,
     "wrongCount": 5,
     "createdAt": 1796689669365,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxdyn1f4_m1rwe7",
@@ -2827,11 +3425,11 @@
     "english": "bad (four-form)",
     "lesson": "Adjetivos descriptivos comunes",
     "gender": "none",
-    "correctCount": 8,
+    "correctCount": 10,
     "wrongCount": 3,
     "createdAt": 1796689669367,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxdyn1f4_08z569",
@@ -2853,11 +3451,11 @@
     "english": "friendly (four-form)",
     "lesson": "Adjetivos descriptivos comunes",
     "gender": "none",
-    "correctCount": 5,
+    "correctCount": 6,
     "wrongCount": 10,
     "createdAt": 1796689669369,
     "temp": 4,
-    "correctStreak": 1
+    "correctStreak": 2
   },
   {
     "id": "w_mxdyn1f4_zh2nu11",
@@ -2866,11 +3464,11 @@
     "english": "funny (four-form)",
     "lesson": "Adjetivos descriptivos comunes",
     "gender": "none",
-    "correctCount": 9,
+    "correctCount": 10,
     "wrongCount": 1,
     "createdAt": 1796689669370,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxdyn1f4_nkfug12",
@@ -2905,8 +3503,8 @@
     "english": "little, small (four-form)",
     "lesson": "Adjetivos descriptivos comunes",
     "gender": "none",
-    "correctCount": 6,
-    "wrongCount": 5,
+    "correctCount": 7,
+    "wrongCount": 6,
     "createdAt": 1796689669373,
     "temp": 4,
     "correctStreak": 1
@@ -2918,11 +3516,11 @@
     "english": "long (four-form)",
     "lesson": "Adjetivos descriptivos comunes",
     "gender": "none",
-    "correctCount": 8,
+    "correctCount": 9,
     "wrongCount": 4,
     "createdAt": 1796689669374,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxdyn1f4_hvbfu16",
@@ -2931,11 +3529,11 @@
     "english": "old (four-form)",
     "lesson": "Adjetivos descriptivos comunes",
     "gender": "none",
-    "correctCount": 7,
+    "correctCount": 8,
     "wrongCount": 4,
     "createdAt": 1796689669375,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxdyn1f4_p09h817",
@@ -2957,11 +3555,11 @@
     "english": "rich (four-form)",
     "lesson": "Adjetivos descriptivos comunes",
     "gender": "none",
-    "correctCount": 10,
+    "correctCount": 11,
     "wrongCount": 0,
     "createdAt": 1796689669377,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxdyn1f4_hrf2t19",
@@ -2984,10 +3582,10 @@
     "lesson": "Adjetivos descriptivos comunes",
     "gender": "none",
     "correctCount": 9,
-    "wrongCount": 4,
+    "wrongCount": 5,
     "createdAt": 1796689669379,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 3,
+    "correctStreak": 0
   },
   {
     "id": "w_mxdyn1f4_y0o0j21",
@@ -3009,11 +3607,11 @@
     "english": "thin (four-form)",
     "lesson": "Adjetivos descriptivos comunes",
     "gender": "none",
-    "correctCount": 6,
+    "correctCount": 7,
     "wrongCount": 2,
     "createdAt": 1796689669381,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxdyn1f4_co4j823",
@@ -3035,11 +3633,11 @@
     "english": "wonderful (four-form)",
     "lesson": "Adjetivos descriptivos comunes",
     "gender": "none",
-    "correctCount": 4,
+    "correctCount": 5,
     "wrongCount": 8,
     "createdAt": 1796689669383,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxdygy08_vmu4s0",
@@ -3048,10 +3646,10 @@
     "english": "black (four-form)",
     "lesson": "Los colores",
     "gender": "none",
-    "correctCount": 1,
+    "correctCount": 2,
     "wrongCount": 0,
     "createdAt": 1796689384999,
-    "temp": 4,
+    "temp": 5,
     "correctStreak": 0
   },
   {
@@ -3074,11 +3672,11 @@
     "english": "gray (two-form)",
     "lesson": "Los colores",
     "gender": "none",
-    "correctCount": 3,
+    "correctCount": 4,
     "wrongCount": 1,
     "createdAt": 1796689385002,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxdygy08_iq7l24",
@@ -3087,11 +3685,11 @@
     "english": "green (two-form)",
     "lesson": "Los colores",
     "gender": "none",
-    "correctCount": 2,
+    "correctCount": 3,
     "wrongCount": 0,
     "createdAt": 1796689385003,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxdygy08_o70bx5",
@@ -3126,11 +3724,11 @@
     "english": "red (four-form)",
     "lesson": "Los colores",
     "gender": "none",
-    "correctCount": 1,
+    "correctCount": 3,
     "wrongCount": 0,
     "createdAt": 1796689385006,
     "temp": 4,
-    "correctStreak": 0
+    "correctStreak": 2
   },
   {
     "id": "w_mxdygy08_bltsm8",
@@ -3139,10 +3737,10 @@
     "english": "white (four-form)",
     "lesson": "Los colores",
     "gender": "none",
-    "correctCount": 1,
+    "correctCount": 2,
     "wrongCount": 0,
     "createdAt": 1796689385007,
-    "temp": 4,
+    "temp": 5,
     "correctStreak": 0
   },
   {
@@ -3152,11 +3750,11 @@
     "english": "yellow (four-form)",
     "lesson": "Los colores",
     "gender": "none",
-    "correctCount": 2,
+    "correctCount": 3,
     "wrongCount": 0,
     "createdAt": 1796689385008,
     "temp": 4,
-    "correctStreak": 0
+    "correctStreak": 1
   },
   {
     "id": "w_mxafzib3_4pscu0",
@@ -3165,11 +3763,11 @@
     "english": "a little",
     "lesson": "Palabras cotidianas",
     "gender": "m",
-    "correctCount": 12,
+    "correctCount": 13,
     "wrongCount": 0,
     "createdAt": 1796476939887,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxafzib3_sm0a71",
@@ -3178,11 +3776,11 @@
     "english": "everything",
     "lesson": "Palabras cotidianas",
     "gender": "none",
-    "correctCount": 10,
+    "correctCount": 11,
     "wrongCount": 1,
     "createdAt": 1796476939888,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxafzib3_wioer2",
@@ -3191,11 +3789,11 @@
     "english": "her / his",
     "lesson": "Palabras cotidianas",
     "gender": "none",
-    "correctCount": 22,
+    "correctCount": 23,
     "wrongCount": 1,
     "createdAt": 1796476939889,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxafzib3_8ralg4",
@@ -3205,10 +3803,10 @@
     "lesson": "Palabras cotidianas",
     "gender": "none",
     "correctCount": 10,
-    "wrongCount": 2,
+    "wrongCount": 3,
     "createdAt": 1796476939891,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 3,
+    "correctStreak": 0
   },
   {
     "id": "w_mxafzib3_encdu5",
@@ -3230,11 +3828,11 @@
     "english": "to",
     "lesson": "Palabras cotidianas",
     "gender": "none",
-    "correctCount": 18,
+    "correctCount": 19,
     "wrongCount": 5,
     "createdAt": 1796476939893,
     "temp": 4,
-    "correctStreak": 1
+    "correctStreak": 2
   },
   {
     "id": "w_mxafzib3_odllr7",
@@ -3269,11 +3867,11 @@
     "english": "to understand",
     "lesson": "verbs regulares -er",
     "gender": "none",
-    "correctCount": 4,
+    "correctCount": 5,
     "wrongCount": 0,
     "createdAt": 1796472731817,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxadhbc8_hy60s2",
@@ -3282,11 +3880,11 @@
     "english": "to run",
     "lesson": "verbs regulares -er",
     "gender": "none",
-    "correctCount": 3,
+    "correctCount": 4,
     "wrongCount": 2,
     "createdAt": 1796472731818,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxadhbc8_ahf0r3",
@@ -3295,11 +3893,11 @@
     "english": "to believe",
     "lesson": "verbs regulares -er",
     "gender": "none",
-    "correctCount": 5,
+    "correctCount": 6,
     "wrongCount": 0,
     "createdAt": 1796472731819,
     "temp": 4,
-    "correctStreak": 1
+    "correctStreak": 2
   },
   {
     "id": "w_mxadhbc8_kag5d4",
@@ -3308,11 +3906,11 @@
     "english": "to owe",
     "lesson": "verbs regulares -er",
     "gender": "none",
-    "correctCount": 5,
+    "correctCount": 6,
     "wrongCount": 0,
     "createdAt": 1796472731820,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxadhbc8_qc02j5",
@@ -3321,11 +3919,11 @@
     "english": "to hide",
     "lesson": "verbs regulares -er",
     "gender": "none",
-    "correctCount": 2,
+    "correctCount": 3,
     "wrongCount": 3,
     "createdAt": 1796472731821,
     "temp": 4,
-    "correctStreak": 1
+    "correctStreak": 2
   },
   {
     "id": "w_mxadhbc8_8g5zq6",
@@ -3334,11 +3932,11 @@
     "english": "to read",
     "lesson": "verbs regulares -er",
     "gender": "none",
-    "correctCount": 5,
+    "correctCount": 6,
     "wrongCount": 0,
     "createdAt": 1796472731822,
     "temp": 4,
-    "correctStreak": 1
+    "correctStreak": 2
   },
   {
     "id": "w_mxadhbc8_eaya07",
@@ -3348,10 +3946,10 @@
     "lesson": "verbs regulares -er",
     "gender": "none",
     "correctCount": 5,
-    "wrongCount": 0,
+    "wrongCount": 1,
     "createdAt": 1796472731823,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 3,
+    "correctStreak": 0
   },
   {
     "id": "w_mxadhbc8_qxyia8",
@@ -3360,11 +3958,11 @@
     "english": "to break",
     "lesson": "verbs regulares -er",
     "gender": "none",
-    "correctCount": 5,
+    "correctCount": 7,
     "wrongCount": 0,
     "createdAt": 1796472731824,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mxadhbc8_f2ojk9",
@@ -3373,11 +3971,11 @@
     "english": "to sell",
     "lesson": "verbs regulares -er",
     "gender": "none",
-    "correctCount": 4,
+    "correctCount": 5,
     "wrongCount": 1,
     "createdAt": 1796472731825,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mx8y7iqe_04c4l0",
@@ -3386,11 +3984,11 @@
     "english": "cafeteria",
     "lesson": "Palabras cotidianas",
     "gender": "f",
-    "correctCount": 11,
+    "correctCount": 13,
     "wrongCount": 0,
     "createdAt": 1796386614422,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mx8y7iqe_bwcrs1",
@@ -3413,10 +4011,10 @@
     "lesson": "Palabras cotidianas",
     "gender": "f",
     "correctCount": 10,
-    "wrongCount": 0,
+    "wrongCount": 1,
     "createdAt": 1796386614424,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 3,
+    "correctStreak": 0
   },
   {
     "id": "w_mx8y7iqe_1gx7l3",
@@ -3425,11 +4023,11 @@
     "english": "plate",
     "lesson": "Palabras cotidianas",
     "gender": "m",
-    "correctCount": 8,
+    "correctCount": 9,
     "wrongCount": 1,
     "createdAt": 1796386614425,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mx8xz8rm_5yeyj",
@@ -3438,11 +4036,11 @@
     "english": "but",
     "lesson": "La sala de clase",
     "gender": "none",
-    "correctCount": 2,
+    "correctCount": 4,
     "wrongCount": 0,
     "createdAt": 1796386228258,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mx7ilk5v_y7eso0",
@@ -3452,9 +4050,9 @@
     "lesson": "La comida y las bebidas",
     "gender": "none",
     "correctCount": 4,
-    "wrongCount": 4,
+    "wrongCount": 5,
     "createdAt": 1796299929427,
-    "temp": 4,
+    "temp": 3,
     "correctStreak": 0
   },
   {
@@ -3464,11 +4062,11 @@
     "english": "cereal",
     "lesson": "La comida y las bebidas",
     "gender": "m",
-    "correctCount": 8,
+    "correctCount": 10,
     "wrongCount": 0,
     "createdAt": 1796299929428,
     "temp": 4,
-    "correctStreak": 0
+    "correctStreak": 2
   },
   {
     "id": "w_mx7ilk5v_fn7pd2",
@@ -3490,10 +4088,10 @@
     "english": "chicken",
     "lesson": "La comida y las bebidas",
     "gender": "m",
-    "correctCount": 9,
+    "correctCount": 10,
     "wrongCount": 1,
     "createdAt": 1796299929430,
-    "temp": 4,
+    "temp": 5,
     "correctStreak": 0
   },
   {
@@ -3503,11 +4101,11 @@
     "english": "egg",
     "lesson": "La comida y las bebidas",
     "gender": "m",
-    "correctCount": 7,
+    "correctCount": 9,
     "wrongCount": 1,
     "createdAt": 1796299929431,
     "temp": 4,
-    "correctStreak": 0
+    "correctStreak": 2
   },
   {
     "id": "w_mx7ilk5v_lnmtg5",
@@ -3516,11 +4114,11 @@
     "english": "French fries",
     "lesson": "La comida y las bebidas",
     "gender": "f",
-    "correctCount": 5,
+    "correctCount": 6,
     "wrongCount": 3,
     "createdAt": 1796299929432,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mx7ilk5v_690jf6",
@@ -3529,11 +4127,11 @@
     "english": "hamburger",
     "lesson": "La comida y las bebidas",
     "gender": "f",
-    "correctCount": 9,
+    "correctCount": 10,
     "wrongCount": 0,
     "createdAt": 1796299929433,
     "temp": 4,
-    "correctStreak": 1
+    "correctStreak": 2
   },
   {
     "id": "w_mx7ilk5v_f2nkp7",
@@ -3542,11 +4140,11 @@
     "english": "ice cream",
     "lesson": "La comida y las bebidas",
     "gender": "m",
-    "correctCount": 5,
+    "correctCount": 6,
     "wrongCount": 3,
     "createdAt": 1796299929434,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mx7ilk5v_w7ecz8",
@@ -3555,8 +4153,8 @@
     "english": "peanut butter",
     "lesson": "La comida y las bebidas",
     "gender": "f",
-    "correctCount": 5,
-    "wrongCount": 5,
+    "correctCount": 6,
+    "wrongCount": 6,
     "createdAt": 1796299929435,
     "temp": 4,
     "correctStreak": 1
@@ -3568,11 +4166,11 @@
     "english": "pizza",
     "lesson": "La comida y las bebidas",
     "gender": "f",
-    "correctCount": 8,
+    "correctCount": 10,
     "wrongCount": 1,
     "createdAt": 1796299929436,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mx7ilk5v_pmpv710",
@@ -3594,11 +4192,11 @@
     "english": "salad",
     "lesson": "La comida y las bebidas",
     "gender": "f",
-    "correctCount": 7,
+    "correctCount": 8,
     "wrongCount": 2,
     "createdAt": 1796299929438,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mx7ilk5v_cmnzj12",
@@ -3607,11 +4205,11 @@
     "english": "sandwich",
     "lesson": "La comida y las bebidas",
     "gender": "m",
-    "correctCount": 7,
+    "correctCount": 8,
     "wrongCount": 0,
     "createdAt": 1796299929439,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mx7ilk5v_hmvc513",
@@ -3620,8 +4218,8 @@
     "english": "toast",
     "lesson": "La comida y las bebidas",
     "gender": "m",
-    "correctCount": 5,
-    "wrongCount": 2,
+    "correctCount": 6,
+    "wrongCount": 3,
     "createdAt": 1796299929440,
     "temp": 4,
     "correctStreak": 1
@@ -3633,11 +4231,11 @@
     "english": "chocolate milk",
     "lesson": "La comida y las bebidas",
     "gender": "f",
-    "correctCount": 4,
+    "correctCount": 6,
     "wrongCount": 3,
     "createdAt": 1796299929441,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mx7ilk5v_oan0j15",
@@ -3646,10 +4244,10 @@
     "english": "coffee / brown (other)",
     "lesson": "La comida y las bebidas",
     "gender": "m",
-    "correctCount": 8,
+    "correctCount": 9,
     "wrongCount": 0,
     "createdAt": 1796299929442,
-    "temp": 4,
+    "temp": 5,
     "correctStreak": 0
   },
   {
@@ -3660,10 +4258,10 @@
     "lesson": "La comida y las bebidas",
     "gender": "m",
     "correctCount": 5,
-    "wrongCount": 4,
+    "wrongCount": 5,
     "createdAt": 1796299929443,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 3,
+    "correctStreak": 0
   },
   {
     "id": "w_mx7ilk5v_klt6g17",
@@ -3672,8 +4270,8 @@
     "english": "lemonade",
     "lesson": "La comida y las bebidas",
     "gender": "f",
-    "correctCount": 5,
-    "wrongCount": 2,
+    "correctCount": 6,
+    "wrongCount": 3,
     "createdAt": 1796299929444,
     "temp": 4,
     "correctStreak": 1
@@ -3711,10 +4309,10 @@
     "english": "water",
     "lesson": "La comida y las bebidas",
     "gender": "m",
-    "correctCount": 7,
+    "correctCount": 8,
     "wrongCount": 0,
     "createdAt": 1796299929447,
-    "temp": 4,
+    "temp": 5,
     "correctStreak": 0
   },
   {
@@ -3724,11 +4322,11 @@
     "english": "to eat",
     "lesson": "verbs regulares -er",
     "gender": "none",
-    "correctCount": 9,
+    "correctCount": 11,
     "wrongCount": 0,
     "createdAt": 1796299529299,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mx7iczf8_gc7ru1",
@@ -3737,11 +4335,11 @@
     "english": "to drink",
     "lesson": "verbs regulares -er",
     "gender": "none",
-    "correctCount": 8,
+    "correctCount": 9,
     "wrongCount": 1,
     "createdAt": 1796299529300,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mx4o4uta_g20bs0",
@@ -3750,11 +4348,11 @@
     "english": "to win, earn",
     "lesson": "Unis verbos -ar comunes",
     "gender": "none",
-    "correctCount": 6,
+    "correctCount": 7,
     "wrongCount": 2,
     "createdAt": 1796127829246,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mx4o4uta_2hlet1",
@@ -3763,11 +4361,11 @@
     "english": "to shout, yell",
     "lesson": "Unis verbos -ar comunes",
     "gender": "none",
-    "correctCount": 6,
+    "correctCount": 7,
     "wrongCount": 6,
     "createdAt": 1796127829247,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mx4o4uta_t21lm2",
@@ -3789,11 +4387,11 @@
     "english": "to cry",
     "lesson": "Unis verbos -ar comunes",
     "gender": "none",
-    "correctCount": 5,
+    "correctCount": 6,
     "wrongCount": 6,
     "createdAt": 1796127829249,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mx4o4utb_k44gz4",
@@ -3802,11 +4400,11 @@
     "english": "to need",
     "lesson": "Unis verbos -ar comunes",
     "gender": "none",
-    "correctCount": 4,
+    "correctCount": 5,
     "wrongCount": 6,
     "createdAt": 1796127829250,
     "temp": 4,
-    "correctStreak": 1
+    "correctStreak": 2
   },
   {
     "id": "w_mx4o4utb_dd2nx6",
@@ -3815,11 +4413,11 @@
     "english": "to throw",
     "lesson": "Unis verbos -ar comunes",
     "gender": "none",
-    "correctCount": 6,
+    "correctCount": 7,
     "wrongCount": 5,
     "createdAt": 1796127829252,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mx25fe4d_oqykm0",
@@ -3829,10 +4427,10 @@
     "lesson": "Prepositions etc",
     "gender": "none",
     "correctCount": 11,
-    "wrongCount": 3,
+    "wrongCount": 4,
     "createdAt": 1795975475773,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 3,
+    "correctStreak": 0
   },
   {
     "id": "w_mx25fe4d_kbcvt1",
@@ -3880,11 +4478,11 @@
     "english": "when",
     "lesson": "Prepositions etc",
     "gender": "none",
-    "correctCount": 12,
+    "correctCount": 13,
     "wrongCount": 1,
     "createdAt": 1795975475777,
     "temp": 4,
-    "correctStreak": 1
+    "correctStreak": 2
   },
   {
     "id": "w_mx23kv2c_1lgwq0",
@@ -3893,8 +4491,8 @@
     "english": "belt",
     "lesson": "La ropa",
     "gender": "m",
-    "correctCount": 16,
-    "wrongCount": 2,
+    "correctCount": 17,
+    "wrongCount": 3,
     "createdAt": 1795972371780,
     "temp": 4,
     "correctStreak": 1
@@ -3906,11 +4504,11 @@
     "english": "blouse",
     "lesson": "La ropa",
     "gender": "f",
-    "correctCount": 16,
+    "correctCount": 17,
     "wrongCount": 0,
     "createdAt": 1795972371781,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mx23kv2c_hp8i52",
@@ -3919,11 +4517,11 @@
     "english": "cap",
     "lesson": "La ropa",
     "gender": "f",
-    "correctCount": 13,
+    "correctCount": 14,
     "wrongCount": 4,
     "createdAt": 1795972371782,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mx23kv2c_vvphu3",
@@ -3932,11 +4530,11 @@
     "english": "clothing",
     "lesson": "La ropa",
     "gender": "f",
-    "correctCount": 16,
+    "correctCount": 18,
     "wrongCount": 0,
     "createdAt": 1795972371783,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mx23kv2c_up4yp4",
@@ -3971,10 +4569,10 @@
     "english": "hat",
     "lesson": "La ropa",
     "gender": "m",
-    "correctCount": 14,
+    "correctCount": 15,
     "wrongCount": 0,
     "createdAt": 1795972371786,
-    "temp": 4,
+    "temp": 5,
     "correctStreak": 0
   },
   {
@@ -3984,11 +4582,11 @@
     "english": "pajamas",
     "lesson": "La ropa",
     "gender": "m",
-    "correctCount": 13,
+    "correctCount": 14,
     "wrongCount": 3,
     "createdAt": 1795972371787,
     "temp": 4,
-    "correctStreak": 1
+    "correctStreak": 2
   },
   {
     "id": "w_mx23kv2c_qh3pf8",
@@ -3997,11 +4595,11 @@
     "english": "pants",
     "lesson": "La ropa",
     "gender": "m",
-    "correctCount": 11,
-    "wrongCount": 3,
+    "correctCount": 12,
+    "wrongCount": 4,
     "createdAt": 1795972371788,
     "temp": 4,
-    "correctStreak": 0
+    "correctStreak": 1
   },
   {
     "id": "w_mx23kv2c_ty9d99",
@@ -4023,11 +4621,11 @@
     "english": "shoe",
     "lesson": "La ropa",
     "gender": "m",
-    "correctCount": 14,
+    "correctCount": 16,
     "wrongCount": 0,
     "createdAt": 1795972371790,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mx23kv2c_1rdpv11",
@@ -4036,11 +4634,11 @@
     "english": "skirt",
     "lesson": "La ropa",
     "gender": "f",
-    "correctCount": 16,
+    "correctCount": 17,
     "wrongCount": 0,
     "createdAt": 1795972371791,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mx23kv2c_1wp8612",
@@ -4075,11 +4673,11 @@
     "english": "T-shirt",
     "lesson": "La ropa",
     "gender": "f",
-    "correctCount": 13,
+    "correctCount": 15,
     "wrongCount": 7,
     "createdAt": 1795972371794,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mx23kv2c_gmwfk15",
@@ -4088,8 +4686,8 @@
     "english": "(to) wear",
     "lesson": "La ropa",
     "gender": "none",
-    "correctCount": 16,
-    "wrongCount": 0,
+    "correctCount": 17,
+    "wrongCount": 1,
     "createdAt": 1795972371795,
     "temp": 4,
     "correctStreak": 1
@@ -4114,11 +4712,11 @@
     "english": "Tuesday",
     "lesson": "Los dias de la semana",
     "gender": "m",
-    "correctCount": 16,
+    "correctCount": 17,
     "wrongCount": 6,
     "createdAt": 1795954189359,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 5,
+    "correctStreak": 0
   },
   {
     "id": "w_mx1sr5f2_i50rd2",
@@ -4128,10 +4726,10 @@
     "lesson": "Los dias de la semana",
     "gender": "m",
     "correctCount": 13,
-    "wrongCount": 8,
+    "wrongCount": 9,
     "createdAt": 1795954189360,
-    "temp": 4,
-    "correctStreak": 1
+    "temp": 3,
+    "correctStreak": 0
   },
   {
     "id": "w_mx1sr5f2_9lgiq3",
@@ -4179,10 +4777,10 @@
     "english": "Sunday",
     "lesson": "Los dias de la semana",
     "gender": "m",
-    "correctCount": 19,
+    "correctCount": 20,
     "wrongCount": 1,
     "createdAt": 1795954189364,
-    "temp": 4,
+    "temp": 5,
     "correctStreak": 0
   },
   {
@@ -4218,10 +4816,10 @@
     "english": "with",
     "lesson": "Prepositions etc",
     "gender": "none",
-    "correctCount": 12,
+    "correctCount": 13,
     "wrongCount": 0,
     "createdAt": 1795870587947,
-    "temp": 4,
+    "temp": 5,
     "correctStreak": 0
   },
   {
@@ -4348,10 +4946,10 @@
     "english": "to speak",
     "lesson": "Unis verbos -ar comunes",
     "gender": "none",
-    "correctCount": 9,
+    "correctCount": 10,
     "wrongCount": 0,
     "createdAt": 1795870416128,
-    "temp": 4,
+    "temp": 5,
     "correctStreak": 0
   },
   {
@@ -4439,10 +5037,10 @@
     "english": "father",
     "lesson": "Los miembros de la familia",
     "gender": "m",
-    "correctCount": 6,
+    "correctCount": 7,
     "wrongCount": 0,
     "createdAt": 1795798441678,
-    "temp": 4,
+    "temp": 5,
     "correctStreak": 0
   },
   {
@@ -4453,9 +5051,9 @@
     "lesson": "Los miembros de la familia",
     "gender": "f",
     "correctCount": 5,
-    "wrongCount": 2,
+    "wrongCount": 3,
     "createdAt": 1795798441679,
-    "temp": 4,
+    "temp": 3,
     "correctStreak": 0
   },
   {
@@ -4478,10 +5076,10 @@
     "english": "dad",
     "lesson": "Los miembros de la familia",
     "gender": "m",
-    "correctCount": 7,
+    "correctCount": 8,
     "wrongCount": 0,
     "createdAt": 1795798441681,
-    "temp": 4,
+    "temp": 5,
     "correctStreak": 0
   },
   {
@@ -4491,10 +5089,10 @@
     "english": "mom",
     "lesson": "Los miembros de la familia",
     "gender": "f",
-    "correctCount": 6,
+    "correctCount": 7,
     "wrongCount": 2,
     "createdAt": 1795798441682,
-    "temp": 4,
+    "temp": 5,
     "correctStreak": 0
   },
   {
@@ -4530,10 +5128,10 @@
     "english": "brother",
     "lesson": "Los miembros de la familia",
     "gender": "m",
-    "correctCount": 5,
+    "correctCount": 6,
     "wrongCount": 0,
     "createdAt": 1795798441685,
-    "temp": 4,
+    "temp": 5,
     "correctStreak": 0
   },
   {
@@ -4543,10 +5141,10 @@
     "english": "sister",
     "lesson": "Los miembros de la familia",
     "gender": "f",
-    "correctCount": 5,
+    "correctCount": 6,
     "wrongCount": 1,
     "createdAt": 1795798441686,
-    "temp": 4,
+    "temp": 5,
     "correctStreak": 0
   },
   {
@@ -4764,10 +5362,10 @@
     "english": "bathroom",
     "lesson": "Por la casa",
     "gender": "m",
-    "correctCount": 3,
+    "correctCount": 4,
     "wrongCount": 0,
     "createdAt": 1795798032940,
-    "temp": 4,
+    "temp": 5,
     "correctStreak": 0
   },
   {
@@ -4881,10 +5479,10 @@
     "english": "kitchen",
     "lesson": "Por la casa",
     "gender": "f",
-    "correctCount": 4,
+    "correctCount": 5,
     "wrongCount": 0,
     "createdAt": 1795798032949,
-    "temp": 4,
+    "temp": 5,
     "correctStreak": 0
   },
   {
@@ -4894,10 +5492,10 @@
     "english": "living room",
     "lesson": "Por la casa",
     "gender": "f",
-    "correctCount": 2,
+    "correctCount": 3,
     "wrongCount": 2,
     "createdAt": 1795798032950,
-    "temp": 4,
+    "temp": 5,
     "correctStreak": 0
   },
   {
@@ -4907,10 +5505,10 @@
     "english": "office",
     "lesson": "Por la casa",
     "gender": "m",
-    "correctCount": 3,
+    "correctCount": 4,
     "wrongCount": 2,
     "createdAt": 1795798032951,
-    "temp": 4,
+    "temp": 5,
     "correctStreak": 0
   },
   {
@@ -4972,11 +5570,11 @@
     "english": "bear",
     "lesson": "Los animales",
     "gender": "m",
-    "correctCount": 2,
+    "correctCount": 3,
     "wrongCount": 0,
     "createdAt": 1795797817413,
     "temp": 4,
-    "correctStreak": 0
+    "correctStreak": 1
   },
   {
     "id": "w_mwz7nk1x_mml871",
@@ -4999,9 +5597,9 @@
     "lesson": "Los animales",
     "gender": "m",
     "correctCount": 3,
-    "wrongCount": 0,
+    "wrongCount": 1,
     "createdAt": 1795797817415,
-    "temp": 4,
+    "temp": 3,
     "correctStreak": 0
   },
   {
@@ -5011,10 +5609,10 @@
     "english": "cat",
     "lesson": "Los animales",
     "gender": "m",
-    "correctCount": 2,
+    "correctCount": 3,
     "wrongCount": 1,
     "createdAt": 1795797817416,
-    "temp": 4,
+    "temp": 5,
     "correctStreak": 0
   },
   {
@@ -5024,11 +5622,11 @@
     "english": "cow",
     "lesson": "Los animales",
     "gender": "f",
-    "correctCount": 3,
+    "correctCount": 5,
     "wrongCount": 0,
     "createdAt": 1795797817418,
     "temp": 4,
-    "correctStreak": 0
+    "correctStreak": 2
   },
   {
     "id": "w_mwz7nk1x_p3q9k6",
@@ -5037,11 +5635,11 @@
     "english": "dog",
     "lesson": "Los animales",
     "gender": "m",
-    "correctCount": 2,
+    "correctCount": 4,
     "wrongCount": 0,
     "createdAt": 1795797817419,
     "temp": 4,
-    "correctStreak": 0
+    "correctStreak": 2
   },
   {
     "id": "w_mwz7nk1x_hotf37",
@@ -5050,10 +5648,10 @@
     "english": "donkey",
     "lesson": "Los animales",
     "gender": "m",
-    "correctCount": 3,
+    "correctCount": 4,
     "wrongCount": 0,
     "createdAt": 1795797817420,
-    "temp": 4,
+    "temp": 5,
     "correctStreak": 0
   },
   {
@@ -5063,10 +5661,10 @@
     "english": "duck",
     "lesson": "Los animales",
     "gender": "m",
-    "correctCount": 5,
+    "correctCount": 6,
     "wrongCount": 0,
     "createdAt": 1795797817421,
-    "temp": 4,
+    "temp": 5,
     "correctStreak": 0
   },
   {
@@ -5089,10 +5687,10 @@
     "english": "fish",
     "lesson": "Los animales",
     "gender": "m",
-    "correctCount": 2,
+    "correctCount": 3,
     "wrongCount": 0,
     "createdAt": 1795797817423,
-    "temp": 4,
+    "temp": 5,
     "correctStreak": 0
   },
   {
@@ -5154,11 +5752,11 @@
     "english": "monkey",
     "lesson": "Los animales",
     "gender": "m",
-    "correctCount": 3,
+    "correctCount": 5,
     "wrongCount": 0,
     "createdAt": 1795797817428,
     "temp": 4,
-    "correctStreak": 0
+    "correctStreak": 2
   },
   {
     "id": "w_mwz7nk1x_j7y3b16",
@@ -5271,10 +5869,10 @@
     "english": "wolf",
     "lesson": "Los animales",
     "gender": "m",
-    "correctCount": 5,
+    "correctCount": 6,
     "wrongCount": 0,
     "createdAt": 1795797817437,
-    "temp": 4,
+    "temp": 5,
     "correctStreak": 0
   },
   {
@@ -5287,8 +5885,8 @@
     "correctCount": 6,
     "wrongCount": 4,
     "createdAt": 1795794202034,
-    "temp": 2,
-    "correctStreak": 2
+    "temp": 3,
+    "correctStreak": 0
   },
   {
     "id": "w_mwz5i2eq_1_ouza",
@@ -5544,10 +6142,10 @@
     "english": "student (male) / student (female)",
     "lesson": "La sala de clase",
     "gender": "m",
-    "correctCount": 10,
+    "correctCount": 11,
     "wrongCount": 1,
     "createdAt": 1795794202054,
-    "temp": 4,
+    "temp": 5,
     "correctStreak": 0
   },
   {
@@ -5557,11 +6155,11 @@
     "english": "teacher (male)",
     "lesson": "La sala de clase",
     "gender": "m",
-    "correctCount": 3,
-    "wrongCount": 1,
+    "correctCount": 4,
+    "wrongCount": 2,
     "createdAt": 1795794202056,
     "temp": 4,
-    "correctStreak": 0
+    "correctStreak": 1
   },
   {
     "id": "w_mwz5i2eq_23_rqw1",
@@ -5570,10 +6168,10 @@
     "english": "teacher (female)",
     "lesson": "La sala de clase",
     "gender": "f",
-    "correctCount": 4,
+    "correctCount": 5,
     "wrongCount": 3,
     "createdAt": 1795794202057,
-    "temp": 4,
+    "temp": 5,
     "correctStreak": 0
   },
   {
